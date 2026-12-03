@@ -21,7 +21,7 @@
      ========================================================= */
   let master = null;
   const sceneSvg = $("svg.parallax");
-  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", phoneMQ.matches ? "70 0 750 500" : "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
+  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
   frameScene(); phoneMQ.addEventListener("change", frameScene);
   if (hasGsap && $("svg.parallax")) {
     gsap.registerPlugin(ScrollTrigger);
@@ -87,9 +87,9 @@
     T.to("#sea2", { attr: { "stop-color": "#2b2350" }, duration: .3 }, .40);
 
     /* Transition · the night sky rises over the dusk (.58 → .85) */
-    T.to("#s2-5", { y: -620, scale: 1.4, transformOrigin: "50% 50%", duration: .35 }, .60);
+    T.to("#s2-5", { y: -620, scale: 1.4, opacity: 0, transformOrigin: "50% 50%", duration: .35 }, .60);
     T.to("#bg_grad", { attr: { cy: -80 }, duration: .3 }, .60);
-    T.to("#bg2", { y: 0, duration: .27 }, .58);
+    T.fromTo("#bg2", { opacity: 0 }, { y: 0, opacity: 1, duration: .27 }, .58);
 
     /* Scene 3 · night: the bluff and the light rise, stars, a falling star (.68 → 1) */
     T.to(["#n-sea", "#n-moon"], { y: 0, duration: .2 }, .66);
@@ -445,7 +445,8 @@
     const screens = $$(".screen", ptrack), total = screens.length;
     const nameEl = $(".ph-name"), countEl = $(".ph-count"), bar = $(".ph-progress span");
     const [prev, next] = $$(".ph-arrow");
-    const SCENE_SCREENS = 4; // scene reaches full night on screen 5 (index 4)
+    // where the scene rests on each of the first five screens: sunset, setting, dusk, night, the light moved
+    const STOPS = [0, .3, .55, .92, 1];
     let idx = 0;
     screens.forEach((s, i) => {
       s.setAttribute("aria-roledescription", "screen");
@@ -465,7 +466,9 @@
     const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); ptrack.scrollTo({ left: i * ptrack.clientWidth, behavior: reduce ? "auto" : "smooth" }); show(i); };
     const drive = () => {
       if (!master || !phoneMQ.matches) return;
-      const p = Math.max(0, Math.min(1, ptrack.scrollLeft / (ptrack.clientWidth * SCENE_SCREENS)));
+      const f = Math.max(0, Math.min(STOPS.length - 1, ptrack.scrollLeft / ptrack.clientWidth));
+      const i = Math.min(STOPS.length - 2, Math.floor(f));
+      const p = STOPS[i] + (STOPS[i + 1] - STOPS[i]) * (f - i);
       gsap.to(master, { progress: p, duration: .9, ease: "power2.out", overwrite: true });
     };
     let raf = 0;
