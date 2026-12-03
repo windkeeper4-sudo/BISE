@@ -29,7 +29,7 @@ def bluff(seed, x_left, x_edge, top, x_toe, toe_y, jag=6, bottom=H + 40):
     """Clay bluff seen from the beach: flat top from x_left to x_edge, a steep gullied face
     down to the toe. Returns path d."""
     r = random.Random(seed)
-    topline = walk(x_left, x_edge, top, 1.2, 6, r)
+    topline = walk(x_left, x_edge, top, 0.5, 6, r)
     face = []
     n = 14
     for i in range(1, n + 1):
@@ -71,7 +71,7 @@ def band(seed, y, amp, freq, fill, x0=-60, x1=W + 60, bottom=H + 300, phase=0.0)
     return f'<path d="{fmt(pts)}" fill="{fill}"/>'
 
 
-def lighthouse(x, y, s, body, roof, glow=None, lid=""):
+def lighthouse(x, y, s, body, roof, glow=None, lid="", ground=None):
     """Keeper's house + octagonal tower, standing on (x, y), scale s."""
     def P(px, py):
         return f"{x + px * s:.1f},{y + py * s:.1f}"
@@ -83,7 +83,8 @@ def lighthouse(x, y, s, body, roof, glow=None, lid=""):
     lantern_fill = glow or roof
     lantern = (f'<rect id="{lid}" x="{x - 3.6 * s:.1f}" y="{y - 55 * s:.1f}" width="{7.2 * s:.1f}" height="{7 * s:.1f}" fill="{lantern_fill}"/>'
                f'<path d="M{P(-4.6,-55)} L{P(0,-60)} L{P(4.6,-55)} Z" fill="{roof}"/>')
-    return house + tower + lantern
+    pad = (f'<path d="M{x - 58 * s:.1f},{y + 14 * s:.1f} L{x - 54 * s:.1f},{y - 1.5 * s:.1f} L{x + 14 * s:.1f},{y - 1.5 * s:.1f} L{x + 20 * s:.1f},{y + 14 * s:.1f} Z" fill="{ground}"/>' if ground else "")
+    return pad + house + tower + lantern
 
 
 def gulls(seed, n, x0, x1, y0, y1, color, size=1.0):
@@ -178,7 +179,7 @@ def build():
   <g id="s1-b2">
     <path d="{bluff(5, -40, 225, 252, 330, 362)}" fill="url(#clay2)"/>
     {gullies(7, 225, 252, 330, 362, 16, '#5a2f4f', .45)}
-    <g id="lh1">{lighthouse(140, 253, 1.05, '#3d2440', '#2a1631', '#f2c28a', 'lamp1')}</g>
+    <g id="lh1">{lighthouse(140, 253, 1.05, '#3d2440', '#2a1631', '#f2c28a', 'lamp1', 'url(#clay2)')}</g>
   </g>
   <path id="slump1" d="M212,251 L232,252 L246,276 L240,298 L226,292 L214,270 Z" fill="#b86f80"/>
   <g id="s1-w2">{band(13, 392, 5, 30, '#a85f7c')}</g>
@@ -213,7 +214,7 @@ def build():
       <g id="lighthouse-night">
         <polygon id="beamL" points="170,{SEA + 41 - 57} 630,{SEA + 41 - 100} 630,{SEA + 41 - 14}" fill="url(#beam)" opacity="0"/>
         <circle cx="170" cy="{SEA + 41 - 57.5}" r="22" fill="url(#lamp)" id="lampGlow"/>
-        {lighthouse(170, SEA + 41, 1.05, '#0e0a1a', '#0e0a1a', '#ffe9a8', 'lamp3')}
+        {lighthouse(170, SEA + 41, 1.05, '#0e0a1a', '#0e0a1a', '#ffe9a8', 'lamp3', '#1a1733')}
       </g>
     </g>
     <g id="n-1">{band(65, SEA + 200, 8, 28, '#120e22', phase=1.0)}</g>
