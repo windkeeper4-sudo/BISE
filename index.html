@@ -1,435 +1,335 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Moving Bluff</title>
+<title>A century of retreat · The Moving Bluff</title>
+<meta name="description" content="Chapter 3 of The Moving Bluff: how far the bluff at the Block Island Southeast Lighthouse retreated between 1875 and the 1990s, and how fast.">
+<meta name="theme-color" content="#08070f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-<style>
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0}
-img,svg{max-width:100%;display:block}
-[hidden]{display:none!important}
-button{font:inherit;color:inherit;cursor:pointer}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.figure{position:relative}
-.figure .f{transition:opacity .2s, stroke-width .2s}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-h1,h2,h3{overflow-wrap:break-word}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-
-/* Layout: Survey's bright field book (pale chart paper, blue ink, red survey line) opened into an image-led site.
-   Photos stay bright and uncovered; color comes from alternating white, sky, chart-paper and bright-blue bands. */
-:root{
-  --white:#FFFFFF; --paper:#EDF2F5; --grid:#D3DFE7; --sky:#D6F1FF;
-  --ink:#12304A; --muted:#45607A; --blue:#007ACC; --ocean:#005887; --sea:#428FB8; --red:#C2362B; --sun:#F4D35E; --focus:#C2362B;
-  --display:"Anton","Impact","Arial Narrow Bold",sans-serif;
-  --body:"Atkinson Hyperlegible","Verdana","Segoe UI",sans-serif;
-  --header:56px;
-  color-scheme:light;
-}
-html{scroll-padding-top:calc(var(--header) + 12px)}
-body{background:var(--white);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
-.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));max-width:1200px;margin:0 auto}
-.label{font-family:var(--body);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.red{color:var(--red)}
-h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em;margin:0;text-wrap:balance;color:var(--blue)}
-a{color:var(--ocean)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
-.grid-bg{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
-/* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--white);z-index:10}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--white);border-bottom:2px solid var(--ink)}
-.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;height:var(--header)}
-@media(max-width:400px){.brand{font-size:19px!important}.bar .label{letter-spacing:.06em}}
-.brand{font-family:var(--display);font-size:22px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;color:var(--blue);white-space:nowrap}
-.bar a.label{color:var(--ocean);text-decoration:none;white-space:nowrap}
-.bar a.label:hover{text-decoration:underline}
-.stations{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
-@media(max-width:479px){.st-txt{display:none}}
-.stations i{display:block;width:10px;height:10px;border-radius:50%;border:2px solid var(--blue);flex:none}
-.stations i.done{background:var(--blue)}
-.stations i.on{background:var(--red);border-color:var(--red);width:14px;height:14px}
-.progress{position:absolute;left:0;bottom:-2px;height:4px;background:var(--red);width:0}
-/* photos: bright, uncovered */
-.photo{position:relative;overflow:hidden;background:var(--sky)}
-.photo .scene{position:absolute;inset:0;width:100%;height:100%}
-.ph-tag{position:absolute;left:12px;bottom:12px;z-index:2;max-width:calc(100% - 24px);background:var(--white);color:var(--ink);font-size:12px;line-height:1.35;padding:5px 9px;border-radius:6px;border:1px solid var(--grid)}
-@keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
-@keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
-.hero-img,.band-img{height:clamp(260px,52svh,640px)}
-.band-img{height:clamp(220px,40svh,480px)}
-.hero-img .scene,.band-img .scene{animation:settle 2.6s cubic-bezier(.2,.7,.2,1) both}
-/* home hero: big photo, then the headline on white */
-.hero-text .wrap{padding-block:26px 34px}
-.hero-text h1{font-size:clamp(54px,14.5vw,160px);line-height:.9}
-.hero-text h1 span{display:block}
-.hero-text h1 .red{color:var(--red)}
-.hero-text h1 span,.hero-text p,.hero-text .btns{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hero-text h1 span:nth-child(2){animation-delay:.12s}.hero-text p{animation-delay:.26s}.hero-text .btns{animation-delay:.38s}
-.hero-text p{font-size:20px;line-height:1.5;max-width:36rem;margin:16px 0 0}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none}
-.btn.solid{background:var(--blue);color:var(--white)}
-.btn.line{border:2px solid var(--blue);color:var(--ocean)}
-.btn.white{background:var(--white);color:var(--ocean)}
-.btn:hover{text-decoration:underline}
-@media(min-width:960px){.hero-text .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end}.hero-text p{margin-top:0}}
-/* bright blue statement band */
-.band-blue{background:var(--blue);color:var(--white)}
-.band-blue .wrap{padding-block:40px;display:grid;gap:16px}
-@media(min-width:900px){.band-blue .wrap{grid-template-columns:1fr 1.3fr;gap:48px;align-items:end}}
-.band-blue h2{color:var(--white);font-size:clamp(40px,10vw,76px)}
-.band-blue p{margin:0;font-size:20px;line-height:1.55;max-width:38rem}
-.band-blue .meta{margin-top:12px;font-size:17px}
-.chip{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;font-size:14px;padding:3px 10px;border-radius:999px}
-/* survey map */
-.survey .wrap{padding-block:44px 48px}
-.survey h2{font-size:clamp(40px,10.5vw,84px);max-width:14ch}
-.survey .sub{max-width:36rem;color:var(--muted);margin:14px 0 22px}
-.mapframe{background:var(--white);border:2px solid var(--ink);border-radius:14px;overflow:hidden;margin:0}
-.mapframe svg{width:100%;height:auto}
-.mapframe .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 14px;border-top:2px solid var(--ink);font-size:14px;color:var(--muted)}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:15px;color:var(--muted)}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend i{display:inline-block;width:28px;border-top:3px dashed var(--ink)}
-.legend i.today{border-top:4px solid var(--red)}
-.io .edge{opacity:0;transform:translateX(26px);transition:opacity .7s ease,transform .7s ease}
-.io .mapframe.in .edge{opacity:1;transform:none}
-.mapframe .edge:nth-of-type(2){transition-delay:.25s}.mapframe .edge:nth-of-type(3){transition-delay:.5s}.mapframe .edge:nth-of-type(4){transition-delay:.75s}
-/* station cards */
-.chapters{background:var(--sky)}
-.chapters .wrap{padding-block:46px 50px}
-.chapters h2{font-size:clamp(40px,10vw,72px)}
-.chapters .sub{margin:10px 0 24px;max-width:36rem}
-.cards{display:grid;gap:18px}
-@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.card{display:flex;flex-direction:column;background:var(--white);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink);border:2px solid transparent}
-.card .photo{aspect-ratio:16/10;max-width:100%}
-.card .body{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;padding:16px 18px 18px}
-.card .num{font-family:var(--display);font-size:56px;line-height:.85;color:var(--red);grid-row:span 3}
-.card h3{font-size:30px;line-height:.95}
-.card p{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
-.card .go{margin-top:8px;font-weight:700;font-size:15px;color:var(--ocean)}
-.card.off .go{color:var(--muted)}
-.card.off .num{color:var(--sea)}
-a.card:hover{border-color:var(--blue)}
-a.card:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-a.card .photo .scene{transition:transform .6s ease}
-a.card:hover .photo .scene{transform:scale(1.04)}
-.io .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.io .rv.in{opacity:1;transform:none}
-footer.site{background:var(--ocean);color:var(--white)}
-footer.site .wrap{padding-block:34px 40px;display:grid;gap:10px}
-footer.site .brand{color:var(--white)}
-footer.site p{margin:0;font-size:15px;max-width:40rem}
-footer.site a{color:var(--white)}
-/* chapter header: photo, then a sky band with the title */
-.chap-head{background:var(--sky)}
-.chap-head .wrap{padding-block:24px 28px}
-.chap-head h1{font-size:clamp(48px,12.5vw,128px)}
-.chap-head .dek{font-size:20px;line-height:1.5;max-width:36rem;margin:14px 0 0}
-/* chapter 2 scrollytelling */
-.scrolly .wrap{padding-block:26px 30px;display:grid;gap:0}
-@media(min-width:960px){.scrolly .wrap{grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}}
-.stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--header) + 8px);z-index:3;background:var(--paper);padding-block:8px 10px}
-.drawing{background:var(--white);border:2px solid var(--ink);border-radius:14px;overflow:hidden}
-.drawing .head{display:flex;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:2px solid var(--ink);font-size:12px;color:var(--muted)}
-.bluff .b-sky{fill:#FFFFFF}.bluff .b-sea{fill:url(#v3-waves)}.bluff .b-swell{fill:none;stroke:#007ACC;stroke-width:1.5}
-.bluff .b-sand{fill:url(#v3-dots);stroke:var(--ink);stroke-width:2}.bluff .b-till{fill:url(#v3-hatch);stroke:var(--ink);stroke-width:2}
-.bluff .b-beach{fill:#FFFFFF;stroke:var(--ink);stroke-width:1.5}.bluff .b-grass{fill:#5E8A3A}.bluff .b-house{fill:#FFFFFF;stroke:var(--ink);stroke-width:2}
-.bluff .f{fill:none;stroke:#007ACC;stroke-width:2.5;stroke-linecap:round;opacity:.45}.bluff .f-runoff{stroke-dasharray:8 6}.bluff .drop{fill:#007ACC;stroke:none}
-.bluff .b-label{font-family:var(--body);font-weight:700;font-size:14px;fill:var(--ink);paint-order:stroke;stroke:#FFFFFF;stroke-width:5px}
-.figure[data-active=rain] .f-rain,.figure[data-active=runoff] .f-runoff,.figure[data-active=seep] .f-seep,.figure[data-active=waves] .f-waves{opacity:1;stroke:var(--red);stroke-width:5}
-.figure[data-active=seep] .drop{fill:var(--red)}
-.hot{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);background:var(--white);font-family:var(--display);font-size:20px;color:var(--ocean)}
-.hot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--white)}
-.steps2{display:grid;padding-top:10px}
-.step{background:var(--white);border:2px solid var(--grid);border-radius:14px;padding:20px 20px 22px;margin-bottom:38svh;transition:border-color .3s}
-.step:last-child{margin-bottom:8svh}
-@media(min-width:960px){.step{margin-bottom:46vh}.steps2{padding-top:18vh}}
-.step .n{font-family:var(--display);font-size:72px;line-height:.8;color:var(--sea);transition:color .3s}
-.step.active{border-color:var(--red)}
-.step.active .n{color:var(--red)}
-.step h2{font-size:34px;margin:6px 0 10px}
-.step p{margin:0 0 12px}
-.step .row{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;border-top:1px dashed var(--grid);padding-top:8px;margin-top:8px;font-size:16px}
-.step .row .label{font-size:12px;color:var(--muted);padding-top:3px}
-.chapnav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:22px 40px}
-.chapnav a{font-family:var(--display);font-size:24px;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;color:var(--ocean)}
-.chapnav a:hover{text-decoration:underline}
-/* chapter 5 long read */
-.article{padding-block:34px 10px}
-.prose{max-width:36rem}
-.prose .lead{font-size:22px;line-height:1.55;margin:0 0 8px}
-.prose h2{font-size:clamp(34px,9vw,56px);margin:44px 0 12px}
-.prose p{margin:0 0 18px;font-size:19px;line-height:1.7}
-mark.verify{background:var(--sun);color:var(--ink);padding:0 3px;font-size:.88em}
-.note{border:2px solid var(--ink);border-radius:14px;padding:16px 18px;margin:26px 0;font-size:16px;line-height:1.55}
-.note .label{color:var(--red);display:block;margin-bottom:4px}
-.year{font-family:var(--display);font-size:clamp(130px,36vw,380px);line-height:.8;color:transparent;-webkit-text-stroke:3px var(--blue);margin:36px 0 -10px;letter-spacing:-.01em}
-.wide{margin:36px 0}
-.wide .photo{aspect-ratio:16/9;max-width:100%}
-@media(max-width:700px){.wide .photo{aspect-ratio:4/3}}
-.wide figcaption{font-size:15px;color:var(--muted);margin-top:8px}
-.traverse{list-style:none;margin:22px 0;padding:0;position:relative}
-.traverse::before{content:"";position:absolute;left:21px;top:12px;bottom:12px;border-left:3px dashed var(--red)}
-.traverse li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:10px 0;position:relative}
-.traverse .st{width:44px;height:44px;border-radius:50%;background:var(--white);border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:var(--display);font-size:20px;z-index:1}
-.traverse b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:26px;display:block;line-height:1;margin-top:8px;color:var(--blue)}
-.traverse span{font-size:17px;line-height:1.55}
-.pull{background:var(--blue);color:var(--white);margin:40px 0}
-.pull .wrap{padding-block:34px}
-.pull blockquote{margin:0;font-family:var(--display);text-transform:uppercase;font-size:clamp(36px,9.5vw,76px);line-height:.98;max-width:20ch}
-.pull mark.verify{font-family:var(--body);font-size:.42em;vertical-align:middle}
-@media (prefers-reduced-motion:reduce){.io .rv,.io .edge{opacity:1!important;transform:none!important}}
-
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@700&display=swap">
+<link rel="preload" as="image" href="images/hero-sunset.jpg">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<section data-view="home">
-<header class="bar"><div class="wrap"><a class="brand" href="#home">The Moving Bluff</a><span class="label">Block Island, RI</span></div></header>
-<div class="photo hero-img" role="img" aria-label="Photo placeholder: the Southeast Lighthouse on the bluff on a clear day"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gheros" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB4EA"/><stop offset="1" stop-color="#D9F0FB"/></linearGradient>
-<linearGradient id="gherow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA3D3"/><stop offset="1" stop-color="#0D6A9C"/></linearGradient>
-<linearGradient id="gheroc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC98A"/><stop offset="1" stop-color="#B9895A"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gheros)"/>
-<circle cx="1330" cy="150" r="70" fill="#FFF6D2"/>
-<ellipse cx="420" cy="140" rx="200" ry="34" fill="#FFFFFF" opacity=".75"/><ellipse cx="980" cy="210" rx="160" ry="26" fill="#FFFFFF" opacity=".6"/>
-<rect y="520" width="1600" height="380" fill="url(#gherow)"/>
-<path d="M900 560 C 1100 545 1300 575 1600 555" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5" fill="none"/>
-<polygon points="0,400 860,400 930,450 990,540 1040,640 1080,760 0,760" fill="url(#gheroc)"/>
-<path d="M0 520 C 300 530 600 515 960 528 L 1000 580 C 600 570 300 585 0 575 Z" fill="#D2A86E" opacity=".7"/>
-<path d="M0 640 C 300 650 640 632 1030 645 L 1060 700 C 640 690 300 705 0 695 Z" fill="#9C7752" opacity=".6"/>
-<polygon points="0,900 0,750 1090,750 1220,820 1600,850 1600,900" fill="#0B5E8C"/>
-<path d="M1060 770 C 1140 740 1220 760 1280 790" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" fill="none" opacity=".85"/>
-<rect x="0" y="388" width="870" height="18" fill="#6E9A47"/>
-<g transform="translate(180 0)"><polygon points="400,400 452,400 442,240 410,240" fill="#FFFFFF" stroke="#12304A" stroke-width="5"/><rect x="404" y="190" width="44" height="50" fill="#12304A"/><polygon points="398,190 454,190 426,160" fill="#C2362B"/>
-<rect x="470" y="330" width="170" height="70" fill="#F6F1E6" stroke="#12304A" stroke-width="5"/><polygon points="462,330 648,330 555,288" fill="#C2362B"/></g></svg><span class="ph-tag">Photo placeholder: the Southeast Lighthouse on the bluff on a clear day</span></div>
-<div class="hero-text"><div class="wrap">
-  <div><div class="label red">Block Island · Southeast Lighthouse</div>
-    <h1><span>Hundreds of feet.</span><span class="red">About a century.</span></h1></div>
-  <div><p>The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.</p>
-    <div class="btns"><a class="btn solid" href="#ch2">Start the story</a><a class="btn line" href="#map">See the survey lines</a></div></div>
-</div></div>
-<section class="band-blue"><div class="wrap"><h2>One bluff. Six stations.</h2>
-  <div><p>Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p><p class="meta">About 10 minutes &nbsp;<span class="chip">Prototype: stations 2 and 5</span></p></div></div></section>
-<section class="survey grid-bg" id="map"><div class="wrap">
-  <div class="label red">The survey record</div>
-  <h2>Every line is further inland</h2>
-  <p class="sub">Each dashed line is a surveyed bluff edge. The red line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
-  <figure class="mapframe rv"><svg viewBox="0 0 400 200" role="img" aria-label="Plan view of the bluff. Dashed lines show where the bluff edge was in the early 1900s, the mid-1900s and 1993. A solid red line shows the edge today, closest to the lighthouse."><rect width="400" height="200" fill="#D6F1FF"></rect><path d="M0 0 L224 0 C238 40 212 80 228 120 S234 170 224 200 L0 200 Z" fill="#DCEBC9"></path><g class="edge"><path d="M 338 0 C 352 40 326 80 342 120 S 348 170 338 200" fill="none" stroke="#12304A" stroke-width="1.8" stroke-dasharray="6 5"></path><text x="346" y="8" transform="rotate(90 346 8)" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#12304A">EARLY 1900S</text></g><g class="edge"><path d="M 298 0 C 312 40 286 80 302 120 S 308 170 298 200" fill="none" stroke="#12304A" stroke-width="1.8" stroke-dasharray="6 5"></path><text x="306" y="8" transform="rotate(90 306 8)" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#12304A">MID-1900S</text></g><g class="edge"><path d="M 258 0 C 272 40 246 80 262 120 S 268 170 258 200" fill="none" stroke="#12304A" stroke-width="1.8" stroke-dasharray="6 5"></path><text x="266" y="8" transform="rotate(90 266 8)" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#12304A">1993</text></g><g class="edge"><path d="M 224 0 C 238 40 212 80 228 120 S 234 170 224 200" fill="none" stroke="#C2362B" stroke-width="3.4"></path><text x="232" y="8" transform="rotate(90 232 8)" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#C2362B">TODAY</text></g><circle cx="120" cy="104" r="9" fill="#C2362B"></circle><text x="120" y="128" text-anchor="middle" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#12304A">LIGHTHOUSE</text><text x="16" y="190" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#45607A">ISLAND</text><text x="350" y="190" font-family="Atkinson Hyperlegible, Verdana, sans-serif" font-weight="700" font-size="10" fill="#005887">OCEAN</text></svg><figcaption class="cap"><span>Edge positions illustrative</span><span>Final art: NPS bluff-edge map and aerial surveys</span></figcaption></figure>
-  <div class="legend"><span><i></i>Past bluff edge</span><span><i class="today"></i>Bluff edge today</span></div>
-</div></section>
-<section class="chapters"><div class="wrap"><h2>The story in six stations</h2><p class="sub">Each station answers the question the last one raises.</p>
-  <div class="cards"><div class="card off rv"><div class="photo " role="img" aria-label="Photo placeholder: layers of sand, clay and stone in the bluff face"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="#5C5850"/><path d="M0 0 C 400 20 900 -15 1600 10 L1600 132 C 900 110 400 138 0 120 Z" fill="#D8BE86"/><path d="M0 120 C 400 140 900 105 1600 130 L1600 277 C 900 255 400 283 0 265 Z" fill="#C9A574"/><path d="M0 265 C 400 285 900 250 1600 275 L1600 447 C 900 425 400 453 0 435 Z" fill="#B88F61"/><path d="M0 435 C 400 455 900 420 1600 445 L1600 567 C 900 545 400 573 0 555 Z" fill="#A07A54"/><path d="M0 555 C 400 575 900 540 1600 565 L1600 712 C 900 690 400 718 0 700 Z" fill="#8A6E54"/><path d="M0 700 C 400 720 900 685 1600 710 L1600 882 C 900 860 400 888 0 870 Z" fill="#6F6458"/><path d="M0 870 C 400 890 900 855 1600 880 L1600 1002 C 900 980 400 1008 0 990 Z" fill="#5C5850"/>
-<g fill="#4C4135" opacity=".5"><circle cx="300" cy="420" r="18"/><circle cx="780" cy="560" r="26"/><circle cx="1240" cy="330" r="14"/><circle cx="1100" cy="700" r="22"/></g>
-<path d="M1150 0 C 1130 200 1180 400 1140 900" stroke="#3E3428" stroke-opacity=".35" stroke-width="14" fill="none"/></svg><span class="ph-tag">Photo placeholder: layers of sand, clay and stone in the bluff face</span></div><div class="body"><span class="num">1</span><h3>How the bluff formed</h3><p>Loose leftovers from an ice sheet: layers of sand, clay and stone. That layering is why it fails.</p><span class="go">Not in this prototype</span></div></div><a class="card rv" href="#ch2"><div class="photo " role="img" aria-label="Photo placeholder: waves at the foot of the bluff"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gc2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB4EA"/><stop offset="1" stop-color="#D9F0FB"/></linearGradient>
-<linearGradient id="gc2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA3D3"/><stop offset="1" stop-color="#0D6A9C"/></linearGradient>
-<linearGradient id="gc2c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC98A"/><stop offset="1" stop-color="#B9895A"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gc2s)"/>
-<circle cx="1330" cy="150" r="70" fill="#FFF6D2"/>
-<ellipse cx="420" cy="140" rx="200" ry="34" fill="#FFFFFF" opacity=".75"/><ellipse cx="980" cy="210" rx="160" ry="26" fill="#FFFFFF" opacity=".6"/>
-<rect y="520" width="1600" height="380" fill="url(#gc2w)"/>
-<path d="M900 560 C 1100 545 1300 575 1600 555" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5" fill="none"/>
-<polygon points="0,400 860,400 930,450 990,540 1040,640 1080,760 0,760" fill="url(#gc2c)"/>
-<path d="M0 520 C 300 530 600 515 960 528 L 1000 580 C 600 570 300 585 0 575 Z" fill="#D2A86E" opacity=".7"/>
-<path d="M0 640 C 300 650 640 632 1030 645 L 1060 700 C 640 690 300 705 0 695 Z" fill="#9C7752" opacity=".6"/>
-<polygon points="0,900 0,750 1090,750 1220,820 1600,850 1600,900" fill="#0B5E8C"/>
-<path d="M1060 770 C 1140 740 1220 760 1280 790" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" fill="none" opacity=".85"/>
-<rect x="0" y="388" width="870" height="18" fill="#6E9A47"/>
-<g transform="translate(180 0)"><polygon points="400,400 452,400 442,240 410,240" fill="#FFFFFF" stroke="#12304A" stroke-width="5"/><rect x="404" y="190" width="44" height="50" fill="#12304A"/><polygon points="398,190 454,190 426,160" fill="#C2362B"/>
-<rect x="470" y="330" width="170" height="70" fill="#F6F1E6" stroke="#12304A" stroke-width="5"/><polygon points="462,330 648,330 555,288" fill="#C2362B"/></g></svg><span class="ph-tag">Photo placeholder: waves at the foot of the bluff</span></div><div class="body"><span class="num">2</span><h3>What wears it down</h3><p>Rain, runoff, seeping springs and waves. Waves work slowly; big storms strike all at once.</p><span class="go">Read station 2 →</span></div></a><div class="card off rv"><div class="photo " role="img" aria-label="Photo placeholder: aerial view of the bluffs and shoreline"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gc3o" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4C75"/><stop offset="1" stop-color="#3A93BF"/></linearGradient>
-<linearGradient id="gc3g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7C45"/><stop offset="1" stop-color="#3F5A33"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gc3o)"/>
-<path d="M0 0 L980 0 C 940 140 1010 260 960 400 S 1020 640 950 900 L0 900 Z" fill="#E5D2A6"/>
-<path d="M0 0 L930 0 C 890 140 960 260 910 400 S 970 640 900 900 L0 900 Z" fill="#B58E5E"/>
-<path d="M0 0 L880 0 C 840 140 910 260 860 400 S 920 640 850 900 L0 900 Z" fill="url(#gc3g)"/>
-<path d="M985 0 C 945 140 1015 260 965 400 S 1025 640 955 900" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="10" fill="none"/>
-<path d="M1040 0 C 1000 140 1070 260 1020 400 S 1080 640 1010 900" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="5" fill="none"/>
-<rect x="420" y="380" width="60" height="60" fill="#F4F1EA"/><rect x="490" y="395" width="90" height="40" fill="#C9C3B6"/>
-<path d="M120 900 C 220 700 300 620 460 470" stroke="#D9CBA9" stroke-width="10" fill="none"/></svg><span class="ph-tag">Photo placeholder: aerial view of the bluffs and shoreline</span></div><div class="body"><span class="num">3</span><h3>A century of retreat</h3><p>Hundreds of feet of cliff lost in about 100 years, in bursts rather than a steady drip.</p><span class="go">Not in this prototype</span></div></div><div class="card off rv"><div class="photo " role="img" aria-label="Photo placeholder: a fresh slump on the bluff after a storm"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gc4s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26323F"/><stop offset="1" stop-color="#5D7184"/></linearGradient>
-<linearGradient id="gc4w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36576F"/><stop offset="1" stop-color="#162B3C"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gc4s)"/>
-<ellipse cx="400" cy="140" rx="520" ry="110" fill="#1D2833" opacity=".6"/><ellipse cx="1200" cy="200" rx="560" ry="120" fill="#1D2833" opacity=".5"/>
-<polygon points="0,300 520,300 600,400 660,560 700,700 0,700" fill="#7B6650"/>
-<rect y="560" width="1600" height="340" fill="url(#gc4w)"/>
-<path d="M560 700 C 640 600 760 590 840 640 C 760 640 700 660 680 720 Z" fill="#E8EEF2" opacity=".85"/>
-<path d="M700 760 C 900 700 1100 720 1300 760 S 1500 780 1600 760" stroke="#E8EEF2" stroke-opacity=".5" stroke-width="10" fill="none"/>
-<path d="M0 820 C 300 780 600 840 900 800 S 1400 820 1600 800" stroke="#E8EEF2" stroke-opacity=".3" stroke-width="8" fill="none"/>
-<g stroke="#C9D6DF" stroke-opacity=".35" stroke-width="3"><line x1="900" y1="60" x2="860" y2="200"/><line x1="1000" y1="40" x2="960" y2="180"/><line x1="1100" y1="80" x2="1060" y2="220"/><line x1="1240" y1="50" x2="1200" y2="190"/><line x1="1360" y1="90" x2="1320" y2="230"/></g></svg><span class="ph-tag">Photo placeholder: a fresh slump on the bluff after a storm</span></div><div class="body"><span class="num">4</span><h3>When the cliff lets go</h3><p>Whole sections slump off, and a few big storms took a huge share of the cliff in a few years.</p><span class="go">Not in this prototype</span></div></div><a class="card rv" href="#ch5"><div class="photo " role="img" aria-label="Photo placeholder: the lighthouse during the 1993 move"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gc5s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC6E3"/><stop offset="1" stop-color="#E4F1F8"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gc5s)"/>
-<rect y="600" width="1600" height="300" fill="#7E9A5A"/><rect y="600" width="1600" height="30" fill="#93AE6C"/>
-<g stroke="#4D4F52" stroke-width="10"><line x1="300" y1="760" x2="1500" y2="700"/><line x1="300" y1="800" x2="1500" y2="740"/></g>
-<rect x="640" y="660" width="380" height="40" fill="#3B3F44"/>
-<polygon points="700,660 800,660 785,330 715,330" fill="#F3EFE6" stroke="#2B2F33" stroke-width="6"/><rect x="718" y="260" width="64" height="70" fill="#2B2F33"/><polygon points="706,260 794,260 750,215" fill="#2B2F33"/>
-<rect x="810" y="520" width="200" height="140" fill="#E7E0D2" stroke="#2B2F33" stroke-width="6"/><polygon points="800,520 1020,520 910,450" fill="#7A3F2E"/>
-<path d="M1260 700 l40 -60 l40 60" stroke="#2B2F33" stroke-width="8" fill="none"/></svg><span class="ph-tag">Photo placeholder: the lighthouse during the 1993 move</span></div><div class="body"><span class="num">5</span><h3>Moving the lighthouse</h3><p>The bluff came so close the lighthouse had to be moved. How do you move a lighthouse?</p><span class="go">Read station 5 →</span></div></a><div class="card off rv"><div class="photo " role="img" aria-label="Photo placeholder: the lighthouse at dusk today"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gc6s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3A63"/><stop offset=".55" stop-color="#6F8FB4"/><stop offset="1" stop-color="#F2C9A6"/></linearGradient>
-<linearGradient id="gc6c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9A574"/><stop offset="1" stop-color="#6E5A45"/></linearGradient>
-<linearGradient id="gc6w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C6E95"/><stop offset="1" stop-color="#0F3352"/></linearGradient>
-<radialGradient id="gc6l" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF4C9" stop-opacity=".9"/><stop offset="1" stop-color="#FFF4C9" stop-opacity="0"/></radialGradient></defs>
-<rect width="1600" height="900" fill="url(#gc6s)"/>
-<rect y="560" width="1600" height="340" fill="url(#gc6w)"/>
-<path d="M0 600 C 300 590 520 640 760 610 S 1300 600 1600 615" stroke="#9CC2DD" stroke-opacity=".35" stroke-width="3" fill="none"/>
-<polygon points="0,430 820,430 900,470 960,560 1010,650 1060,760 0,760" fill="url(#gc6c)"/>
-<polygon points="0,610 1035,610 1060,760 0,760" fill="#5A4A3A" opacity=".55"/>
-<polygon points="0,900 0,740 1100,740 1240,820 1600,860 1600,900" fill="#0C2A44"/>
-<rect x="0" y="420" width="830" height="16" fill="#3E5632"/>
-<circle cx="420" cy="215" r="120" fill="url(#gc6l)"/>
-<polygon points="390,430 450,430 438,250 402,250" fill="#14253A"/><rect x="398" y="196" width="44" height="54" fill="#14253A"/><polygon points="392,196 448,196 420,166" fill="#14253A"/>
-<rect x="405" y="208" width="30" height="24" fill="#FFE9A8"/>
-<rect x="470" y="370" width="150" height="60" fill="#14253A"/><polygon points="462,370 628,370 545,330" fill="#14253A"/></svg><span class="ph-tag">Photo placeholder: the lighthouse at dusk today</span></div><div class="body"><span class="num">6</span><h3>What happens next</h3><p>The edge could reach the lighthouse again in a generation or two, sooner if erosion speeds up.</p><span class="go">Not in this prototype</span></div></div></div></div></section>
-<footer class="site"><div class="wrap"><span class="brand">The Moving Bluff</span><p>A coastal erosion story for the Block Island Southeast Lighthouse. Placeholder content and images for review.</p></div></footer>
-</section><section data-view="ch2" hidden>
-<header class="bar"><div class="wrap"><a class="brand" href="#home">The Moving Bluff</a><span class="stations label" aria-label="Chapter 2 of 6"><span class="st-txt">Station </span>2/6 <i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div><span class="progress" aria-hidden="true"></span></header>
-<div class="photo band-img" role="img" aria-label="Photo placeholder: waves at the foot of the bluff"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gh2s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DB4EA"/><stop offset="1" stop-color="#D9F0FB"/></linearGradient>
-<linearGradient id="gh2w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FA3D3"/><stop offset="1" stop-color="#0D6A9C"/></linearGradient>
-<linearGradient id="gh2c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBC98A"/><stop offset="1" stop-color="#B9895A"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gh2s)"/>
-<circle cx="1330" cy="150" r="70" fill="#FFF6D2"/>
-<ellipse cx="420" cy="140" rx="200" ry="34" fill="#FFFFFF" opacity=".75"/><ellipse cx="980" cy="210" rx="160" ry="26" fill="#FFFFFF" opacity=".6"/>
-<rect y="520" width="1600" height="380" fill="url(#gh2w)"/>
-<path d="M900 560 C 1100 545 1300 575 1600 555" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="5" fill="none"/>
-<polygon points="0,400 860,400 930,450 990,540 1040,640 1080,760 0,760" fill="url(#gh2c)"/>
-<path d="M0 520 C 300 530 600 515 960 528 L 1000 580 C 600 570 300 585 0 575 Z" fill="#D2A86E" opacity=".7"/>
-<path d="M0 640 C 300 650 640 632 1030 645 L 1060 700 C 640 690 300 705 0 695 Z" fill="#9C7752" opacity=".6"/>
-<polygon points="0,900 0,750 1090,750 1220,820 1600,850 1600,900" fill="#0B5E8C"/>
-<path d="M1060 770 C 1140 740 1220 760 1280 790" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" fill="none" opacity=".85"/>
-<rect x="0" y="388" width="870" height="18" fill="#6E9A47"/>
-<g transform="translate(180 0)"><polygon points="400,400 452,400 442,240 410,240" fill="#FFFFFF" stroke="#12304A" stroke-width="5"/><rect x="404" y="190" width="44" height="50" fill="#12304A"/><polygon points="398,190 454,190 426,160" fill="#C2362B"/>
-<rect x="470" y="330" width="170" height="70" fill="#F6F1E6" stroke="#12304A" stroke-width="5"/><polygon points="462,330 648,330 555,288" fill="#C2362B"/></g></svg><span class="ph-tag">Photo placeholder: waves at the foot of the bluff</span></div>
-<div class="chap-head"><div class="wrap"><div class="label red">Station 2</div><h1>What wears it down</h1><p class="dek">Four forces take the bluff apart. Scroll through them, or tap a marker on the drawing.</p></div></div>
-<section class="scrolly grid-bg"><div class="wrap">
-  <div class="stick"><div class="drawing"><div class="head label"><span>Section A–A · bluff face</span><span>Not to scale</span></div>
-    <div class="figure" data-active="rain"><svg class="bluff" viewBox="0 0 400 260" role="img" aria-label="Cross-section of the bluff: loose sandy layers on top, packed glacial till below, the lighthouse on top and the sea at the base, with the four forces marked">
-  <defs>
-<pattern id="v3-dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#FFF6E3"></rect><circle cx="2" cy="2" r="1" fill="#12304A"></circle><circle cx="6" cy="6" r="0.8" fill="#12304A"></circle></pattern>
-<pattern id="v3-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFFFF"></rect><line x1="0" y1="0" x2="0" y2="7" stroke="#12304A" stroke-width="1.6"></line></pattern>
-<pattern id="v3-waves" width="20" height="8" patternUnits="userSpaceOnUse"><rect width="20" height="8" fill="#D6F1FF"></rect><path d="M0 5 q5 -4 10 0 t10 0" fill="none" stroke="#007ACC" stroke-width="1.2"></path></pattern>
-</defs><rect class="b-sky" x="0" y="0" width="400" height="260"></rect>
-  <rect class="b-sea" x="0" y="214" width="400" height="46"></rect>
-  <path class="b-swell" d="M305 228 q12 -6 24 0 t24 0 t24 0 t24 0"></path>
-  <polygon class="b-sand" points="0,90 228,90 252,104 272,138 286,160 0,160"></polygon>
-  <polygon class="b-till" points="0,160 286,160 300,188 322,214 0,214"></polygon>
-  <polygon class="b-beach" points="318,212 400,212 400,220 322,221"></polygon>
-  <rect class="b-grass" x="0" y="86" width="228" height="5"></rect>
-  <g class="b-house"><polygon points="80,90 100,90 96,42 84,42"></polygon><rect x="82" y="30" width="16" height="12"></rect><polygon points="79,30 101,30 90,20"></polygon></g>
-  <g class="f f-rain"><line x1="300" y1="18" x2="294" y2="34"></line><line x1="324" y1="26" x2="318" y2="42"></line><line x1="348" y1="16" x2="342" y2="32"></line><line x1="312" y1="50" x2="306" y2="66"></line><line x1="338" y1="56" x2="332" y2="72"></line><line x1="290" y1="80" x2="284" y2="96"></line><line x1="360" y1="44" x2="354" y2="60"></line></g>
-  <path class="f f-runoff" d="M150 86 C196 86 222 87 236 94 S256 112 262 128"></path>
-  <g class="f f-seep"><path d="M200 158 C236 159 262 160 284 160"></path><path class="drop" d="M290 166 q4 6 0 9 q-4 -3 0 -9z"></path><path class="drop" d="M296 180 q4 6 0 9 q-4 -3 0 -9z"></path></g>
-  <path class="f f-waves" d="M372 206 C356 196 338 202 330 214 C342 206 354 207 362 214"></path>
-  <text class="b-label" x="16" y="130">Loose, sandy layers</text>
-  <text class="b-label b-label-dark" x="16" y="192">Packed glacial till</text>
-</svg><button type="button" class="hot" data-force="rain" style="left:82%;top:12%" aria-label="Rain" aria-pressed="false">1</button>
-<button type="button" class="hot" data-force="runoff" style="left:50%;top:24%" aria-label="Runoff" aria-pressed="false">2</button>
-<button type="button" class="hot" data-force="seep" style="left:77%;top:63%" aria-label="Seepage" aria-pressed="false">3</button>
-<button type="button" class="hot" data-force="waves" style="left:90%;top:84%" aria-label="Waves" aria-pressed="false">4</button></div></div></div>
-  <div class="steps2"><article class="step" data-step="rain" id="step-rain"><div class="n">1</div><div class="label red">Force 1 of 4 · Rain</div><h2>Rain hits the face</h2><p>Raindrops strike the bare face of the bluff, knocking loose sand and gravel and washing it downhill.</p><div class="row"><span class="label">How fast</span><span>A little at a time, every storm</span></div><div class="row"><span class="label">On site</span><span>Fresh grooves and loose sand at the foot of the face</span></div></article><article class="step" data-step="runoff" id="step-runoff"><div class="n">2</div><div class="label red">Force 2 of 4 · Runoff</div><h2>Runoff pours over the edge</h2><p>Water that lands on the ground above sheets toward the cliff and spills over the top, cutting gullies into the face.</p><div class="row"><span class="label">How fast</span><span>Worst when heavy rain falls fast</span></div><div class="row"><span class="label">On site</span><span>Gullies cut down from the top edge</span></div></article><article class="step" data-step="seep" id="step-seep"><div class="n">3</div><div class="label red">Force 3 of 4 · Seepage</div><h2>Springs burst from the cliff</h2><p>Groundwater soaks down through the loose upper layers and breaks out of the cliff face as springs, washing material out from inside.</p><div class="row"><span class="label">How fast</span><span>Worse after wet winters and springs</span></div><div class="row"><span class="label">On site</span><span>Dark, wet patches where the layers meet</span></div></article><article class="step" data-step="waves" id="step-waves"><div class="n">4</div><div class="label red">Force 4 of 4 · Waves</div><h2>Waves eat the base</h2><p>Waves pound the base of the bluff and carry away what falls. Undercut from below, the cliff above eventually comes down. Wave height matters even more than sea level rise.</p><div class="row"><span class="label">How fast</span><span>Slow and steady, until a big storm does it all at once</span></div><div class="row"><span class="label">On site</span><span>A steep, freshly cut toe at the base of the bluff</span></div></article></div>
-</div></section>
-<div class="wrap"><nav class="chapnav" aria-label="Chapter navigation"><a href="#home">All stations</a><a href="#ch5">Station 5 →</a></nav></div>
-</section><section data-view="ch5" hidden>
-<header class="bar"><div class="wrap"><a class="brand" href="#home">The Moving Bluff</a><span class="stations label" aria-label="Chapter 5 of 6"><span class="st-txt">Station </span>5/6 <i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div><span class="progress" aria-hidden="true"></span></header>
-<div class="photo band-img" role="img" aria-label="Photo placeholder: the lighthouse during the 1993 move"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gh5s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CC6E3"/><stop offset="1" stop-color="#E4F1F8"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gh5s)"/>
-<rect y="600" width="1600" height="300" fill="#7E9A5A"/><rect y="600" width="1600" height="30" fill="#93AE6C"/>
-<g stroke="#4D4F52" stroke-width="10"><line x1="300" y1="760" x2="1500" y2="700"/><line x1="300" y1="800" x2="1500" y2="740"/></g>
-<rect x="640" y="660" width="380" height="40" fill="#3B3F44"/>
-<polygon points="700,660 800,660 785,330 715,330" fill="#F3EFE6" stroke="#2B2F33" stroke-width="6"/><rect x="718" y="260" width="64" height="70" fill="#2B2F33"/><polygon points="706,260 794,260 750,215" fill="#2B2F33"/>
-<rect x="810" y="520" width="200" height="140" fill="#E7E0D2" stroke="#2B2F33" stroke-width="6"/><polygon points="800,520 1020,520 910,450" fill="#7A3F2E"/>
-<path d="M1260 700 l40 -60 l40 60" stroke="#2B2F33" stroke-width="8" fill="none"/></svg><span class="ph-tag">Photo placeholder: the lighthouse during the 1993 move</span></div>
-<div class="chap-head"><div class="wrap"><div class="label red">Station 5</div><h1>Moving the lighthouse</h1></div></div>
-<div class="wrap article"><article class="prose">
-  <p class="lead">By the early 1990s the bluff had come so close that the only way to save the Southeast Lighthouse was to pick it up and roll it inland.</p>
-  <h2 class="rv">A light on the edge</h2><p>The lighthouse first shone on February 1, 1875, more than 300 feet back from the top of the bluff. For generations that distance looked safe. But the bluff never stopped retreating: nearly 250 feet of it was lost over the next century, a little in ordinary years and in big bites whenever a major storm hit.</p><p>By 1984 only about 80 feet were left. By the 1990s the edge was only 55 feet from the building. One more bad storm season could have taken the ground out from under it.</p>
-  <aside class="note grid-bg rv"><span class="label">Field note</span>The 1993 move was planned around how fast the edge was retreating. The same erosion rates are used today to estimate when it could arrive again.</aside>
-  <h2 class="rv">On the endangered list</h2><p>The Coast Guard considered tearing the lighthouse down. Instead, islanders started a campaign to save it in 1983, and the Southeast Lighthouse Foundation was formed in 1986 to raise the money.</p><p>In 1990 and 1991 the National Trust for Historic Preservation named it one of America’s 11 Most Endangered Historic Places. Leaving it where it stood meant losing it to the sea, so the decision was made to move it while there was still room to work.</p>
-</article></div>
-<figure class="wide rv"><div class="photo " role="img" aria-label="Photo placeholder: the bluffs and the lighthouse grounds from above"><svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="gw5o" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B4C75"/><stop offset="1" stop-color="#3A93BF"/></linearGradient>
-<linearGradient id="gw5g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E7C45"/><stop offset="1" stop-color="#3F5A33"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#gw5o)"/>
-<path d="M0 0 L980 0 C 940 140 1010 260 960 400 S 1020 640 950 900 L0 900 Z" fill="#E5D2A6"/>
-<path d="M0 0 L930 0 C 890 140 960 260 910 400 S 970 640 900 900 L0 900 Z" fill="#B58E5E"/>
-<path d="M0 0 L880 0 C 840 140 910 260 860 400 S 920 640 850 900 L0 900 Z" fill="url(#gw5g)"/>
-<path d="M985 0 C 945 140 1015 260 965 400 S 1025 640 955 900" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="10" fill="none"/>
-<path d="M1040 0 C 1000 140 1070 260 1020 400 S 1080 640 1010 900" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="5" fill="none"/>
-<rect x="420" y="380" width="60" height="60" fill="#F4F1EA"/><rect x="490" y="395" width="90" height="40" fill="#C9C3B6"/>
-<path d="M120 900 C 220 700 300 620 460 470" stroke="#D9CBA9" stroke-width="10" fill="none"/></svg><span class="ph-tag">Photo placeholder: the bluffs and the lighthouse grounds from above</span></div><div class="wrap"><figcaption>The lighthouse grounds today, with the bluff edge to the right. Photo credit to come.</figcaption></div></figure>
-<div class="wrap"><article class="prose">
-  <div class="year rv" aria-hidden="true">1993</div>
-  <h2 class="rv">How do you move a lighthouse?</h2><p>The building was not taken apart. In August 1993, under the supervision of the U.S. Army Corps of Engineers, the tower and keeper’s house were moved together as a single piece, the same basic way engineers move any heavy masonry building.</p><ol class="traverse"><li class="rv"><span class="st">1</span><div><b>Brace the building</b><span>Weak points such as the chimneys were braced so nothing would crack or shift.</span></div></li><li class="rv"><span class="st">2</span><div><b>Lift on hydraulic jacks</b><span>Hydraulic jacks raised the tower and keeper’s house together, evenly, as one mass.</span></div></li><li class="rv"><span class="st">3</span><div><b>Set it on tracks</b><span>The building was lowered onto a system of metal tracks laid across the field.</span></div></li><li class="rv"><span class="st">4</span><div><b>Roll it inland</b><span>Hydraulic jacks moved the building along the tracks: 360 feet in all, in three legs.</span></div></li><li class="rv"><span class="st">5</span><div><b>Set it down</b><span>It was settled onto a new foundation with a reinforced concrete support system. The bottom of the old brick foundation is still in the ground at the original site.</span></div></li></ol>
-</article></div>
-<aside class="pull rv"><div class="wrap"><blockquote>It moved as one piece: the tower and dwelling together, nearly 2,000 tons, rolled 360 feet in three legs.</blockquote></div></aside>
-<div class="wrap"><article class="prose"><h2 class="rv">Time, not safety</h2><p>Moving the lighthouse bought time. It did not stop the bluff. Rain, runoff, springs and waves are still at work, and the edge is about 209 feet from the lighthouse today.</p><p>At historic rates the edge could reach it again in 65 to 120 years, and in about 50 if erosion speeds up. Chapter 6 looks at what happens next.</p></article>
-  <nav class="chapnav" aria-label="Chapter navigation"><a href="#ch2">← Station 2</a><a href="#home">All stations</a></nav></div>
-</section>
-<script>
+<a class="skip" href="#numbers">Skip to the numbers</a>
 
-var FORCES = {"rain": {"n": "1", "name": "Rain", "title": "Rain hits the face", "body": "Raindrops strike the bare face of the bluff, knocking loose sand and gravel and washing it downhill.", "pace": "A little at a time, every storm", "look": "Fresh grooves and loose sand at the foot of the face"}, "runoff": {"n": "2", "name": "Runoff", "title": "Runoff pours over the edge", "body": "Water that lands on the ground above sheets toward the cliff and spills over the top, cutting gullies into the face.", "pace": "Worst when heavy rain falls fast", "look": "Gullies cut down from the top edge"}, "seep": {"n": "3", "name": "Seepage", "title": "Springs burst from the cliff", "body": "Groundwater soaks down through the loose upper layers and breaks out of the cliff face as springs, washing material out from inside.", "pace": "Worse after wet winters and springs", "look": "Dark, wet patches where the layers meet"}, "waves": {"n": "4", "name": "Waves", "title": "Waves eat the base", "body": "Waves pound the base of the bluff and carry away what falls. Undercut from below, the cliff above eventually comes down. Wave height matters even more than sea level rise.", "pace": "Slow and steady, until a big storm does it all at once", "look": "A steep, freshly cut toe at the base of the bluff"}};
-var VIEWS = ['home','ch2','ch5'];
-function show(){
-  var h = (location.hash || '#home').slice(1);
-  var v = VIEWS.indexOf(h) >= 0 ? h : 'home';
-  document.querySelectorAll('[data-view]').forEach(function(s){ s.hidden = s.getAttribute('data-view') !== v; });
-  document.documentElement.setAttribute('data-current', v);
-  window.scrollTo(0,0);
-}
-window.addEventListener('hashchange', show); show();
-function pick(key){
-  var f = FORCES[key]; if(!f) return;
-  document.querySelectorAll('[data-force]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-force') === key)); });
-  document.querySelectorAll('.figure').forEach(function(fig){ fig.setAttribute('data-active', key); });
-  document.querySelectorAll('[data-slot]').forEach(function(el){ el.textContent = f[el.getAttribute('data-slot')]; });
-  if (typeof onPick === 'function') onPick(key);
-}
-document.addEventListener('click', function(e){ var b = e.target.closest('[data-force]'); if (b) pick(b.getAttribute('data-force')); });
-pick('waves');
+<!-- ============ DESKTOP (and tablet): one long page ============ -->
+<div class="desk">
+  <header class="hero" id="top">
+    <div class="hero__img" aria-hidden="true"></div>
+    <div class="hero__night" aria-hidden="true"></div>
+    <div class="hero__fade" aria-hidden="true"></div>
 
+    <nav class="topbar" aria-label="Chapter">
+      <a class="brand" href="#top">The Moving Bluff</a>
+      <ul class="topbar__links">
+        <li><a href="#numbers">Numbers</a></li>
+        <li><a href="#retreat">Retreat</a></li>
+        <li><a href="#timeline">Timeline</a></li>
+        <li><a href="#surveys">Surveys</a></li>
+        <li><a href="#studies">Studies</a></li>
+      </ul>
+      <span class="pill pill--outline">Station 3 of 6</span>
+    </nav>
 
-var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var fromScroll = false;
-function onPick(key){
-  document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('active', s.getAttribute('data-step') === key); });
-}
-// tapping a marker scrolls to its step
-document.addEventListener('click', function(e){
-  var b = e.target.closest('.hot'); if (!b) return;
-  var s = document.getElementById('step-' + b.getAttribute('data-force'));
-  if (s) s.scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'center'});
-});
-if ('IntersectionObserver' in window) {
-  // scrollytelling: the step crossing the middle of the screen drives the drawing
-  var so = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) pick(e.target.getAttribute('data-step')); }); }, {rootMargin: '-45% 0px -45% 0px'});
-  document.querySelectorAll('.step').forEach(function(s){ so.observe(s); });
-  // reveal on scroll (content stays visible when motion is reduced)
-  if (!REDUCE) {
-    document.documentElement.classList.add('io');
-    var ro = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); } }); }, {rootMargin: '0px 0px -8% 0px'});
-    document.querySelectorAll('.rv').forEach(function(el){ ro.observe(el); });
-  }
-}
-// reading progress on chapter pages
-function prog(){
-  var v = document.documentElement.getAttribute('data-current');
-  var bar = document.querySelector('[data-view="' + v + '"] .progress'); if (!bar) return;
-  var h = document.documentElement.scrollHeight - innerHeight;
-  bar.style.width = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
-}
-addEventListener('scroll', prog, {passive: true}); addEventListener('hashchange', prog); prog();
-pick('rain');
+    <div class="hero__copy">
+      <p class="pill pill--peach mono">Chapter 03 · Block Island Southeast Light</p>
+      <h1>A century of retreat.</h1>
+      <p class="hero__lede">How far has the edge moved, and how fast? In 1875 the lighthouse stood more than 300 feet from the edge. By the 1990s, it was 55.</p>
+      <div class="btns">
+        <a class="btn btn--ink" href="#numbers">Read the numbers</a>
+        <a class="btn btn--cream" href="#surveys">Step through the surveys</a>
+      </div>
+    </div>
+  </header>
 
-</script>
+  <main>
+    <!-- 01 -->
+    <section class="sec" id="numbers" aria-labelledby="h-numbers">
+      <p class="kicker mono">// 01 — The headline numbers</p>
+      <h2 id="h-numbers">Three hundred feet became fifty&#8209;five.</h2>
+      <p class="lede">When the lighthouse was built in 1875, it stood more than 300 feet from the edge of the bluff. Over the next century, nearly 250 feet of that ground was lost to erosion. By 1983, only about 75 to 80 feet remained. By the 1990s, the buildings were just 55 feet from the edge. The U.S. Coast Guard had been monitoring the bluff since the 1950s.</p>
+
+      <dl class="stats">
+        <div class="stat"><dt class="mono">1875 · as built</dt><dd>300+ ft</dd></div>
+        <div class="stat"><dt class="mono">1983</dt><dd>75–80 ft</dd></div>
+        <div class="stat"><dt class="mono">the 1990s</dt><dd class="pink">55 ft</dd></div>
+        <div class="stat"><dt class="mono">lost in a century</dt><dd class="gold">~250 ft</dd></div>
+      </dl>
+
+      <figure class="card instrument">
+        <div class="card__head">
+          <p class="mono label-light">Distance to the edge · to scale</p>
+          <span class="pill pill--light mono">Drawn to scale</span>
+        </div>
+        <div class="ruler" data-ruler="desktop" role="img" aria-label="Scale drawing: the lighthouse stood more than 300 feet from the edge in 1875, 75 to 80 feet in 1983, and 55 feet in the 1990s. Nearly 250 feet were lost to erosion."></div>
+        <figcaption class="source mono">Sources: BISE Cyclical Maintenance Plan, pp. 8, 11; Long-term Resilience Plan, p. 5 (AECOM, 2026).</figcaption>
+      </figure>
+
+      <div class="photos">
+        <figure class="card photo">
+          <img src="images/haer-24-bluffs-c1890.jpg" width="1096" height="668" loading="lazy" decoding="async" alt="Stereo photograph, about 1890: the light station sits at the top of the steep, gullied Mohegan Bluffs, with the ocean below to the right.">
+          <figcaption class="mono">ca. 1890 · the light and the Mohegan Bluffs, looking east · HAER, Library of Congress</figcaption>
+        </figure>
+        <figure class="card photo">
+          <img src="images/haer-25-fence-c1890.jpg" width="1096" height="668" loading="lazy" decoding="async" alt="Stereo photograph, about 1890: the brick keeper’s house and octagonal lighthouse tower behind a white picket fence, with a grassy lawn in front.">
+          <figcaption class="mono">ca. 1890 · the light looking northwest, picket fence · Mansfield Collection; HAER copy</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="statement" aria-label="The average rate">
+      <p class="statement__head">Over <span class="gold">2 feet</span> lost every year, on&nbsp;average.</p>
+      <p class="mono statement__sub">Across the full 113-year period, 1875 to 1988</p>
+    </section>
+
+    <!-- 02 -->
+    <section class="sec" id="retreat" aria-labelledby="h-retreat">
+      <p class="kicker mono">// 02 — Measured retreat</p>
+      <h2 id="h-retreat">The bluff moved fastest between 1909 and 1950.</h2>
+      <p class="lede">A 1988 National Park Service map measured how far the edge moved between four surveys. The middle period ran almost twice as fast as the others.</p>
+      <ol class="intervals">
+        <li class="card interval"><p class="interval__top mono"><span>01</span><span class="violet">Interval</span></p><h3>1875–1909</h3><p class="interval__rate">1.9 ft/yr</p><p class="interval__spec mono">34 yrs · 66 ft · 20 m · 0.6 m/yr</p></li>
+        <li class="card interval"><p class="interval__top mono"><span>02</span><span class="violet">Interval</span></p><h3>1909–1950</h3><p class="interval__rate pink">3.2 ft/yr</p><p class="interval__spec mono">41 yrs · 131 ft · 40 m · 1.0 m/yr</p></li>
+        <li class="card interval"><p class="interval__top mono"><span>03</span><span class="violet">Interval</span></p><h3>1950–1988</h3><p class="interval__rate">1.7 ft/yr</p><p class="interval__spec mono">38 yrs · 66 ft · 20 m · 0.5 m/yr</p></li>
+        <li class="card interval"><p class="interval__top mono"><span>04</span><span class="violet">Interval</span></p><h3>1875–1988 · whole period</h3><p class="interval__rate gold">2.3 ft/yr</p><p class="interval__spec mono">113 yrs · 262 ft · 80 m · 0.7 m/yr</p></li>
+      </ol>
+      <p class="source mono note">Measured off the southwest corner of the lighthouse property, so totals differ slightly from distances at the lighthouse. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>
+    </section>
+
+    <!-- 03 -->
+    <section class="sec" id="timeline" aria-labelledby="h-timeline">
+      <p class="kicker mono">// 03 — Timeline</p>
+      <h2 id="h-timeline">Erosion is episodic, not steady.</h2>
+      <p class="lede">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
+      <ol class="timeline">
+        <li><span class="tl__dot" style="--c:#8f74e0"></span><p class="tl__year">1875</p><span class="pill pill--dark mono" style="--c:#8f74e0">Built</span><p class="tl__text">300+ ft to the edge</p></li>
+        <li><span class="tl__dot" style="--c:#8f74e0"></span><p class="tl__year">1909</p><span class="pill pill--dark mono" style="--c:#8f74e0">Survey</span><p class="tl__text">1.9 ft a year so far</p></li>
+        <li><span class="tl__dot" style="--c:#fd75a8"></span><p class="tl__year">1950</p><span class="pill pill--dark mono" style="--c:#fd75a8">Survey</span><p class="tl__text">3.2 ft a year, the fastest</p></li>
+        <li><span class="tl__dot" style="--c:#8f74e0"></span><p class="tl__year">1988</p><span class="pill pill--dark mono" style="--c:#8f74e0">Survey</span><p class="tl__text">262 ft lost in all</p></li>
+        <li><span class="tl__dot" style="--c:#f5c54e"></span><p class="tl__year">1993</p><span class="pill pill--dark mono" style="--c:#f5c54e">Moved</span><p class="tl__text">Rolled 360 ft in three legs</p></li>
+      </ol>
+    </section>
+
+    <!-- 04 -->
+    <section class="sec" id="surveys" aria-labelledby="h-surveys">
+      <p class="kicker mono">// 04 — Survey by survey</p>
+      <h2 id="h-surveys">Watch the edge close in.</h2>
+      <p class="lede">In 1988, the Historic American Engineering Record drew the light station as it stood in 1875, 1909, 1950 and 1988. Step through the four plans.</p>
+      <div class="card plans">
+        <div class="card__head">
+          <p class="mono label-light">HAER sheet 3 of 12 · 1988</p>
+          <span class="pill pill--pink mono">Interactive</span>
+        </div>
+        <div class="stepper" data-stepper></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="sec" id="studies" aria-labelledby="h-studies">
+      <p class="kicker mono">// 05 — Later studies</p>
+      <h2 id="h-studies">What later studies found.</h2>
+      <div class="studies">
+        <article class="card study">
+          <p class="mono violet">Research</p>
+          <h3>Dr. Bryan A. Oakley’s findings</h3>
+          <p>Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
+          <p>His research found the bluff retreating about 0.75 feet a year on average between 1886 and 2018, with the rate <strong>more than doubling to 1.6 feet a year</strong> between 2011 and 2018. Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
+          <p>Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse.</p>
+          <p class="study__src mono">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
+        </article>
+        <article class="card study">
+          <p class="mono violet">Caveat</p>
+          <h3>Why the rates don’t agree</h3>
+          <p>The reports quote erosion rates from 0.1 to 3.2 feet a year. They come from different periods, different stretches of the bluff, and different methods, from historical maps to shoreline-change analysis.</p>
+          <p>Long-term averages make erosion look gradual, but they smooth out the big collapses. Catastrophic slope failures produce <strong>episodic bluff erosion that far exceeds the long-term rate</strong>. So the answer depends on which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p>
+          <p class="study__src mono">Source: Long-term Resilience Plan (AECOM, 2026), p. 22.</p>
+        </article>
+      </div>
+      <div class="sources">
+        <h3 class="kicker mono">// Sources</h3>
+        <ul class="mono">
+          <li>BISE Long-term Resilience Plan, Version 3. AECOM for South Fork Wind, July 21, 2026.</li>
+          <li>BISE Cyclical Maintenance Plan (draft). AECOM for South Fork Wind, June 4, 2026.</li>
+          <li>Block Island Southeast Light, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li>
+          <li>National Park Service bluff-retreat map, 1988 (LTR Figure 9, Table 3).</li>
+          <li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the LTR.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="h-next">
+      <p class="kicker mono pink">// Next — Chapter 04</p>
+      <h2 id="h-next">When the cliff lets go.</h2>
+      <div class="btns">
+        <a class="btn btn--gold" href="#chapter-4">Continue to chapter 04 →</a>
+        <a class="btn btn--line" href="#chapter-2">← Chapter 02</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>The Moving Bluff · Block Island Southeast Lighthouse</span>
+    <span>Station 3 of 6</span>
+  </footer>
+</div>
+
+<!-- ============ PHONE: one screen per swipe ============ -->
+<div class="phone" aria-label="Chapter 3, phone version">
+  <header class="ph-head">
+    <span class="brand">The Moving Bluff</span>
+    <span class="pill pill--outline-light">Station 3 of 6</span>
+  </header>
+  <div class="ph-progress" aria-hidden="true"><span></span></div>
+
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Chapter 3 screens">
+
+    <section class="screen screen--cover" data-name="Cover" aria-label="Screen 1 of 15, cover">
+      <div class="cover__fade" aria-hidden="true"></div>
+      <div class="cover__top">
+        <p class="pill pill--peach mono">Chapter 03 · Block Island SE Light</p>
+        <h1>A century of retreat.</h1>
+        <p class="cover__lede">How far has the edge moved, and how fast?</p>
+      </div>
+      <nav class="cover__toc" aria-label="In this chapter">
+        <p class="kicker mono">// In this chapter</p>
+        <ul>
+          <li><button type="button" data-goto="1"><span class="mono">02</span> Headline numbers</button></li>
+          <li><button type="button" data-goto="5"><span class="mono">06</span> Measured retreat</button></li>
+          <li><button type="button" data-goto="9"><span class="mono">10</span> Survey by survey</button></li>
+          <li><button type="button" data-goto="10"><span class="mono">11</span> Later studies</button></li>
+          <li><button type="button" data-goto="13"><span class="mono">14</span> Sources</button></li>
+        </ul>
+        <button type="button" class="cover__go" data-goto="1">Swipe to begin →</button>
+      </nav>
+    </section>
+
+    <section class="screen" data-name="Headline numbers">
+      <p class="kicker mono">// 01 — The headline numbers</p>
+      <h2>Three hundred feet became fifty&#8209;five.</h2>
+      <p class="body">When the lighthouse was built in 1875, it stood more than 300 feet from the edge of the bluff. Over the next century, nearly 250 feet of that ground was lost to erosion. By 1983, only about 75 to 80 feet remained. By the 1990s, the buildings were just 55 feet from the edge. The U.S. Coast Guard had been monitoring the bluff since the 1950s.</p>
+    </section>
+
+    <section class="screen" data-name="Distance to the edge">
+      <p class="kicker mono">// 01 — Distance to the edge</p>
+      <dl class="ph-stats">
+        <div><dd>300+ ft</dd><dt class="mono">1875 · as built</dt></div>
+        <div><dd>75–80 ft</dd><dt class="mono">1983</dt></div>
+        <div><dd class="pink">55 ft</dd><dt class="mono">the 1990s</dt></div>
+      </dl>
+      <div class="card ph-ruler">
+        <div class="ruler" data-ruler="mobile" role="img" aria-label="Scale drawing: 300 feet from the edge in 1875, 75 to 80 feet in 1983, 55 feet in the 1990s."></div>
+      </div>
+      <p class="source mono">Sources: BISE Cyclical Maintenance Plan, pp. 8, 11; Long-term Resilience Plan, p. 5 (AECOM, 2026).</p>
+    </section>
+
+    <section class="screen" data-name="From the archive">
+      <p class="kicker mono">// 01 — From the archive</p>
+      <figure class="ph-photo">
+        <img src="images/haer-24-bluffs-c1890.jpg" width="1096" height="668" loading="lazy" decoding="async" alt="Stereo photograph, about 1890: the light station at the top of the steep, gullied Mohegan Bluffs.">
+        <figcaption class="mono">ca. 1890 · the light and the Mohegan Bluffs, looking east · HAER, LOC</figcaption>
+      </figure>
+      <figure class="ph-photo">
+        <img src="images/haer-25-fence-c1890.jpg" width="1096" height="668" loading="lazy" decoding="async" alt="Stereo photograph, about 1890: the keeper’s house and lighthouse tower behind a white picket fence.">
+        <figcaption class="mono">ca. 1890 · looking northwest, picket fence · Mansfield Coll.; HAER copy</figcaption>
+      </figure>
+    </section>
+
+    <section class="screen screen--night screen--center" data-name="The average">
+      <p class="kicker mono">// 02 — The average</p>
+      <p class="ph-statement">Over <span class="gold">2 feet</span> lost every year, on&nbsp;average.</p>
+      <p class="mono muted">Across the full 113-year period, 1875 to 1988.</p>
+    </section>
+
+    <section class="screen" data-name="Measured retreat">
+      <p class="kicker mono">// 02 — Measured retreat</p>
+      <h2>Fastest between 1909 and&nbsp;1950.</h2>
+      <p class="body">A 1988 National Park Service map measured how far the edge moved between four surveys.</p>
+      <div class="card interval ph-interval"><p class="interval__top mono"><span>01</span><span class="violet">Interval</span></p><h3>1875–1909</h3><p class="interval__rate">1.9 ft/yr</p><p class="interval__spec mono">34 yrs · 66 ft · 20 m</p></div>
+      <div class="card interval ph-interval"><p class="interval__top mono"><span>02</span><span class="violet">Interval</span></p><h3>1909–1950</h3><p class="interval__rate pink">3.2 ft/yr</p><p class="interval__spec mono">41 yrs · 131 ft · 40 m</p></div>
+    </section>
+
+    <section class="screen" data-name="Measured retreat, cont.">
+      <p class="kicker mono">// 02 — Measured retreat, cont.</p>
+      <div class="card interval ph-interval"><p class="interval__top mono"><span>03</span><span class="violet">Interval</span></p><h3>1950–1988</h3><p class="interval__rate">1.7 ft/yr</p><p class="interval__spec mono">38 yrs · 66 ft · 20 m</p></div>
+      <div class="card interval ph-interval"><p class="interval__top mono"><span>04</span><span class="violet">Interval</span></p><h3>1875–1988 · whole</h3><p class="interval__rate gold">2.3 ft/yr</p><p class="interval__spec mono">113 yrs · 262 ft · 80 m</p></div>
+      <p class="source mono">Measured off the southwest corner of the lighthouse property. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>
+    </section>
+
+    <section class="screen" data-name="Episodic">
+      <p class="kicker mono">// 03 — Episodic</p>
+      <h2>Erosion is episodic, not&nbsp;steady.</h2>
+      <p class="body">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
+    </section>
+
+    <section class="screen" data-name="Timeline">
+      <p class="kicker mono">// 03 — Timeline</p>
+      <ol class="ph-timeline">
+        <li style="--c:#8f74e0"><p class="tl__year">1875</p><p><span class="mono">Built</span> · 300+ ft from the edge</p></li>
+        <li style="--c:#8f74e0"><p class="tl__year">1950s</p><p><span class="mono">Watched</span> · Coast Guard begins monitoring</p></li>
+        <li style="--c:#8f74e0"><p class="tl__year">1983</p><p><span class="mono">Closing in</span> · 75 to 80 ft remain</p></li>
+        <li style="--c:#fd75a8"><p class="tl__year">1990s</p><p><span class="mono">At the edge</span> · Buildings 55 ft from the edge</p></li>
+        <li style="--c:#f5c54e"><p class="tl__year">1993</p><p><span class="mono">Moved</span> · Rolled 360 ft back in three legs</p></li>
+      </ol>
+    </section>
+
+    <section class="screen" data-name="Survey by survey">
+      <p class="kicker mono">// 04 — Survey by survey · interactive</p>
+      <div class="stepper stepper--phone" data-stepper></div>
+    </section>
+
+    <section class="screen" data-name="Later studies">
+      <p class="kicker mono">// 05 — Later studies</p>
+      <h2>What later studies found.</h2>
+      <p class="body">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
+      <p class="body">His research found the bluff retreating about 0.75 feet a year on average between 1886 and 2018, with the rate <strong>more than doubling to 1.6 feet a year</strong> between 2011 and 2018.</p>
+    </section>
+
+    <section class="screen" data-name="Near the lighthouse">
+      <p class="kicker mono">// 05 — Near the lighthouse</p>
+      <p class="body">Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
+      <p class="body">Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
+      <p class="source mono">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
+    </section>
+
+    <section class="screen" data-name="Why rates differ">
+      <p class="kicker mono">// 05 — Caveat</p>
+      <h2>Why the rates don’t agree.</h2>
+      <p class="body">The reports quote rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p>
+      <p class="body">Long-term averages smooth out the big collapses. Catastrophic slope failures produce <strong>episodic bluff erosion that far exceeds the long-term rate</strong>. So the answer depends on where and when you measure.</p>
+      <p class="source mono">Source: LTR (AECOM, 2026), p. 22.</p>
+    </section>
+
+    <section class="screen" data-name="Sources">
+      <p class="kicker mono">// 06 — Sources</p>
+      <ul class="ph-sources mono">
+        <li>BISE Long-term Resilience Plan, Version 3. AECOM for South Fork Wind, July 21, 2026.</li>
+        <li>BISE Cyclical Maintenance Plan (draft). AECOM for South Fork Wind, June 4, 2026.</li>
+        <li>Block Island Southeast Light, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li>
+        <li>National Park Service bluff-retreat map, 1988 (LTR Figure 9, Table 3).</li>
+        <li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the LTR.</li>
+      </ul>
+    </section>
+
+    <section class="screen screen--center" data-name="Next chapter">
+      <p class="kicker mono pink">// Next — Chapter 04</p>
+      <h2 class="ph-next">When the cliff lets go.</h2>
+      <div class="btns btns--stack">
+        <a class="btn btn--gold" href="#chapter-4">Continue to chapter 04 →</a>
+        <a class="btn btn--line" href="#chapter-2">← Chapter 02</a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="ph-bar" aria-label="Screens">
+    <button type="button" class="ph-arrow" data-dir="-1" aria-label="Previous screen">←</button>
+    <p class="ph-where" aria-live="polite"><span class="ph-name">Chapter 3 · Cover</span><span class="ph-count mono">Screen 1 of 15</span></p>
+    <button type="button" class="ph-arrow" data-dir="1" aria-label="Next screen">→</button>
+  </nav>
+</div>
+
+<script src="app.js" defer></script>
 </body>
 </html>
