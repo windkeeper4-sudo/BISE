@@ -37,7 +37,7 @@ def bluff(seed, x_left, x_edge, top, x_toe, toe_y, jag=6, bottom=H + 40):
         x = x_edge + (x_toe - x_edge) * (t ** 1.35) + r.uniform(-jag, jag) * (1 - t * 0.5)
         y = top + (toe_y - top) * t + r.uniform(-jag * 0.4, jag * 0.4)
         face.append((x, y))
-    pts = [(x_left - 60, bottom)] + [(x_left - 60, top + 2)] + topline + face + [(x_toe + 40, bottom)]
+    pts = [(x_left - 60, bottom)] + [(x_left - 60, top + 2)] + topline + face + [(x_toe + (bottom - toe_y) * 0.55, bottom)]
     return fmt(pts)
 
 
@@ -209,7 +209,7 @@ def build():
     <g id="n-moon" opacity=".55">{''.join(f'<rect x="{520 + random.Random(90 + i).uniform(-30, 30):.0f}" y="{SEA + 118 + i * 8}" width="{34 - i * 3}" height="1.4" fill="#ece8f5"/>' for i in range(7))}</g>
     <g id="n-3">{band(61, SEA + 150, 6, 40, '#2b2850')}</g>
     <g id="n-2">
-      <path d="{bluff(63, -60, 215, SEA + 40, 320, SEA + 170, jag=5)}" fill="#1a1733"/>
+      <path d="{bluff(63, -60, 215, SEA + 40, 320, SEA + 170, jag=5, bottom=H + 500)}" fill="#1a1733"/>
       <g id="lighthouse-night">
         <polygon id="beamL" points="170,{SEA + 41 - 57} 630,{SEA + 41 - 100} 630,{SEA + 41 - 14}" fill="url(#beam)" opacity="0"/>
         <circle cx="170" cy="{SEA + 41 - 57.5}" r="22" fill="url(#lamp)" id="lampGlow"/>
