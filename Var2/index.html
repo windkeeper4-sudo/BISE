@@ -18,7 +18,7 @@
 <div class="desk">
 <header class="site-head" data-head>
   <a class="brand" href="#hero" aria-label="The Moving Bluff, top of chapter">
-    <span class="mark" aria-hidden="true"><i class="t q" style="--tb:var(--paper);--tf:var(--amber);--r:3"><b></b></i><i class="t dot" style="--tb:var(--paper);--tf:var(--ink)"><b></b></i></span>
+    <span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>
     <span>the moving bluff</span>
   </a>
   <nav class="nav" aria-label="Chapter">
@@ -34,28 +34,20 @@
 
 <section id="hero" class="hero">
   <div class="hero-grid">
-    <div class="fig" aria-hidden="true">
-      <i class="t q big" data-turn="-1" style="--tb:var(--sky);--tf:var(--ink);--r:0"><b></b><em class="eye"></em></i>
-      <i class="t q" data-turn="2" style="--tb:var(--ink);--tf:var(--amber);--r:1"><b></b></i>
-      <i class="t q" data-turn="-2" style="--tb:var(--ink);--tf:var(--pink);--r:2"><b></b></i>
-      <i class="t q" data-turn="-1" style="--tb:var(--ink);--tf:var(--light);--r:3"><b></b></i>
-      <i class="t q" data-turn="-1" style="--tb:var(--ink);--tf:var(--sky);--r:2"><b></b></i>
-      <i class="t q" data-turn="2" style="--tb:var(--amber);--tf:var(--ink);--r:1"><b></b></i>
-      <i class="t q" data-turn="-2" style="--tb:var(--amber);--tf:var(--ink);--r:2"><b></b></i>
-      <i class="t q" data-turn="-1" style="--tb:var(--pink);--tf:var(--ink);--r:0"><b></b></i>
-      <i class="t q" data-turn="-1" style="--tb:var(--pink);--tf:var(--ink);--r:1"><b></b></i>
-    </div>
-    <!-- three pills = the three survey intervals, widths to scale with their rates (1.9, 3.2, 1.7 ft/yr) -->
-    <div class="pills" aria-hidden="true"><i style="--w:59%"></i><i style="--w:100%"></i><i style="--w:53%"></i></div>
-    <h1 class="h1"><span class="h1-top"><span class="eyebrow">Chapter 3 · Block Island Southeast Light</span><span data-echo="2">A century of</span></span> <span class="h1-big" style="--len:7">Retreat</span></h1>
-    <div class="intro">
-      <p class="lead"><strong>How far has the edge moved, and how fast?</strong> In 1875 the lighthouse stood more than 300 feet from the edge of the bluff. By the 1990s, it was 55.</p>
+    <div class="fig" aria-hidden="true" data-tiles="q:sky/ink/3 circ:amber/ink h:pink/ink/2 lh:ink h:sky/light/0 | circ:ink/amber q:light/pink/0 stripes:sky/ink cliff:ink/amber q:pink/ink/1 | h:amber/sky/0 waves:ink/sky waves:sky/ink waves:ink/pink q:amber/ink/2"></div>
+    <div class="side">
+      <p class="eyebrow">Chapter 3 · Block Island Southeast Light</p>
+      <p class="side-h">How far has the edge moved, and how fast?</p>
+      <p class="lead">In 1875 the lighthouse stood more than 300 feet from the edge of the bluff. By the 1990s, it was 55.</p>
       <div class="actions">
         <a class="btn" href="#numbers">Read the numbers</a>
         <a class="lnk" href="#surveys">See the surveys →</a>
       </div>
     </div>
-    <div class="band" aria-hidden="true"><i class="t q corner" style="--tb:var(--ink);--tf:var(--pink)"><b></b></i></div>
+    <div class="band">
+      <i class="t q corner" data-turn="1" aria-hidden="true" style="--tb:var(--ink);--tf:var(--pink);--r:0"><b></b></i>
+      <h1 class="h1"><span class="h1-top">A century of</span><span class="h1-big" data-echo="2" style="--len:7">Retreat</span></h1>
+    </div>
     <i class="shade" aria-hidden="true"></i>
   </div>
 </section>
@@ -69,17 +61,17 @@
     </figure>
     <ul class="principles">
       <li data-reveal>
-        <i class="t q" data-turn="1" aria-hidden="true" style="--tb:var(--amber);--tf:var(--ink);--r:0"><b></b></i>
+        <i class="t" data-tile="circ:amber/ink" aria-hidden="true"></i>
         <h3 class="h3">75–80 ft</h3>
         <p>was all that remained by 1983.</p>
       </li>
       <li data-reveal>
-        <i class="t h" data-turn="1" aria-hidden="true" style="--tb:var(--pink);--tf:var(--ink);--r:0"><b></b></i>
+        <i class="t" data-tile="h:pink/ink/0" data-turn="1" aria-hidden="true"></i>
         <h3 class="h3">55 ft</h3>
         <p>between the buildings and the edge by the 1990s.</p>
       </li>
       <li data-reveal>
-        <i class="t ring" data-turn="1" aria-hidden="true" style="--tb:var(--sky);--tf:var(--ink);--r:0"><b></b></i>
+        <i class="t" data-tile="stripes:sky/ink" aria-hidden="true"></i>
         <h3 class="h3">Since the 1950s</h3>
         <p>the U.S. Coast Guard has monitored the bluff.</p>
       </li>
@@ -90,7 +82,7 @@
 <section id="retreat" class="courses">
   <div class="wrap">
     <div class="sec-head">
-      <h2 class="h2">Measured retreat, 1875–1988</h2>
+      <h2 class="h2">Measured retreat, <span class="nw">1875–1988</span></h2>
       <p class="lead">A 1988 National Park Service map measured how far the edge moved between four surveys. The middle period, 1909 to 1950, ran almost twice as fast as the others.</p>
     </div>
     <ul class="c-list" data-grow>
@@ -148,7 +140,7 @@
 
 <section id="episodic" class="manifesto">
   <div class="mf-stage">
-    <h2 class="mf-word fill"><span class="fit" data-echo="3" data-echo-inks style="--len:8">Episodic</span></h2>
+    <h2 class="mf-word fill"><span class="fit" data-echo="3" data-echo-inks style="--len:7">Erosion</span></h2>
     <p class="mf-text">Erosion is episodic, not steady. Between 1909 and 1950, retreat along the southwest corner of the property ran at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
   </div>
 </section>
@@ -162,16 +154,16 @@
     <div class="w-wrap">
       <div class="w-grid">
         <figure class="w-it w-a" data-from="l"><img src="../images/haer-24-bluffs-c1890.jpg" alt="Stereo photograph, about 1890: the light station at the top of the steep, gullied Mohegan Bluffs." loading="lazy"><figcaption>The light and the Mohegan Bluffs, looking east, ca. 1890 · HAER, Library of Congress</figcaption></figure>
-        <i class="w-it t q w-s1" data-from="d" aria-hidden="true" style="--tb:var(--amber);--tf:var(--ink);--r:1"><b></b></i>
+        <i class="w-it t w-s1" data-tile="lh:ink" data-from="d" aria-hidden="true"></i>
         <figure class="w-it w-b" data-from="d"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial photograph, 1962: the light station and outbuildings above the eroding bluff edge." loading="lazy"><figcaption>U.S. Coast Guard aerial, 1962 · HAER, Library of Congress</figcaption></figure>
         <figure class="w-it w-c" data-from="r"><img src="../images/haer-25-fence-c1890.jpg" alt="Stereo photograph, about 1890: the keeper’s house and lighthouse tower behind a white picket fence." loading="lazy"><figcaption>The light looking northwest, ca. 1890 · Mansfield Collection · HAER, Library of Congress</figcaption></figure>
-        <i class="w-it t h w-s2" data-from="l" aria-hidden="true" style="--tb:var(--pink);--tf:var(--ink);--r:0"><b></b></i>
+        <i class="w-it t w-s2" data-tile="waves:sky/ink" data-from="l" aria-hidden="true"></i>
         <figure class="w-it w-d w-plan" data-from="u"><img src="../images/plan-1950.jpg" alt="HAER site plan of the light station in 1950." loading="lazy"><figcaption>Site plan, 1950 · HAER sheet 3</figcaption></figure>
-        <i class="w-it t ring w-s3" data-from="r" aria-hidden="true" style="--tb:var(--sky);--tf:var(--ink);--r:2"><b></b></i>
+        <i class="w-it t w-s3" data-tile="cliff:ink/amber" data-from="r" aria-hidden="true"></i>
         <figure class="w-it w-e w-plan" data-from="l"><img src="../images/plan-all.jpg" alt="HAER 1988 site plan with the 1873, 1909 and 1950 edges marked below the bluff." loading="lazy"><figcaption>Every earlier edge, on the 1988 plan · HAER sheet 3</figcaption></figure>
         <figure class="w-it w-f w-plan" data-from="u"><img src="../images/plan-1875.jpg" alt="HAER site plan of the light station as built in 1875." loading="lazy"><figcaption>As built, 1875</figcaption></figure>
-        <i class="w-it t q w-s4" data-from="d" aria-hidden="true" style="--tb:var(--ink);--tf:var(--amber);--r:3"><b></b></i>
-        <i class="w-it t dot w-s5" data-from="r" aria-hidden="true" style="--tb:var(--pink);--tf:var(--ink)"><b></b></i>
+        <i class="w-it t w-s4" data-tile="circ:pink/ink" data-from="d" aria-hidden="true"></i>
+        <i class="w-it t w-s5" data-tile="waves:ink/pink" data-from="r" aria-hidden="true"></i>
       </div>
     </div>
   </div>
@@ -215,9 +207,9 @@
       <p class="lead">Research by Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
     </div>
     <ul class="tu-grid" data-print>
-      <li class="tu"><figure class="tu-photo" style="--tb:var(--amber)"><i class="t q tu-tile" style="--tb:var(--amber);--tf:var(--ink);--r:0"><b></b></i><span class="tu-fig">0.75</span></figure><h3 class="h3">0.75 ft a year</h3><p class="tu-role">Average retreat, 1886–2018. Along the southeast coast, more than 90 feet over that period, and over 300 feet in places.</p></li>
-      <li class="tu"><figure class="tu-photo" style="--tb:var(--pink)"><i class="t h tu-tile" style="--tb:var(--pink);--tf:var(--ink);--r:0"><b></b></i><span class="tu-fig">1.6</span></figure><h3 class="h3">1.6 ft a year</h3><p class="tu-role">Between 2011 and 2018, the rate more than doubled.</p></li>
-      <li class="tu"><figure class="tu-photo" style="--tb:var(--sky)"><i class="t ring tu-tile" style="--tb:var(--sky);--tf:var(--ink);--r:0"><b></b></i><span class="tu-fig">0.1–1.4</span></figure><h3 class="h3">0.1–1.4 ft a year</h3><p class="tu-role">Shoreline-change studies of the island’s southeast corner, with some of the highest rates close to the lighthouse.</p></li>
+      <li class="tu"><figure class="tu-photo" style="--tb:var(--amber)"><i class="t tu-tile" data-tile="circ:amber/ink"></i><span class="tu-fig">0.75</span></figure><h3 class="h3">0.75 ft a year</h3><p class="tu-role">Average retreat, 1886–2018. Along the southeast coast, more than 90 feet over that period, and over 300 feet in places.</p></li>
+      <li class="tu"><figure class="tu-photo" style="--tb:var(--pink)"><i class="t tu-tile" data-tile="q:pink/ink/2"></i><span class="tu-fig">1.6</span></figure><h3 class="h3">1.6 ft a year</h3><p class="tu-role">Between 2011 and 2018, the rate more than doubled.</p></li>
+      <li class="tu"><figure class="tu-photo" style="--tb:var(--sky)"><i class="t tu-tile" data-tile="h:sky/ink/2"></i><span class="tu-fig">0.1–1.4</span></figure><h3 class="h3">0.1–1.4 ft a year</h3><p class="tu-role">Shoreline-change studies of the island’s southeast corner, with some of the highest rates close to the lighthouse.</p></li>
     </ul>
     <p class="tu-src">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
   </div>
@@ -262,8 +254,8 @@
         <i class="vo-shape t h" aria-hidden="true" style="--tb:var(--pink);--tf:var(--ink);--r:2"><b></b></i>
       </li>
       <li class="vo-card" style="--tb:var(--ink);--tx:var(--light)">
-        <blockquote><p>On which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p></blockquote>
-        <p class="vo-who"><strong>So it depends</strong></p>
+        <blockquote><p>It depends on which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p></blockquote>
+        <p class="vo-who"><strong>No two are the same</strong></p>
         <i class="vo-shape t ring" aria-hidden="true" style="--tb:var(--ink);--tf:var(--amber);--r:2"><b></b></i>
       </li>
     </ul>
@@ -273,7 +265,7 @@
 <section id="next" class="contact">
   <div class="wrap">
     <p class="ct-kicker">Next</p>
-    <h2 class="ct-word fill"><span class="fit" data-echo="2" style="--len:13">When the cliff</span><span class="fit fit2" style="--len:7">lets go</span></h2>
+    <h2 class="ct-word fill"><span class="fit" style="--len:13">When the cliff</span><span class="fit fit2" data-echo="2" style="--len:7">lets go</span></h2>
     <div class="ct-grid">
       <div class="ct-info">
         <div class="actions">
@@ -281,14 +273,7 @@
           <a class="btn" href="#chapter-4">Chapter 04</a>
         </div>
       </div>
-      <div class="ct-fig" aria-hidden="true">
-        <i class="t q" data-turn="1" style="--tb:var(--sky);--tf:var(--light);--r:3"><b></b></i>
-        <i class="t q" data-turn="-1" style="--tb:var(--sky);--tf:var(--light);--r:0"><b></b></i>
-        <i class="t h" data-turn="2" style="--tb:var(--amber);--tf:var(--ink);--r:0"><b></b></i>
-        <i class="t q" data-turn="-1" style="--tb:var(--pink);--tf:var(--ink);--r:1"><b></b></i>
-        <i class="t ring" data-turn="1" style="--tb:var(--amber);--tf:var(--ink);--r:2"><b></b></i>
-        <i class="t q" data-turn="2" style="--tb:var(--pink);--tf:var(--light);--r:2"><b></b></i>
-      </div>
+      <div class="ct-fig" aria-hidden="true" data-tiles="q:sky/light/3 circ:amber/ink h:pink/ink/2 | lh:ink waves:sky/ink q:amber/ink/1"></div>
     </div>
   </div>
 </section>
@@ -298,11 +283,10 @@
 <footer class="foot">
   <div class="wrap foot-grid">
     <a class="brand" href="#hero" aria-label="The Moving Bluff, back to top">
-      <span class="mark" aria-hidden="true"><i class="t q" style="--tb:var(--paper);--tf:var(--amber);--r:3"><b></b></i><i class="t dot" style="--tb:var(--paper);--tf:var(--ink)"><b></b></i></span>
+      <span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>
       <span>the moving bluff</span>
     </a>
     <p class="foot-src">Sources: BISE Long-term Resilience Plan v3, July 21, 2026, and Cyclical Maintenance Plan (draft), June 4, 2026 (AECOM for South Fork Wind) · Block Island Southeast Light, HAER RI,5-NESH,1-, Library of Congress · National Park Service bluff-retreat map, 1988 (LTR Figure 9, Table 3) · Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the LTR.</p>
-    <p class="foot-copy">Station 3 of 6 · Variant D. Motion after the tokenhaus demo (instalanding.ai).</p>
   </div>
   <div class="inks" aria-hidden="true"><i style="--c:var(--amber)"></i><i style="--c:var(--pink)"></i><i style="--c:var(--sky)"></i><i style="--c:var(--ink)"></i></div>
 </footer>
@@ -311,7 +295,7 @@
 <!-- =================== PHONE: one screen per swipe =================== -->
 <div class="phone" aria-label="Chapter 3, phone version">
   <header class="ph-head">
-    <span class="brand"><span class="mark" aria-hidden="true"><i class="t q" style="--tb:var(--paper);--tf:var(--amber);--r:3"><b></b></i><i class="t dot" style="--tb:var(--paper);--tf:var(--ink)"><b></b></i></span>the moving bluff</span>
+    <span class="brand"><span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>the moving bluff</span>
     <span class="ph-pill">Station 3 of 6</span>
   </header>
   <div class="ph-progress" aria-hidden="true"><span></span></div>
@@ -320,20 +304,10 @@
 
     <section class="screen s-cover" data-name="Cover">
       <div class="pc-grid">
-        <div class="pc-fig" aria-hidden="true">
-          <i class="t q" data-turn="-1" style="--tb:var(--sky);--tf:var(--ink);--r:0"><b></b></i>
-          <i class="t q" data-turn="2" style="--tb:var(--ink);--tf:var(--amber);--r:1"><b></b></i>
-          <i class="t q" data-turn="-2" style="--tb:var(--ink);--tf:var(--pink);--r:2"><b></b></i>
-          <i class="t q" data-turn="-1" style="--tb:var(--ink);--tf:var(--light);--r:3"><b></b></i>
-          <i class="t q" data-turn="2" style="--tb:var(--amber);--tf:var(--ink);--r:1"><b></b></i>
-          <i class="t q" data-turn="-2" style="--tb:var(--amber);--tf:var(--ink);--r:2"><b></b></i>
-          <i class="t q" data-turn="-1" style="--tb:var(--pink);--tf:var(--ink);--r:0"><b></b></i>
-          <i class="t q" data-turn="1" style="--tb:var(--pink);--tf:var(--ink);--r:1"><b></b></i>
-        </div>
+        <div class="pc-fig" aria-hidden="true" data-tiles="q:sky/ink/3 lh:ink h:pink/ink/2 circ:amber/ink | cliff:ink/amber stripes:sky/ink circ:ink/amber q:pink/ink/1 | waves:ink/sky waves:sky/ink waves:ink/pink q:amber/ink/2"></div>
         <p class="pc-top"><span class="eyebrow">Chapter 3 · Block Island SE Light</span><span>A century of</span></p>
-        <p class="pc-big fill"><span class="fit" style="--len:7">Retreat</span></p>
+        <p class="pc-big fill"><span class="fit" data-echo="2" style="--len:7">Retreat</span></p>
         <div class="pc-intro"><p>How far has the edge moved, and how fast?</p><button type="button" class="btn btn-sm" data-goto="1">Swipe to begin →</button></div>
-        <div class="pills pc-pills" aria-hidden="true"><i style="--w:59%"></i><i style="--w:100%"></i><i style="--w:53%"></i></div>
       </div>
     </section>
 
@@ -357,7 +331,7 @@
     <section class="screen s-paper" data-name="Archive">
       <p class="ph-k">From the archive</p>
       <div class="ph-grid">
-        <figure class="pg-a"><img src="../images/haer-24-bluffs-c1890.jpg" alt="Stereo photograph, about 1890: the light station at the top of the Mohegan Bluffs." loading="lazy"><figcaption>Looking east, ca. 1890 · HAER, LOC</figcaption></figure>
+        <figure class="pg-a cap-r"><img src="../images/haer-24-bluffs-c1890.jpg" alt="Stereo photograph, about 1890: the light station at the top of the Mohegan Bluffs." loading="lazy"><figcaption>Looking east, ca. 1890 · HAER, LOC</figcaption></figure>
         <i class="t q pg-t" style="--tb:var(--amber);--tf:var(--ink);--r:1" data-turn="1" aria-hidden="true"><b></b></i>
         <figure class="pg-b"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial photograph, 1962, of the light station above the bluff edge." loading="lazy"><figcaption>Coast Guard aerial, 1962</figcaption></figure>
         <figure class="pg-c"><img src="../images/haer-25-fence-c1890.jpg" alt="Stereo photograph, about 1890: the keeper’s house and tower behind a picket fence." loading="lazy"><figcaption>Looking northwest, ca. 1890 · Mansfield Coll.</figcaption></figure>
@@ -386,7 +360,7 @@
     </section>
 
     <section class="screen s-sky" data-name="Episodic">
-      <p class="ph-huge fill"><span class="fit" data-echo="3" data-echo-inks style="--len:8">Episodic</span></p>
+      <p class="ph-huge fill"><span class="fit" data-echo="3" data-echo-inks style="--len:7">Erosion</span></p>
       <p class="ph-body ph-strong">Erosion is episodic, not steady. Between 1909 and 1950, retreat along the southwest corner of the property ran at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
     </section>
 
@@ -428,7 +402,7 @@
       <div class="ph-cards">
         <div class="ph-card" style="--tb:var(--light)"><strong>Different measurements</strong><p>Rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p></div>
         <div class="ph-card" style="--tb:var(--pink)"><strong>Averages hide collapses</strong><p>Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate.</p></div>
-        <div class="ph-card" style="--tb:var(--ink);--tx:var(--light)"><strong>So it depends</strong><p>On where and when you measure.</p></div>
+        <div class="ph-card" style="--tb:var(--ink);--tx:var(--light)"><strong>No two are the same</strong><p>It depends on which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p></div>
       </div>
       <p class="ph-src">Source: LTR (AECOM, 2026), p. 22.</p>
     </section>
@@ -446,11 +420,9 @@
 
     <section class="screen s-ink" data-name="Next chapter">
       <p class="ph-k">Next</p>
-      <p class="ph-huge fill"><span class="fit" data-echo="2" style="--len:13">When the cliff</span><span class="fit" style="--len:7">lets go</span></p>
+      <p class="ph-huge fill"><span class="fit" style="--len:13">When the cliff</span><span class="fit" data-echo="2" style="--len:7">lets go</span></p>
       <div class="ph-btns"><a class="btn btn-line" href="#chapter-2">Chapter 02</a><a class="btn" href="#chapter-4">Chapter 04</a></div>
-      <div class="ph-tiles" aria-hidden="true">
-        <i class="t q" data-turn="1" style="--tb:var(--sky);--tf:var(--light);--r:3"><b></b></i><i class="t h" data-turn="2" style="--tb:var(--amber);--tf:var(--ink);--r:0"><b></b></i><i class="t ring" data-turn="1" style="--tb:var(--pink);--tf:var(--ink);--r:2"><b></b></i>
-      </div>
+      <div class="ph-tiles" aria-hidden="true" data-tiles="q:sky/light/3 lh:ink circ:amber/ink | waves:ink/sky h:pink/ink/2 q:amber/ink/1"></div>
     </section>
   </div>
 

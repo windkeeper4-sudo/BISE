@@ -43,6 +43,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   init('[data-ruler]', (el) => { el.innerHTML = ruler(el.dataset.ruler === 'mobile'); });
 
+  /* ---------- tiles: the Figma Dd set (quarter, half, sun, lighthouse, sea stripes, cliff, waves) ---------- */
+  const INK = { sky: 'var(--sky)', ink: 'var(--ink)', amber: 'var(--amber)', pink: 'var(--pink)', light: 'var(--light)', paper: 'var(--paper)' };
+  const C = { sky: '#00a9ff', ink: '#212445', amber: '#ffa802', pink: '#ff73a5', light: '#fdfefd' };
+  const wave = (y, col) => `<path class="wv" d="M0 ${y}${Array.from({ length: 6 }, (_, i) => ` C${i * 41 + 13.67} ${y - (i % 2 ? -10.93 : 10.93)} ${i * 41 + 27.33} ${y - (i % 2 ? -10.93 : 10.93)} ${i * 41 + 41} ${y}`).join('')}" stroke="${col}" stroke-width="8.2" fill="none"/>`;
+  const SVG = {
+    lh: (bg) => `<svg viewBox="0 0 164 164" aria-hidden="true"><rect width="164" height="164" fill="${C[bg]}"/><path d="M59.04 164H104.96L95.12 49.2H68.88Z" fill="#fdfefd"/><rect x="62.32" y="26.24" width="39.36" height="22.96" fill="#fdfefd"/><path d="M55.76 26.24H108.24L82 6.56Z" fill="#fdfefd"/><rect class="lamp" x="70.52" y="31.16" width="22.96" height="13.12" fill="#ffa802"/></svg>`,
+    stripes: (bg, fg) => `<svg viewBox="0 0 164 164" aria-hidden="true"><rect width="164" height="164" fill="${C[bg]}"/>${[0, 32.8, 65.6, 98.4, 131.2].map((y) => `<rect y="${y}" width="164" height="16.4" fill="${C[fg]}"/>`).join('')}</svg>`,
+    cliff: (bg, fg) => `<svg viewBox="0 0 164 164" aria-hidden="true"><rect width="164" height="164" fill="${C[bg]}"/><path d="M0 41H90.2L114.8 90.2L131.2 164H0Z" fill="${C[fg]}"/></svg>`,
+    waves: (bg, fg) => `<svg viewBox="0 0 164 164" aria-hidden="true" overflow="hidden"><rect width="164" height="164" fill="${C[bg]}"/>${[32.8, 65.6, 98.4, 131.2].map((y) => wave(y, C[fg])).join('')}</svg>`,
+  };
+  const CSS_T = { q: 'q', h: 'h', circ: 'dot', ring: 'ring' };
+  const makeTile = (el, spec) => {
+    const [type, cols] = spec.split(':'); const [bg, fg, r] = (cols || '').split('/');
+    el.classList.add('t');
+    if (SVG[type]) { el.innerHTML = SVG[type](bg, fg); el.dataset.kind = type; return; }
+    el.classList.add(CSS_T[type]); el.style.setProperty('--tb', INK[bg]); el.style.setProperty('--tf', INK[fg]); el.style.setProperty('--r', r || 0);
+    el.innerHTML = '<b></b>'; if (type === 'q' || type === 'h') { if (!el.dataset.turn) el.dataset.turn = (r % 2 ? -1 : 1); }
+  };
+  init('[data-tiles]', (box) => box.dataset.tiles.split(/\s+/).filter((x) => x && x !== '|').forEach((spec) => { const i = document.createElement('i'); makeTile(i, spec); box.append(i); }));
+  init('[data-tile]', (el) => makeTile(el, el.dataset.tile));
+
   /* ---------- echo copies ---------- */
   init('[data-echo]', (el) => {
     const n = Math.max(0, parseInt(el.dataset.echo, 10) || 0), text = el.textContent;
