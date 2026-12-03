@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const tabs = $$('.st-tab', rootEl), panel = $('.st-body', rootEl), plan = $('.st-plan', rootEl), imgs = $$('img', plan);
     const f = { y: $('.st-year', rootEl), d: $('.st-desc', rootEl), kh: $('.st-key .st-label', rootEl), k: $('.st-key p:last-child', rootEl), n: $('.st-note', rootEl) };
     let front = 0, cur = -1;
-    const fill = (p) => { f.y.textContent = p.label; f.d.textContent = p.desc; f.kh.textContent = p.kh; f.k.textContent = p.key; f.n.textContent = p.note; imgs[front].alt = `HAER site plan, ${p.all ? '1988 plan with every earlier edge marked' : 'light station in ' + p.label}.`; };
+    const fill = (p) => { f.y.textContent = p.label; f.y.classList.toggle('is-long', p.label.length > 4); f.d.textContent = p.desc; f.kh.textContent = p.kh; f.k.textContent = p.key; f.n.textContent = p.note; imgs[front].alt = `HAER site plan, ${p.all ? '1988 plan with every earlier edge marked' : 'light station in ' + p.label}.`; };
     const select = (i, focus) => {
       if (i === cur) return; const p = PLANS[i];
       tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
@@ -247,11 +247,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // study cards wipe in like prints
   init('[data-print]', (grid) => { const photos = $$('.tu-photo', grid);
-    gsap.set(photos, { clipPath: 'inset(0% 100% 0% 0%)' }); gsap.set($$('.tu-fig, .tu-tile', grid), { clipPath: 'inset(0% 0% 100% 0%)', x: 14 });
+    gsap.set(photos, { clipPath: 'inset(0% 100% 0% 0%)' }); gsap.set($$('.tu-shape', grid), { clipPath: 'inset(100% 0% 0% 0%)' });
     ScrollTrigger.batch(photos, { start: 'top 86%', once: true, onEnter: (batch) => batch.forEach((p, i) => {
       gsap.timeline({ delay: i * .14 }).to(p, { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'power3.inOut' })
-        .to($$('.tu-fig, .tu-tile', p), { clipPath: 'inset(0% 0% 0% 0%)', duration: .8, ease: 'power3.inOut' }, .45)
-        .to($$('.tu-fig, .tu-tile', p), { x: 0, duration: .6, ease: 'back.out(2)' }, 1.05); }) }); });
+        .to($$('.tu-shape', p), { clipPath: 'inset(0% 0% 0% 0%)', duration: .8, ease: 'back.out(1.4)' }, .4); }) }); });
 
   // stat cards turn up from their corner; bars fill
   init('[data-turn-in]', (row) => gsap.from(row.children, { rotation: -90, transformOrigin: '0% 100%', duration: 1.2, ease: 'power3.out', stagger: .14, scrollTrigger: { trigger: row, start: 'top 78%', toggleActions: 'play none none reverse' } }));
