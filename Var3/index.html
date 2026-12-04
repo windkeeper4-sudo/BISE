@@ -20,7 +20,7 @@
     <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.9" stitchTiles="stitch" result="noise" seed="0"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/><feComposite in="rough" in2="SourceGraphic" operator="in"/></filter>
     <path id="tower" d="M30,300 L38,90 L62,90 L70,300 Z M31,80 L69,80 L69,90 L31,90 Z M40,50 L42,50 L42,80 L40,80 Z M58,50 L60,50 L60,80 L58,80 Z M35,51 L50,30 L65,51 Z M49,18 L51,18 L51,31 L49,31 Z"/>
     <path id="rock" d="M0,200 L0,74 L22,70 L48,62 L70,63 L96,52 L118,46 L132,41 L300,40 L318,47 L336,52 L352,64 L372,70 L390,86 L412,98 L436,118 L458,126 L482,144 L510,156 L540,172 L572,184 L600,192 L600,200 Z"/>
-    <symbol id="lighthouse" viewBox="0 0 100 300"><rect class="lh__glass" x="42" y="50" width="16" height="30"/><use href="#tower" class="rim" transform="translate(1.6 -0.6)"/><use href="#tower" class="lh__body"/><path class="lh__band" d="M33.3,213 L66.7,213 L67.6,237 L32.4,237 Z M35.6,152 L64.4,152 L65.2,174 L34.8,174 Z"/></symbol>
+    <symbol id="lighthouse" viewBox="0 0 100 300"><rect class="lh__glass" x="42" y="50" width="16" height="30"/><image href="art/lighthouse.webp" x="0" y="0" width="100" height="300" preserveAspectRatio="none"/></symbol>
   </defs>
 </svg>
 
@@ -77,7 +77,7 @@
       <div class="parallax__layer parallax__layer__4" data-ridge="244,50,13"></div>
       <div class="parallax__layer parallax__layer__5" data-ridge="290,46,17"></div>
       <div class="parallax__layer parallax__layer__6">
-        <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400 L0 369 C120 366 240 372 360 370 C520 366 640 352 760 344 C880 337 980 336 1080 337 C1160 338 1210 340 1250 344 L1268 352 L1284 366 L1306 374 L1330 388 L1360 396 L1440 400 Z"/></svg>
+        <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-hero.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
         <div class="lh lh--hero">
           <span class="beam"></span>
           <svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg>
@@ -235,7 +235,7 @@
     <svg class="glint" viewBox="0 0 200 200" preserveAspectRatio="none"></svg>
     <div class="sea__layer w3" data-depth="130" data-swell="50,150,.7" style="--h:.39;--t:100s;--b:10.5s;--bob:5px"></div>
     <div class="head" data-depth="150">
-      <svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><use href="#rock" class="rim" transform="translate(3 -1.5)"/><use href="#rock"/></svg>
+      <svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><image href="art/rock.webp" x="0" y="0" width="600" height="200" preserveAspectRatio="none"/></svg>
       <div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div>
     </div>
     <div class="sea__layer w4" data-depth="170" data-swell="62,170,2.6" style="--h:.2;--t:75s;--b:9s;--bob:6px"></div>
@@ -270,7 +270,7 @@
       <div class="ph-bluff" aria-hidden="true">
         <span class="hero-sun"><i></i><i></i><i></i><i></i><i></i></span>
         <div class="ph-stratum" data-ridge="60,26,3" style="--i:0"></div><div class="ph-stratum" data-ridge="120,40,5" style="--i:1"></div><div class="ph-stratum" data-ridge="165,46,8" style="--i:2"></div><div class="ph-stratum" data-ridge="210,48,11" style="--i:3"></div><div class="ph-stratum" data-ridge="255,50,13" style="--i:4"></div><div class="ph-stratum" data-ridge="300,46,17" style="--i:5"></div>
-        <svg class="ph-ground" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M0 400 L0 352 C200 348 420 338 640 328 C820 320 960 318 1080 320 C1170 322 1220 326 1260 332 L1290 344 L1320 360 L1380 380 L1440 392 L1440 400 Z"/></svg>
+        <svg class="ph-ground" viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-ph.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
         <div class="lh lh--ph"><span class="beam"></span><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg><span class="lh__glow"></span></div>
       </div>
     </section>
@@ -410,7 +410,7 @@
         <div class="sea__layer w1" data-depth="50" data-swell="10,50,1.3" style="--h:.77;--t:170s;--b:13.5s;--bob:3px"></div>
         <div class="sea__layer w2" data-depth="70" data-swell="20,60,2.1" style="--h:.57;--t:130s;--b:12s;--bob:4px"></div>
         <div class="sea__layer w3" data-depth="90" data-swell="40,70,.7" style="--h:.39;--t:100s;--b:10.5s;--bob:5px"></div>
-        <div class="head" data-depth="100"><svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><use href="#rock" class="rim" transform="translate(3 -1.5)"/><use href="#rock"/></svg><div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div></div>
+        <div class="head" data-depth="100"><svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><image href="art/rock.webp" x="0" y="0" width="600" height="200" preserveAspectRatio="none"/></svg><div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div></div>
         <div class="sea__layer w4" data-depth="110" data-swell="50,80,2.6" style="--h:.2;--t:75s;--b:9s;--bob:6px"></div>
       </div>
       <div class="close__copy close__copy--ph">

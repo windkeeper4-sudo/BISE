@@ -100,7 +100,7 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .parallax__layer svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .parallax__layer__0 { --fill: hsl(46 83% 86%); } .parallax__layer__1 { --fill: var(--hl-orange); } .parallax__layer__2 { --fill: var(--hl-red); } .parallax__layer__3 { --fill: var(--hl-magenta); } .parallax__layer__4 { --fill: var(--hl-purple); } .parallax__layer__5 { --fill: hsl(199 34% 62%); } .parallax__layer__6 { --fill: var(--dark); }
 .parallax__layer > svg path { fill: var(--fill); }
-.parallax__cover { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--cover) + 1px); z-index: 3; background: var(--dark); }
+.parallax__cover { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--cover) + 1px); z-index: 3; background: var(--dark) url(art/ground-cover.webp) 0 0 / 100% 100%; }
 .parallax::after { content: ""; position: absolute; inset: 0; z-index: 4; background-image: var(--grain-page); pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
 /* the lighthouse stands where the demo's fir stands; its beam is a highlighter wedge */
 .lh { position: absolute; aspect-ratio: 100 / 300; translate: -50% 0; z-index: 1; }
@@ -277,7 +277,7 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .moon i { position: absolute; left: 50%; top: 50%; width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--c); }
 .moon i:nth-child(1) { --d: 100%; --c: hsl(274 40% 90% / .45); } .moon i:nth-child(2) { --d: 78%; --c: hsl(250 40% 88% / .55); } .moon i:nth-child(3) { --d: 58%; --c: hsl(220 42% 88% / .75); } .moon i:nth-child(4) { --d: 43%; --c: hsl(210 34% 92%); } .moon i:nth-child(5) { --d: 33%; --c: #fffcf0; }
 .sea__layer { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--sea) * var(--h)); will-change: transform; }
-.sea__layer svg { position: absolute; left: 0; top: 0; width: 200%; height: 100%; animation: swell var(--t) linear infinite, bob var(--b, 6s) ease-in-out infinite alternate; }
+.sea__layer svg { position: absolute; left: 0; top: 0; width: 200%; height: calc(100% + var(--bob, 3px) + 2px); /* reaches past the bottom so the bob never lifts a gap open */ animation: swell var(--t) linear infinite, bob var(--b, 6s) ease-in-out infinite alternate; }
 .sea__layer:nth-of-type(odd) svg { animation-delay: 0s, calc(var(--b, 6s) * -.5); }
 @keyframes bob { from { translate: 0 calc(var(--bob, 3px) * -1); } to { translate: 0 var(--bob, 3px); } }
 @keyframes swell { to { transform: translateX(-50%); } }
@@ -340,13 +340,13 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
   .room-head--ph { gap: 8px; } .room-head--ph h2 { font-size: 34px; }
   .s-cover { padding-bottom: 0; }
   .ph-begin { align-self: flex-start; margin-top: 6px; position: relative; z-index: 2; }
-  .ph-bluff { position: relative; margin: auto -18px 0; height: 270px; flex: none; overflow: hidden; }
-  .ph-bluff .hero-sun { top: -30px; right: -20px; width: 170px; z-index: 0; }
-  .ph-stratum, .ph-ground { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .ph-bluff { position: relative; margin: auto -18px 0; height: 310px; flex: none; overflow: hidden; }
+  .ph-bluff .hero-sun { top: 4px; right: -20px; width: 170px; z-index: 0; }
+  .ph-stratum, .ph-ground { position: absolute; inset: auto 0 0; width: 100%; height: 270px; z-index: 1; } /* strata keep their 270px; the 40px above is room for the sun */
   .ph-stratum svg { width: 100%; height: 100%; display: block; }
   .ph-stratum:nth-of-type(1) { --fill: hsl(46 83% 86%); } .ph-stratum:nth-of-type(2) { --fill: var(--hl-orange); } .ph-stratum:nth-of-type(3) { --fill: var(--hl-red); } .ph-stratum:nth-of-type(4) { --fill: var(--hl-magenta); } .ph-stratum:nth-of-type(5) { --fill: var(--hl-purple); } .ph-stratum:nth-of-type(6) { --fill: hsl(199 34% 62%); }
   .ph-stratum path { fill: var(--fill); } .ph-ground path { fill: var(--dark); }
-  .lh--ph { left: 75%; bottom: 17%; height: 34%; z-index: 2; }
+  .lh--ph { left: 75%; bottom: 46px; height: 92px; z-index: 2; } /* 17% and 34% of the 270px strata */
   .lh--ph .beam { width: 420px; height: 110px; }
   .note-sheet--ph { position: relative; left: auto; bottom: auto; width: auto; rotate: -1deg; margin-top: 14px; font-size: 15.5px; padding-left: 3rem; }
   .note-sheet--ph .ln--pencil .scrawl { font-size: 1.75em; white-space: normal; }

@@ -29,7 +29,8 @@
     let seed = s0 * 7919 % 2147483647 || 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
     let d = `M0 400 L0 ${base}`, px = 0, py = base;
     for (let x = 55.4; x <= 1441; x += 55.4) { const y = base + (rnd() - .5) * amp, mx = px + 27.7; d += ` C${mx.toFixed(1)} ${py.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; px = x; py = y; }
-    el.innerHTML = `<svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="${d} L1440 400 Z"/></svg>`;
+    // painted in watercolour from this same path (tools: v3paint.py); the art keeps its outline
+    el.innerHTML = `<svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><image href="art/ridge-${base}-${amp}-${s0}.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>`;
   }
 
   /* ---------- swells: each drawn twice its width so it rolls one period without a seam ---------- */
