@@ -1,7 +1,7 @@
 /* The Moving Bluff · Chapter 3 · Var3 (Variant Bd / Bm)
    Motion after the Wayfind demo (instalanding.ai): Lenis smooth scroll, a spinning star mark, the diamond
    star menu, the hero photo opening from under the word to full bleed while pinned, headlines rising
-   through line masks, the headline paragraph widening line by line (Hubot Sans width axis), rules
+   through line masks, the headline paragraph firming up line by line, rules
    drawing across, plans opening from four sides, timeline photos opening from a slit, the closing
    photo in parallax. The Bd note's own rules win where they speak: bars grow once (600 ms, staggered,
    3.2 last), the stepper crossfades in 200 ms, buttons press to 0.97. Phone keeps the Bm swipe. */
@@ -156,6 +156,16 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(() => requestAnimationFrame(() => show(0)));
   }
 
+  /* ---------- big words fill their width (Reddit Sans is wider than the old condensed face) ---------- */
+  const fitAll = () => init('[data-fit]', (el) => {
+    if (!el.getClientRects().length) return;
+    const cs = getComputedStyle(el), box = el.parentElement, bs = getComputedStyle(box);
+    const avail = box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - parseFloat(cs.marginLeft) - parseFloat(cs.marginRight);
+    el.style.setProperty('--fit', 400); el.style.width = 'max-content'; const w = el.getBoundingClientRect().width; el.style.width = '';
+    if (w > 0) el.style.setProperty('--fit', (400 * avail / w * .99).toFixed(2));
+  });
+  fitAll(); addEventListener('resize', fitAll); if (document.fonts) document.fonts.ready.then(fitAll);
+
   /* ---------- hero frame starts under the word (also without motion) ---------- */
   const hero = $('.hero'), frame = hero && $('.hero-frame', hero), word = hero && $('.hero-word', hero);
   const placeFrame = () => { if (!frame || phoneMQ.matches) return; frame.style.setProperty('--ft', Math.round(word.offsetTop + word.offsetHeight * .7) + 'px'); };
@@ -194,10 +204,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.SplitText) init('[data-lines]', (el) => { if (!below(el)) return;
       SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }); });
 
-    // the headline paragraph widens line by line (Hubot Sans width axis, 75% to 100%)
+    // the headline paragraph firms up line by line, light to regular (Reddit Sans weight axis)
     if (window.SplitText) init('[data-stretch]', (el) => SplitText.create(el, { type: 'lines', autoSplit: true,
       onSplit: (self) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 60%', scrub: true } })
-        .fromTo(self.lines, { fontStretch: '75%', opacity: .15 }, { fontStretch: '100%', opacity: 1, stagger: .45 }) }));
+        .fromTo(self.lines, { fontWeight: 200, opacity: .15 }, { fontWeight: 400, opacity: 1, stagger: .45 }) }));
 
     init('[data-reveal]', (el) => { if (!below(el)) return; gsap.set(el, { y: 36, autoAlpha: 0 });
       ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(el, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }) }); });
