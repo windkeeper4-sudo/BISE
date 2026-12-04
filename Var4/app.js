@@ -247,8 +247,8 @@
     const GROUPS = [['0', 'Cover', 'cover'], ['I', 'The Numbers', 'headline numbers'], ['II', 'Measured Retreat', 'measured retreat'], ['III', 'The Edge', 'survey by survey'], ['IV', 'Later Studies', 'later studies'], ['§', 'Sources', 'bibliography']]
       .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
     const groupBtns = GROUPS.map((g) => {
-      const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src';
-      b.innerHTML = `<span class="pm-n" aria-hidden="true">${g.n}</span>${g.n === '§' ? '' : `<span class="pm-k">Section ${g.n}</span>`}<span class="pm-t">${g.t}</span>`;
+      const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src'; else b.setAttribute('aria-label', `Section ${g.n}, ${g.t}`);
+      b.innerHTML = `<span class="pm-n" aria-hidden="true">${g.n}</span><span class="pm-t">${g.t}</span>`;
       b.addEventListener('click', () => { go(g.at); toggleMenu(false); }); list.append(b); return b;
     });
     const toggleMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
@@ -267,12 +267,15 @@
       if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); (b._lamp ||= lampCycle(b)).show(phoneMQ.matches); }
       // notes pencil in line by line
       const lines = $$('.note-sheet--ph .ln', s);
-      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 250 + i * 420)); } }
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 200 + i * 520)); } }
       $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
       if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
     };
+    // a screen plays its moment once the swipe has landed, not while it is still sliding in
+    let arriveT = 0, arrived = -1;
+    const settleArrive = () => { clearTimeout(arriveT); arriveT = setTimeout(() => { if (idx !== arrived) { arrived = idx; arrive(screens[idx]); } }, 180); };
     const show = (i) => {
-      if (i === idx) return; idx = i;
+      if (i === idx) return; idx = i; arrived = -1;
       nameEl.textContent = `Chapter 3 · ${screens[i].dataset.name}`; countEl.textContent = `section ${i + 1} of ${total}`;
       bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
       const pb = $('.ph-bluff'); if (pb && pb._lamp && !screens[i].classList.contains('s-cover')) pb._lamp.show(false);
@@ -280,11 +283,11 @@
       let cur = -1; GROUPS.forEach((g, k) => { if (i >= g.at) cur = k; });
       if (i === screens.length - 1) cur = -1; // the next-chapter screen sits outside the sections
       groupBtns.forEach((b, k) => b.setAttribute('aria-current', k === cur));
-      arrive(screens[i]);
+      settleArrive();
     };
     const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); show(i); };
     let raf = 0;
-    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth))); if (arrived !== idx) settleArrive(); }, { passive: true });
     prev.addEventListener('click', () => go(idx - 1)); next.addEventListener('click', () => go(idx + 1));
     $$('[data-goto]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.goto)));
     document.addEventListener('keydown', (e) => {
