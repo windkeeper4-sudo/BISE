@@ -24,21 +24,7 @@
   </defs>
 </svg>
 
-<!-- =================== DESKTOP / TABLET =================== -->
-<div class="desk">
-<header class="top" id="top">
-  <div class="wide">
-    <a class="brand" href="#top">THE MOVING BLUFF</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#numbers">I. Numbers</a><a href="#retreat">II. Retreat</a><a href="#surveys">III. Surveys</a><a href="#studies">IV. Studies</a><a href="#sources">Bibliography</a>
-    </nav>
-    <a class="btn btn--line" href="#chapter-4">Chapter 04 →</a>
-      <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg>
-      </button>
-  </div>
-</header>
-
+<!-- chapter menu: shared by desktop and phone -->
 <div class="cm-scrim" data-cm-close hidden></div>
 <aside class="cmenu paper" id="cmenu" aria-label="Chapters" inert>
   <span class="cm-rings" aria-hidden="true"></span>
@@ -54,6 +40,22 @@
   </ol></nav>
   <p class="cm-foot scrawl">a century of retreat</p>
 </aside>
+
+<!-- =================== DESKTOP / TABLET =================== -->
+<div class="desk">
+<header class="top" id="top">
+  <div class="wide">
+    <a class="brand" href="#top">THE MOVING BLUFF</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#numbers">I. Numbers</a><a href="#retreat">II. Retreat</a><a href="#surveys">III. Surveys</a><a href="#studies">IV. Studies</a><a href="#sources">Bibliography</a>
+    </nav>
+    <a class="btn btn--line" href="#chapter-4">Chapter 04 →</a>
+      <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg>
+      </button>
+  </div>
+</header>
+
 <main>
 <section class="hero" id="ridgeTrack" aria-labelledby="h1">
  <div class="hero-pin">
@@ -255,10 +257,10 @@
 
 <!-- =================== PHONE: one screen per swipe =================== -->
 <div class="phone" aria-label="Chapter 3, phone version">
-  <header class="ph-head"><span class="brand">THE MOVING BLUFF</span><button type="button" class="btn btn--line btn--sm ph-menu-btn" aria-expanded="false" aria-controls="ph-menu">Chapters</button></header>
+  <header class="ph-head"><span class="brand">THE MOVING BLUFF</span><button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg></button></header>
   <div class="ph-progress" aria-hidden="true"><span></span></div>
-  <div class="ph-menu paper" id="ph-menu" hidden><p class="label">Screens</p><nav class="ph-menu-list" aria-label="Screens"></nav></div>
-  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Chapter 3 screens">
+  <div class="ph-menu paper" id="ph-menu" hidden><p class="label">Sections</p><nav class="ph-menu-list" aria-label="Sections"></nav></div>
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Chapter 3 sections">
 
     <section class="screen s-cover" data-name="cover">
       <p class="label">Chapter 3 of 6 · A century of retreat</p>
@@ -420,10 +422,10 @@
     </section>
   </div>
 
-  <nav class="ph-bar" aria-label="Screens">
-    <button type="button" class="ph-arrow" aria-label="Previous screen">←</button>
-    <p class="ph-where" aria-live="polite"><span class="ph-name">Chapter 3 · cover</span><span class="ph-count">screen 1 of 15</span></p>
-    <button type="button" class="ph-arrow next" aria-label="Next screen">→</button>
+  <nav class="ph-bar" aria-label="Sections">
+    <button type="button" class="ph-arrow" aria-label="Previous section">←</button>
+    <button type="button" class="ph-where" aria-expanded="false" aria-controls="ph-menu" aria-haspopup="true"><span class="ph-name" aria-live="polite">Chapter 3 · cover</span><span class="ph-count">section 1 of 15</span></button>
+    <button type="button" class="ph-arrow next" aria-label="Next section">→</button>
   </nav>
 </div>
 
