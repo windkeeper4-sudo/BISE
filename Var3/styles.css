@@ -2,7 +2,7 @@
    Layout and type from the Figma Bd and Bm frames; motion after the instalanding.ai Wayfind demo.
    --u is one Figma pixel at 1440 wide, so the whole page scales with the window. */
 :root {
-  --sand: #e1c49c; --sand2: #ecdac2; --paper: #f4eadb; --sky: #89b3aa; --sea: #3b6a5f; --moss: #01262d;
+  --sand: #e1c49c; --sand2: #fcf1dc; --paper: #f4eadb; --sky: #89b3aa; --sea: #3b6a5f; --moss: #01262d;
   --ink: #181412; --coral: #e06244; --rust: #ee8903; --rust2: #ae4c35; --sage: #536d67; --mid: #4a4a3e;
   --display: 'Special Gothic Condensed One', 'Arial Narrow', sans-serif;
   --text: 'Hubot Sans', system-ui, sans-serif;
