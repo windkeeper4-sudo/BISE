@@ -2,7 +2,7 @@
 Mohegan Bluffs, the ocean and the Southeast Light). Original artwork; the scroll choreography
 follows the Solstice / Dusk Valley pattern (layers moved by GSAP ScrollTrigger in app.js).
 
-Run:  python3 tools/build_scene.py   (rewrites the block between <!--SCENE--> markers in index.html)
+Run:  python3 tools/build_scene.py   (rewrites the block between <!--SCENE--> markers in Var1/index.html)
 """
 import math, random, re, pathlib
 
@@ -229,8 +229,8 @@ def build():
 
 if __name__ == "__main__":
     root = pathlib.Path(__file__).resolve().parent.parent
-    html = (root / "index.html").read_text()
+    html = (root / "Var1" / "index.html").read_text()
     svg = build()
     new = re.sub(r"<!--SCENE-->.*?<!--/SCENE-->", lambda m: f"<!--SCENE-->{svg}<!--/SCENE-->", html, flags=re.S)
-    (root / "index.html").write_text(new)
+    (root / "Var1" / "index.html").write_text(new)
     print("scene bytes:", len(svg))
