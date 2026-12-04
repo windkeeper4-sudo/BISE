@@ -44,12 +44,10 @@
     T.to("#s1-w3", { y: 280, duration: .45, ease: "power1.in" }, 0);
     T.to("#s1-w2", { y: 220, x: 40, duration: .45 }, .02);
     T.to("#s1-b2", { y: 190, x: -30, duration: .45 }, .03);
-    T.to("#slump1", { y: 190, x: -30, duration: .45 }, .03);
     T.to("#s1-b3", { y: 150, x: 24, duration: .45 }, .03);
     T.to("#s1-w1", { y: 120, duration: .45 }, .03);
     T.to(["#s1-sea", "#glint", "#s1-shore"], { y: 95, duration: .45 }, .03);
     // a chunk of the edge in front of the lighthouse lets go
-    T.to("#slump1", { rotation: 38, transformOrigin: "50% 0%", opacity: 0, duration: .1, ease: "power2.in" }, .24);
     // clouds part (0 → .7)
     T.to("#cloud1", { x: -520, duration: .7 }, 0);
     T.to("#cloud2", { x: 900, duration: .7 }, 0);
@@ -87,7 +85,7 @@
     T.to("#sea2", { attr: { "stop-color": "#2b2350" }, duration: .3 }, .40);
 
     /* Transition · the night sky rises over the dusk (.58 → .85) */
-    T.to("#s2-5", { y: -620, scale: 1.4, opacity: 0, transformOrigin: "50% 50%", duration: .35 }, .60);
+    T.to("#s2-5", { y: -620, scale: 1.4, opacity: 0, svgOrigin: "64 404.5", duration: .35 }, .60);
     T.to("#bg_grad", { attr: { cy: -80 }, duration: .3 }, .60);
     T.fromTo("#bg2", { opacity: 0 }, { y: 0, opacity: 1, duration: .27 }, .58);
 
