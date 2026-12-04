@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const line = parseFloat(getComputedStyle(el).fontSize) * .8, room = Math.max(0, avail - line);
       const n = Math.max(2, Math.min(copies.length, Math.round(room / (line * .3)))), gap = n ? room / n : 0;
       el.style.setProperty('--n', n); el.style.setProperty('--eg', gap.toFixed(1) + 'px');
-      copies.forEach((c, i) => { c.style.display = i < n ? '' : 'none'; });
+      copies.forEach((c, i) => { c.style.display = i < n ? '' : 'none'; c.style.opacity = i < n ? (1 - (i + 1) / n).toFixed(3) : 0; }); // fades to nothing at the bottom
     };
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); fit();
   });
