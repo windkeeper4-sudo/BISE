@@ -293,8 +293,8 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .ph-k { font: 800 14px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
   .s-ink .ph-k { color: var(--amber); }
   .ph-say { font: 900 34px/.98 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
-  .ph-body { font-size: 16px; line-height: 1.5; }
-  .ph-strong { font: 700 20px/1.25 var(--display); }
+  .ph-body { font-size: 18px; line-height: 1.6; }
+  .ph-strong { font: 700 20px/1.45 var(--display); }
   .ph-src { font-size: 12.5px; opacity: .8; }
   .ph-huge { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .8; letter-spacing: -.01em; }
   .s-sky .ph-huge .fit { --eb: var(--sky); --eg: .2em; }
@@ -302,7 +302,8 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .s-ink .ph-huge .fit + .fit { color: var(--amber); }
 
   /* cover */
-  .s-cover { padding: 12px; background: var(--paper); }
+  .s-cover { padding: 12px; background: var(--paper); overflow: hidden; } /* the cover fits the screen: no scrollbars */
+  .pc-grid { min-height: 0; overflow: hidden; }
   .pc-grid { background: var(--ink); color: var(--light); display: flex; flex-direction: column; flex: 1; }
   .pc-big { flex: 1; display: flex; align-items: flex-end; }
   .pc-big .fit { width: 100%; }
@@ -345,12 +346,18 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .pi-rate small { font-size: .38em; }
   .pi-meta { font-size: 13.5px; opacity: .8; }
   .ph-int.hot .pi-name, .ph-int.hot .pi-rate { color: var(--pink); }
+  /* screens that hold two parts: tighter so they fit without scrolling */
+  .s-fit { gap: 12px; } .s-fit .ph-say { font-size: 28px; } .s-fit .ph-int { padding: 12px 20px; } .s-fit .pi-name { font-size: 20px; } .s-fit .pi-rate { font-size: 32px; } .s-fit .pi-meta { font-size: 12.5px; }
+  .s-studies .ph-stat { padding: 10px 0; } .s-studies .ph-stat .ph-fig { font-size: 44px; } .s-studies .ph-stat > span:last-child { font-size: 15px; line-height: 1.4; } .s-studies .ph-body { font-size: 15.5px; line-height: 1.5; } .ph-k2 { margin-top: 8px; }
+  /* the average: 2 ft plain and big, the echo on "lost every year," */
+  .ph-2ft { font-size: 128px; line-height: .85; }
+  .ph-lost .fit { --eb: var(--sky); --eg: .2em; }
 
   /* timeline */
   .ph-rail { position: relative; padding-left: 70px; }
   .ph-rail::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; width: 6px; border-radius: var(--pill); background: color-mix(in oklab, var(--ink) 22%, var(--pink)); }
   .ph-rail .pr-disc { --disc: 56px; width: 56px; position: absolute; left: 0; top: 0; }
-  .ph-rail li { display: grid; gap: 6px; padding-bottom: 22px; font-size: 16px; }
+  .ph-rail li { display: grid; gap: 6px; padding-bottom: 22px; font-size: 17px; line-height: 1.45; }
   .ph-rail strong { font: 900 22px/1 var(--display); text-transform: uppercase; }
 
   /* stepper on phone */
@@ -401,7 +408,7 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .motion .screen .ph-int, .motion .screen .ph-card, .motion .screen .ph-stat, .motion .screen .ph-princ li { transition: transform .8s var(--ease), opacity .6s; }
   .motion .screen:not(.is-active) .ph-int, .motion .screen:not(.is-active) .ph-card { transform: rotate(-8deg) translateY(30px); transform-origin: 0 100%; opacity: 0; }
   .motion .screen:not(.is-active) .ph-stat, .motion .screen:not(.is-active) .ph-princ li { transform: translateY(24px); opacity: 0; }
-  .motion .screen .ph-int:nth-of-type(2), .motion .screen .ph-card:nth-child(2) { transition-delay: .12s; }
+  .motion .screen .ph-int:nth-of-type(2), .motion .screen .ph-card:nth-child(2) { transition-delay: .12s; } .motion .screen .ph-int:nth-of-type(3) { transition-delay: .24s; } .motion .screen .ph-int:nth-of-type(4) { transition-delay: .36s; }
   .motion .screen .ph-card:nth-child(3) { transition-delay: .24s; }
   .motion .ph-rail .pr-disc { transition: transform 1.4s var(--ease); }
   .motion .screen.is-active .ph-rail .pr-disc { transform: translateY(calc(var(--run, 300px))) rotate(540deg); }
