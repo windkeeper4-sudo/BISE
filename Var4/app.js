@@ -141,7 +141,10 @@
     return { add };
   })();
   // a survey-note line draws its mark once the line has pencilled itself in
-  const lineOn = (l) => { if (l.classList.contains('on')) return; l.classList.add('on'); clearTimeout(l._t); l._t = setTimeout(() => $$('mark', l).filter((m) => !m.parentElement.closest('mark')).forEach(pen.add), 480); };
+  const lineOn = (l) => { if (l.classList.contains('on')) return; l.classList.add('on'); clearTimeout(l._t); l._t = setTimeout(() => $$('mark', l).filter((m) => !m.parentElement.closest('mark')).forEach(pen.add), 300); };
+  /* survey-note lines: the ruled line is always there; only the ink wipes in */
+  $$('.note-sheet .ln').forEach((l) => { const ink = document.createElement('span'); ink.className = 'ln__ink'; ink.append(...l.childNodes); l.append(ink); });
+
   /* ---------- 2. the hero sun: discs drift at 1 − 1/(1 + i/2) of the scroll ---------- */
   (() => {
     const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
@@ -157,7 +160,7 @@
   (() => {
     const box = $('#ridge'); if (!box || reduce) return;
     const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
-    const HOLD = .2, REST = .15, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    const HOLD = .2, REST = .15, DEPTH = .3, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
     let onScreen = true, queued = false, shownWas = -1;
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) request(); }, { rootMargin: '120px' }).observe(box);
     box.classList.add('is-live');
@@ -167,16 +170,17 @@
       if (resting) shown = n;
       if (shown === shownWas) return; shownWas = shown;
       lines.forEach((l, i) => { if (i < shown) lineOn(l); else { l.classList.remove('on'); clearTimeout(l._t); } });
-      term.classList.toggle('is-open', shown > 0);
       box.classList.toggle('is-lit', shown === n);
     };
     const paint = () => {
       queued = false;
       const pin = parseFloat(getComputedStyle(box).top) || 0, run = track.offsetHeight - box.offsetHeight, scene = layers[0].el.offsetHeight;
       let s = pin - track.getBoundingClientRect().top; s = Math.max(0, Math.min(run, s));
-      const hold = run * HOLD, rest = run * REST, t = Math.max(0, s - hold), k = scene / .75 / Math.max(1, run - hold - rest);
-      layers.forEach((l) => { const y = Math.min(l.rate * t * k, l.rate * scene / .75); l.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; });
-      log(t / Math.max(1, run - hold - rest), s >= run - rest * .55);
+      const hold = run * HOLD, rest = run * REST, travel = Math.max(1, run - hold - rest), t = Math.max(0, s - hold), p = Math.min(1, t / travel);
+      // the bands sink and crowd toward the ground but stay in view: the back band sinks most
+      layers.forEach((l) => { const y = l.rate * p * scene * DEPTH; l.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; });
+      if (term) term.classList.toggle('is-open', s > 0 || track.getBoundingClientRect().top < innerHeight * .35);
+      log(t / travel, s >= run - rest * .55);
     };
     const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
     addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
@@ -228,7 +232,7 @@
       if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); b.classList.remove('is-lit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add('is-lit'), 1300); }
       // notes pencil in line by line
       const lines = $$('.note-sheet--ph .ln', s);
-      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 300 + i * 650)); } }
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 250 + i * 420)); } }
       $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
       if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
     };
