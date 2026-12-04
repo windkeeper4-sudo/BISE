@@ -4,7 +4,7 @@
       hurried when a queue builds, the pen-rest blob last);
    2. the five sun discs drift down at 1 − 1/(1 + i/2) of the scroll;
    3. the bluff strata sink at 1 − 1/(1 + x) of the track (hold 20 %, rest 15 %) while the survey notes
-      pencil in line by line beside the lighthouse; when they finish, the lamp lights and the beam sweeps;
+      pencil in line by line beside the lighthouse; the lamp keeps its own time (see lampCycle), not the scroll's;
    4. the closing sea settles nearest-first as it arrives, the moon clears the far swell, swells roll forever.
    Bd's own rules kept: the rate strokes draw once, 3.2 last; the stepper crossfades in 200 ms.
    Phone: one screen per swipe; each screen plays its moment when it lands. */
@@ -145,6 +145,21 @@
   /* survey-note lines: the ruled line is always there; only the ink wipes in */
   $$('.note-sheet .ln').forEach((l) => { const ink = document.createElement('span'); ink.className = 'ln__ink'; ink.append(...l.childNodes); l.append(ink); });
 
+  /* ---------- the lamp: lights by itself a few seconds after the hero appears, sweeps, goes dark,
+     then flashes again at loose intervals for as long as the hero stays on screen ---------- */
+  const lampCycle = (host) => {
+    let t = 0, active = false, first = true, wanted = false;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const set = (on) => host.classList.toggle('is-lit', on);
+    const on = () => { set(true); t = setTimeout(off, first ? 10000 : rand(6000, 10000)); first = false; }; // first time: one full pass of the sweep
+    const off = () => { set(false); t = setTimeout(on, rand(8000, 18000)); };
+    const run = (delay) => { if (active) return; active = true; clearTimeout(t); t = setTimeout(on, delay); };
+    const halt = () => { active = false; clearTimeout(t); set(false); };
+    const sync = () => (wanted && !document.hidden ? run(first ? 3000 : rand(2500, 5500)) : halt()); // dark while the tab is hidden
+    document.addEventListener('visibilitychange', sync);
+    return { show(v) { wanted = v; sync(); } };
+  };
+
   /* ---------- 2. the hero sun: discs drift at 1 − 1/(1 + i/2) of the scroll ---------- */
   (() => {
     const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
@@ -156,17 +171,18 @@
     addEventListener('scroll', request, { passive: true }); addEventListener('resize', () => { measure(); request(); }); measure(); paint();
   })();
 
-  /* ---------- 3. the strata sink; the notes pencil in; the lamp lights at the end ---------- */
+  /* ---------- 3. the strata sink; the notes pencil in (the lamp runs on its own clock) ---------- */
   (() => {
     const box = $('#ridge'); if (!box || reduce) return;
     const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
-    // order: the note writes itself in while the scene holds still, then the lamp lights, then the whole scene scrolls away
-    const WRITE_END = .36, PENCIL = .41, LIGHT = .47, SINK0 = .52, SINK1 = .9, DEPTH = .3, EXIT = .25, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    // order: the note writes itself in while the scene holds still, then the bands sink, then the whole scene scrolls away
+    const WRITE_END = .36, PENCIL = .41, SINK0 = .52, SINK1 = .9, DEPTH = .3, EXIT = .25, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
     let onScreen = true, queued = false, shownWas = -1;
-    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) request(); }, { rootMargin: '120px' }).observe(box);
+    const lamp = lampCycle(box);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; lamp.show(es[0].isIntersecting && es[0].intersectionRatio > .25); if (onScreen) request(); }, { rootMargin: '120px', threshold: [0, .25, .5] }).observe(box);
+    else lamp.show(true);
     box.classList.add('is-live');
     const log = (p) => {
-      box.classList.toggle('is-lit', p >= LIGHT);
       if (!term) return; const n = lines.length; let shown = 0;
       for (let j = 0; j < n - 1; j++) if (p >= .08 + j * (WRITE_END - .08) / (n - 2)) shown = j + 1;
       if (p >= PENCIL) shown = n;
@@ -177,7 +193,7 @@
       queued = false;
       const pinEl = box.parentElement, pin = parseFloat(getComputedStyle(pinEl).top) || 0, run = Math.max(1, track.offsetHeight - pinEl.offsetHeight), top = track.getBoundingClientRect().top;
       const s = pin - top, p = Math.max(0, Math.min(1, s / run)), out = Math.max(0, s - run), h = layers[0].el.offsetHeight;
-      // nothing moves while the note is written; once the lamp is lit the bands sink behind the ground, still held, then the scene leaves
+      // nothing moves while the note is written; then the bands sink behind the ground, still held, then the scene leaves
       const q = Math.max(0, Math.min(1, (p - SINK0) / (SINK1 - SINK0))), e = q * q * (3 - 2 * q);
       layers.forEach((l) => { l.el.style.transform = `translate3d(0,${(l.rate * (e * h * DEPTH + out * EXIT)).toFixed(2)}px,0)`; });
       box.style.setProperty('--sink', e.toFixed(3));
@@ -231,8 +247,8 @@
     const toggleMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
     menuBtn.addEventListener('click', () => toggleMenu(menu.hidden));
     const arrive = (s) => {
-      // the cover: strata rise into place, then the lamp lights
-      if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); b.classList.remove('is-lit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add('is-lit'), 1300); }
+      // the cover: strata rise into place; the lamp keeps its own time while the cover is showing
+      if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); (b._lamp ||= lampCycle(b)).show(phoneMQ.matches); }
       // notes pencil in line by line
       const lines = $$('.note-sheet--ph .ln', s);
       if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 250 + i * 420)); } }
@@ -243,6 +259,7 @@
       if (i === idx) return; idx = i;
       nameEl.textContent = `Chapter 3 · ${screens[i].dataset.name}`; countEl.textContent = `screen ${i + 1} of ${total}`;
       bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
+      const pb = $('.ph-bluff'); if (pb && pb._lamp && !screens[i].classList.contains('s-cover')) pb._lamp.show(false);
       screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });
       $$('button', list).forEach((b, j) => b.setAttribute('aria-current', j === i));
       arrive(screens[i]);
