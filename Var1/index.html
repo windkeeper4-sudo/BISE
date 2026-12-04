@@ -25,7 +25,27 @@
     <li><a href="#studies">Studies</a></li>
   </ul>
   <span class="nav-cta">Station 3 of 6</span>
+  <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><clipPath id="v1-hz"><rect x="0" y="0" width="32" height="19"/></clipPath><circle class="ic-sun" cx="16" cy="19" r="8" clip-path="url(#v1-hz)"/><path d="M3 19.5h26" stroke-width="2.2" stroke-linecap="round"/><path class="ic-w1" d="M8 24.5h16" stroke-width="2" stroke-linecap="round"/><path class="ic-w2" d="M12 29h8" stroke-width="2" stroke-linecap="round"/></g></svg>
+  </button>
 </nav>
+
+<div class="cm-scrim" data-cm-close hidden></div>
+<aside class="cmenu" id="cmenu" aria-label="Chapters" inert>
+  <div class="cm-glow" aria-hidden="true"></div>
+  <div class="cm-top"><p class="cm-kicker">The Moving Bluff</p><button class="cm-close" type="button" data-cm-close aria-label="Close menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+  <nav aria-label="Chapters"><ol class="cm-list">
+      <li><a href="#chapter-1"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
+      <li><a href="#chapter-2"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span></a></li>
+      <li><a href="#top" aria-current="page"><span class="cm-n">03</span><span class="cm-t">Chapter 3</span><span class="cm-here">You are here</span></a></li>
+      <li><a href="#chapter-4"><span class="cm-n">04</span><span class="cm-t">Chapter 4</span></a></li>
+      <li><a href="#chapter-5"><span class="cm-n">05</span><span class="cm-t">Chapter 5</span></a></li>
+      <li><a href="#chapter-6"><span class="cm-n">06</span><span class="cm-t">Chapter 6</span></a></li>
+      <li class="cm-src"><a href="#sources"><span class="cm-n">§</span><span class="cm-t">Sources</span></a></li>
+  </ol></nav>
+  <p class="cm-foot">Chapter 3 of 6 · A century of retreat</p>
+</aside>
+
 
 <header class="hero" id="top">
   <p class="eyebrow mono"><span class="dot"></span>Chapter 03 · Block Island Southeast Light</p>
@@ -305,7 +325,7 @@
         <p class="study__src mono">Source: Long-term Resilience Plan (AECOM, 2026), p. 22.</p>
       </article>
     </div>
-    <div class="sources reveal">
+    <div class="sources reveal" id="sources">
       <h3 class="kicker mono">// Sources</h3>
       <ul class="mono">
         <li>BISE Long-term Resilience Plan, Version 3. AECOM for South Fork Wind, July 21, 2026.</li>

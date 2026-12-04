@@ -262,3 +262,47 @@
     requestAnimationFrame(() => requestAnimationFrame(() => show(0)));
   }
 })();
+
+/* ---------- chapter menu (desktop): Chapter 1–6 and Sources ---------- */
+(() => {
+  const btn = document.querySelector('.cm-btn'), menu = document.getElementById('cmenu');
+  if (!btn || !menu) return;
+  const scrim = document.querySelector('.cm-scrim'), wash = !scrim, root = document.documentElement;
+  menu.querySelectorAll('.cm-list li').forEach((li, i) => li.style.setProperty('--i', i));
+  let open = false, timer = 0;
+  const focusables = () => [...menu.querySelectorAll('a[href], button')];
+  const set = (o) => {
+    if (o === open) return; open = o; clearTimeout(timer);
+    btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    root.classList.toggle('cm-lock', o);
+    const L = window.__lenis; if (L) o ? L.stop() : L.start();
+    if (o) {
+      menu.classList.remove('is-closing', 'is-reset'); menu.removeAttribute('inert');
+      if (scrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-open')); }
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      setTimeout(() => { const c = menu.querySelector('.cm-close'); if (c) c.focus({ preventScroll: true }); }, 80);
+    } else {
+      menu.setAttribute('inert', '');
+      if (wash) {
+        // the wash carries on across and off the page, then resets out of sight
+        menu.classList.add('is-closing');
+        timer = setTimeout(() => { menu.classList.add('is-reset'); menu.classList.remove('is-open', 'is-closing'); void menu.offsetWidth; menu.classList.remove('is-reset'); }, 1150);
+      } else menu.classList.remove('is-open');
+      if (scrim) { scrim.classList.remove('is-open'); timer = setTimeout(() => { scrim.hidden = true; }, 450); }
+      btn.focus({ preventScroll: true });
+    }
+  };
+  btn.addEventListener('click', () => set(!open));
+  document.querySelectorAll('[data-cm-close]').forEach((el) => el.addEventListener('click', () => set(false)));
+  menu.addEventListener('click', (e) => { if (e.target.closest('.cm-list a')) set(false); });
+  addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();

@@ -395,3 +395,39 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
   .parallax__layer, .hero-sun i { transform: none !important; }
   .hero { height: auto; } .hero-pin { position: relative; top: auto; height: auto; } .parallax { height: 60vh; }
 }
+
+/* ============ chapter menu: a contents sheet slides in from the left margin ============ */
+.cm-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 3px; color: var(--ink); }
+.cm-btn svg { width: 30px; height: 30px; overflow: visible; }
+.cm-btn .ic-card { fill: var(--sheet, #fffdf6); stroke: var(--ink); stroke-width: 1.5; }
+.cm-btn .ic-tape { fill: hsl(46 55% 80% / .9); }
+.cm-btn .ic-ln { stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; fill: none; }
+.cm-btn .ic-mg { stroke: var(--margin); stroke-width: 1.2; fill: none; }
+.cm-btn .ic-hl { stroke: var(--hl-yellow); stroke-width: 4.5; stroke-linecap: round; fill: none; stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset .45s cubic-bezier(.55, .06, .3, 1); }
+@media (hover: hover) { .cm-btn:hover .ic-hl { stroke-dashoffset: 0; } }
+.cm-btn:hover { background: var(--paper-2); }
+.cm-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(16, 15, 15, .32); opacity: 0; transition: opacity .4s ease; }
+.cm-scrim.is-open { opacity: 1; }
+.cmenu.paper { position: fixed; z-index: 91; top: 0; bottom: 0; left: 0; width: min(430px, 90vw); display: flex; flex-direction: column; gap: 22px; padding: 20px 26px 30px 76px;
+  background-color: var(--sheet, #fffdf6); background-image: linear-gradient(90deg, transparent 51px, var(--margin) 51px, var(--margin) 52px, transparent 52px); box-shadow: 30px 0 60px -30px rgba(16, 15, 15, .45);
+  transform: translateX(-104%) rotate(-1.5deg); transform-origin: 0 0; visibility: hidden; transition: transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s .7s; overflow: hidden auto; }
+.cmenu.paper.is-open { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+.cm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cm-close { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 3px; color: var(--pencil); transition: background .2s, rotate .4s ease; }
+.cm-close svg { width: 22px; height: 22px; filter: url(#crayon); } .cm-close path { stroke: currentColor; fill: none; }
+.cm-close:hover { background: var(--paper-2); rotate: 90deg; }
+.cm-list { counter-reset: none; display: grid; margin-top: 8px; }
+.cm-list a { position: relative; display: grid; grid-template-columns: 1fr; padding: 12px 0 10px; border-bottom: 1px solid hsl(200 35% 86%); text-decoration: none; }
+.cm-n { position: absolute; left: -66px; top: 20px; width: 30px; text-align: right; font: 500 .72rem/1 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+.cm-t { font: 400 clamp(1.9rem, 1.5rem + 1vw, 2.4rem)/1.1 var(--display); letter-spacing: -.01em; transition: translate .35s ease; justify-self: start; }
+.cm-here { font-size: 1.35rem; margin-top: 2px; }
+.cm-src .cm-t { font-family: var(--mono); font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; padding-top: 6px; }
+@media (hover: hover) { .cm-list a:hover .cm-t { translate: 6px 0; } }
+.cm-list li { opacity: 0; translate: -16px 0; transition: opacity .3s ease, translate .5s cubic-bezier(.22, 1, .36, 1); }
+.cmenu.is-open .cm-list li { opacity: 1; translate: 0 0; transition-delay: calc(.18s + var(--i, 0) * 45ms); }
+.cm-foot { margin-top: auto; font-size: 1.5rem; }
+html.cm-lock, html.cm-lock body { overflow: hidden; }
+@media (max-width: 760px) { .cm-btn, .cmenu, .cm-scrim { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .cmenu.paper, .cm-list li, .cm-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; } }
+.top .wide { justify-content: flex-start; } .top .nav { margin-inline: auto; } .top .cm-btn { margin-left: -.75rem; }
+@media (max-width: 1000px) { .top .btn--line { margin-left: auto; } }

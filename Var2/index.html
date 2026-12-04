@@ -28,7 +28,25 @@
     <a class="lnk" href="#studies">Studies</a>
   </nav>
   <span class="btn btn-sm head-cta" aria-label="Station 3 of 6">Station 3 of 6</span>
+  <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
+    <span class="cm-tiles" aria-hidden="true"><i class="t" style="--tb:var(--ink);--tf:var(--ink)"><b></b></i><i class="t h" style="--tb:var(--paper);--tf:var(--amber);--r:0"><b></b></i><i class="t q" style="--tb:var(--paper);--tf:var(--sky);--r:1"><b></b></i><i class="t q cm-fall" style="--tb:var(--paper);--tf:var(--pink);--r:0"><b></b></i></span>
+  </button>
 </header>
+<div class="cmenu" id="cmenu" role="dialog" aria-modal="true" aria-label="Chapters" inert>
+  <span class="cm-wash cm-wash--1" aria-hidden="true"></span><span class="cm-wash cm-wash--2" aria-hidden="true"></span><span class="cm-wash cm-wash--3" aria-hidden="true"></span>
+  <div class="cm-in">
+    <div class="cm-top"><p class="cm-kicker">the moving bluff · station 3 of 6</p><button class="cm-close" type="button" data-cm-close aria-label="Close menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8l16 16M24 8L8 24" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+    <nav aria-label="Chapters"><ol class="cm-list">
+      <li><a href="#chapter-1"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
+      <li><a href="#chapter-2"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span></a></li>
+      <li><a href="#hero" aria-current="page"><span class="cm-n">03</span><span class="cm-t">Chapter 3</span><span class="cm-here">You are here</span></a></li>
+      <li><a href="#chapter-4"><span class="cm-n">04</span><span class="cm-t">Chapter 4</span></a></li>
+      <li><a href="#chapter-5"><span class="cm-n">05</span><span class="cm-t">Chapter 5</span></a></li>
+      <li><a href="#chapter-6"><span class="cm-n">06</span><span class="cm-t">Chapter 6</span></a></li>
+      <li class="cm-src"><a href="#sources"><span class="cm-n">§</span><span class="cm-t">Sources</span></a></li>
+    </ol></nav>
+  </div>
+</div>
 
 <main>
 
@@ -278,7 +296,7 @@
 
 </main>
 
-<footer class="foot">
+<footer class="foot" id="sources">
   <div class="wrap foot-grid">
     <a class="brand" href="#hero" aria-label="The Moving Bluff, back to top">
       <span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>

@@ -362,3 +362,5 @@ html.menu-open { overflow: hidden; }
   .menu { transition: opacity .2s, visibility 0s .2s !important; clip-path: none; opacity: 0; }
   .menu.is-open { opacity: 1; transition: opacity .2s !important; }
 }
+.menu nav a[aria-current] { color: var(--sand); }
+.menu nav a[aria-current]::after { content: " ←  you are here"; font: 400 16px/1 var(--text); letter-spacing: 0; vertical-align: middle; color: var(--coral); }
