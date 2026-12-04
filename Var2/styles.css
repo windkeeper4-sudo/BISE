@@ -447,6 +447,21 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
 .cmenu.is-open:not(.is-closing) .cm-list li { opacity: 1; transform: none; transition: opacity .5s, transform .7s var(--ease); transition-delay: calc(.45s + var(--i, 0) * 50ms); }
 html.cm-lock { overflow: hidden; } /* on html only: hiding overflow on body as well breaks the sticky header and hero */
 html { scrollbar-gutter: stable; }
-@media (max-width: 760px) { .cm-btn, .cmenu { display: none !important; } }
+/* phone: the same wash, opened from the phone header; the bottom bar opens the sections list */
+@media (max-width: 760px) {
+  .ph-tools { display: flex; align-items: center; gap: 4px; } .ph-head .cm-btn { margin: 0 -6px 0 0; }
+  .cmenu { z-index: 90; } .cm-in { padding-top: env(safe-area-inset-top); }
+  .cm-list { grid-template-columns: 1fr; } .cm-list a { grid-template-columns: 2.6rem 1fr; padding: 8px 0; } .cm-t { font-size: 34px; } .cm-here { font-size: 12px; }
+  .ph-where { width: 100%; padding: 4px 6px; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
+  .ph-where:active, .ph-where[aria-expanded="true"] { background: rgba(33, 36, 69, .08); }
+  .ph-count::after { content: " \25B4"; } .ph-where[aria-expanded="true"] .ph-count::after { content: " \25BE"; }
+  .ph-menu { position: fixed; left: 12px; right: 12px; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 40; max-height: 70vh; overflow: auto; padding: 16px 20px 10px 58px; border-radius: 24px; background: var(--ink); color: var(--light); box-shadow: 0 24px 50px -20px rgba(33, 36, 69, .6); }
+  .ph-menu-k { margin: 0 0 6px; font: 700 13px/1 var(--display); letter-spacing: .04em; color: rgba(253, 254, 253, .65); }
+  .ph-menu-list { display: grid; }
+  .ph-menu-list button { position: relative; display: block; width: 100%; text-align: left; padding: 10px 0; border-top: 2px solid rgba(253, 254, 253, .16); font: 900 24px/1 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+  .pm-n { position: absolute; left: -42px; width: 30px; top: 14px; text-align: right; font: 800 14px/1 var(--display); text-transform: none; color: var(--amber); }
+  .ph-menu-list button[aria-current="true"] .pm-t { color: var(--amber); }
+  .pm-src .pm-t { color: var(--sky); }
+}
 @media (prefers-reduced-motion: reduce) { .cm-wash, .cm-in, .cm-list li { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .cmenu.is-reset, .cmenu.is-reset * { transition: none !important; } .cmenu.is-reset { visibility: hidden; }

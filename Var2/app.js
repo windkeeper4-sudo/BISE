@@ -153,16 +153,38 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameEl = $('.ph-name'), countEl = $('.ph-count'), bar = $('.ph-progress span'), [prev, next] = $$('.ph-arrow');
     let idx = -1;
     screens.forEach((s, i) => {
-      s.setAttribute('aria-roledescription', 'screen'); s.setAttribute('aria-label', `Screen ${i + 1} of ${total}, ${s.dataset.name}`);
+      s.setAttribute('aria-roledescription', 'section'); s.setAttribute('aria-label', `Section ${i + 1} of ${total}, ${s.dataset.name}`);
       const more = document.createElement('p'); more.className = 'more-below'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'More below ↓'; s.appendChild(more);
       const check = () => { const over = s.scrollHeight - s.clientHeight > 8; more.style.display = over ? '' : 'none'; more.style.opacity = s.scrollTop + s.clientHeight >= s.scrollHeight - 24 ? 0 : 1; };
       s.addEventListener('scroll', check, { passive: true }); new ResizeObserver(check).observe(s);
       const rail = $('.ph-rail', s); if (rail) new ResizeObserver(() => rail.style.setProperty('--run', Math.max(0, rail.offsetHeight - 56) + 'px')).observe(rail);
     });
+    // the sections list: one entry per section of the page, each opening at its first screen
+    const where = $('.ph-where'), pmenu = $('#ph-menu'), plist = $('.ph-menu-list');
+    const GROUPS = [['0', 'Cover', 'Cover'], ['I', 'The Numbers', 'Intro'], ['II', 'Measured Retreat', 'Measured retreat'], ['III', 'The Edge', 'Survey by survey'], ['IV', 'Later Studies', 'Later studies'], ['§', 'Sources', 'Sources']]
+      .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
+    const toggleList = (o) => { pmenu.hidden = !o; where.setAttribute('aria-expanded', String(o)); };
+    const groupBtns = GROUPS.map((g) => {
+      const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src'; else b.setAttribute('aria-label', `Section ${g.n}, ${g.t}`);
+      b.innerHTML = `<span class="pm-n" aria-hidden="true">${g.n}</span><span class="pm-t">${g.t}</span>`;
+      b.addEventListener('click', () => { go(g.at); toggleList(false); }); plist.append(b); return b;
+    });
+    where.addEventListener('click', (e) => { e.stopPropagation(); toggleList(pmenu.hidden); });
+    document.addEventListener('click', (e) => { if (!pmenu.hidden && !pmenu.contains(e.target)) toggleList(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pmenu.hidden) toggleList(false); });
+    // in the chapter menu on phone, Chapter 3 goes to the cover and Sources to the sources section
+    const cm = $('#cmenu');
+    if (cm) cm.addEventListener('click', (e) => {
+      const a = phoneMQ.matches && e.target.closest('.cm-list a'); if (!a) return;
+      const href = a.getAttribute('href'), to = href === '#hero' ? 0 : href === '#sources' ? GROUPS[GROUPS.length - 1].at : -1;
+      if (to >= 0) { e.preventDefault(); go(to); }
+    });
     const show = (i) => {
       if (i === idx) return; idx = i;
       nameEl.textContent = i === 0 ? 'Chapter 3 · Cover' : screens[i].dataset.name;
-      countEl.textContent = `Screen ${i + 1} of ${total}`;
+      countEl.textContent = `Section ${i + 1} of ${total}`;
+      let cur = -1; GROUPS.forEach((g, k) => { if (i >= g.at) cur = k; }); if (i === total - 1) cur = -1; // the next-chapter screen sits outside the sections
+      groupBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));
       bar.style.width = `${((i + 1) / total) * 100}%`;
       prev.disabled = i === 0; next.disabled = i === total - 1;
       screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });
@@ -268,15 +290,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* ---------- chapter menu (desktop): Chapter 1–6 and Sources ---------- */
 (() => {
-  const btn = document.querySelector('.cm-btn'), menu = document.getElementById('cmenu');
-  if (!btn || !menu) return;
+  const btns = [...document.querySelectorAll('.cm-btn')], menu = document.getElementById('cmenu');
+  if (!btns.length || !menu) return;
+  const shown = () => btns.find((b) => b.offsetParent) || btns[0];
   const scrim = document.querySelector('.cm-scrim'), wash = !scrim, root = document.documentElement;
   menu.querySelectorAll('.cm-list li').forEach((li, i) => li.style.setProperty('--i', i));
   let open = false, timer = 0;
   const focusables = () => [...menu.querySelectorAll('a[href], button')];
   const set = (o) => {
     if (o === open) return; open = o; clearTimeout(timer);
-    btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
+    btns.forEach((b) => { b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
     root.classList.toggle('cm-lock', o);
     const L = window.__lenis; if (L) o ? L.stop() : L.start();
     if (o) {
@@ -292,10 +315,10 @@ document.addEventListener('DOMContentLoaded', () => {
         timer = setTimeout(() => { menu.classList.add('is-reset'); menu.classList.remove('is-open', 'is-closing'); void menu.offsetWidth; menu.classList.remove('is-reset'); }, 1150);
       } else menu.classList.remove('is-open');
       if (scrim) { scrim.classList.remove('is-open'); timer = setTimeout(() => { scrim.hidden = true; }, 450); }
-      btn.focus({ preventScroll: true });
+      shown().focus({ preventScroll: true });
     }
   };
-  btn.addEventListener('click', () => set(!open));
+  btns.forEach((b) => b.addEventListener('click', () => set(!open)));
   document.querySelectorAll('[data-cm-close]').forEach((el) => el.addEventListener('click', () => set(false)));
   menu.addEventListener('click', (e) => { if (e.target.closest('.cm-list a')) set(false); });
   addEventListener('keydown', (e) => {
