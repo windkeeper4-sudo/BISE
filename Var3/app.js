@@ -27,13 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
   <path d="M0 ${g}H122" stroke="#181412" stroke-width="3"/>
   <path d="M552 ${g - 46}V${g + 40}" stroke="#181412" stroke-width="2"/>
   <path class="r-late" d="M162 ${g}V${g + 58}" stroke="#3b6a5f" stroke-width="3"/>
-  <path d="M122 ${g - 46}V${g + 40}" stroke="#be533a" stroke-width="4"/>
+  <path d="M122 ${g - 46}V${g + 40}" stroke="#ee8903" stroke-width="4"/>
   <g fill="#f4eadb" stroke="#181412" stroke-width="1.6" stroke-linejoin="round"><path d="M15 ${g}L18 ${g - 44}H31L34 ${g}Z"/><rect x="16.5" y="${g - 55}" width="16" height="11"/><path d="M13 ${g - 55}L24.5 ${g - 65}L36 ${g - 55}Z"/></g>
   <g class="r-late"><rect x="${lostX}" y="${g + 9}" width="${lostW}" height="23" fill="#f4eadb"/>
   <text class="r-lost" x="${lostX + lostW / 2}" y="${g + 25}" text-anchor="middle">${lostText}</text></g>
   <text class="r-num" x="546" y="${s0 - 8}" text-anchor="end" fill="#3b6a5f">300+ ft</text>
   <text class="r-sub" x="546" y="${s1 - 8}" text-anchor="end">1875, as built</text>
-  <text class="r-num" x="130" y="${s0 - 8}" fill="#be533a">55 ft</text>
+  <text class="r-num" x="130" y="${s0 - 8}" fill="#ee8903">55 ft</text>
   <text class="r-sub" x="130" y="${s1 - 8}">The 1990s</text>
   <g class="r-late"><text class="r-num" x="170" y="${g + (mobile ? 84 : 72)}" fill="#3b6a5f">75–80 ft</text>
   <text class="r-sub" x="170" y="${g + (mobile ? 108 : 92)}">1983</text></g>

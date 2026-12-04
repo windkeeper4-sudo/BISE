@@ -2,8 +2,8 @@
    Layout and type from the Figma Bd and Bm frames; motion after the instalanding.ai Wayfind demo.
    --u is one Figma pixel at 1440 wide, so the whole page scales with the window. */
 :root {
-  --sand: #e1c49c; --sand2: #ecdac2; --paper: #f4eadb; --sky: #89b3aa; --sea: #3b6a5f; --moss: #26352c;
-  --ink: #181412; --coral: #e06244; --rust: #be533a; --rust2: #ae4c35; --sage: #536d67; --mid: #4a4a3e;
+  --sand: #e1c49c; --sand2: #ecdac2; --paper: #f4eadb; --sky: #89b3aa; --sea: #3b6a5f; --moss: #01262d;
+  --ink: #181412; --coral: #e06244; --rust: #ee8903; --rust2: #ae4c35; --sage: #536d67; --mid: #4a4a3e;
   --display: 'Special Gothic Condensed One', 'Arial Narrow', sans-serif;
   --text: 'Hubot Sans', system-ui, sans-serif;
   --read: 'Atkinson Hyperlegible', system-ui, sans-serif;
@@ -93,11 +93,11 @@ html.menu-open { overflow: hidden; }
 .hero { position: relative; height: max(620px, calc(100svh - 0px)); max-height: calc(1000 * var(--u) + 200px); overflow: hidden; background: var(--sand); }
 .hero-frame { position: absolute; inset: 0; z-index: 1; clip-path: inset(var(--ft, 34%) var(--m) var(--fb, 30px) var(--m)); background: var(--moss); }
 .hero-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 53%; transform-origin: 50% 60%; filter: grayscale(1) contrast(1.05); }
-.hero-frame::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(38, 53, 44, .85) 0, rgba(38, 53, 44, 0) calc(300 * var(--u) + 10%)), rgba(137, 179, 170, .22); mix-blend-mode: normal; }
+.hero-frame::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, rgba(1, 38, 45, .85) 0, rgba(1, 38, 45, 0) calc(300 * var(--u) + 10%)), rgba(137, 179, 170, .22); mix-blend-mode: normal; }
 .hero-frame::after { content: ''; position: absolute; inset: -60%; z-index: 1; background: var(--grain); opacity: .45; pointer-events: none; }
 .hero.is-live .hero-frame::after { animation: grain 1.1s steps(5) infinite; }
 @keyframes grain { 0% { transform: translate(0, 0); } 20% { transform: translate(-7%, 4%); } 40% { transform: translate(5%, -6%); } 60% { transform: translate(-3%, -9%); } 80% { transform: translate(8%, 7%); } 100% { transform: translate(0, 0); } }
-.hero-word { position: relative; z-index: 2; margin: calc(-30 * var(--u)) var(--m) 0; font: 400 calc(603 * var(--u))/.8 var(--display); letter-spacing: -.01em; color: var(--sage); text-align: center; white-space: nowrap; }
+.hero-word { position: relative; z-index: 2; margin: calc(-30 * var(--u)) var(--m) 0; font: 400 calc(603 * var(--u))/.8 var(--display); letter-spacing: -.01em; color: var(--moss); text-align: center; white-space: nowrap; }
 .hero-copy { position: absolute; z-index: 3; left: var(--m2); bottom: calc(var(--fb, 30px) + 40 * var(--u)); width: min(620px, 52%); color: var(--sand); }
 .hero-lead { margin-top: 6px; font-size: max(16px, calc(20 * var(--u))); line-height: 1.5; }
 .hero-cap { position: absolute; z-index: 3; right: var(--m2); bottom: calc(var(--fb, 30px) + 12 * var(--u)); max-width: 220px; font-size: 12px; line-height: 1.5; color: var(--sand); text-align: right; }
@@ -211,7 +211,7 @@ html.menu-open { overflow: hidden; }
 .closing-frame { position: absolute; inset: 0; overflow: hidden; background: var(--moss); clip-path: inset(0 var(--cm, 0px)); }
 /* the Figma crop: the left photo of the stereo card, x 8–48%, from 45% down */
 .closing-frame img { position: absolute; left: -20%; top: 0; width: 250%; height: auto; max-width: none; transform: translateY(calc(-45% + var(--shift, 0px))); filter: grayscale(1); }
-.closing-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(38, 53, 44, 0) 45%, rgba(38, 53, 44, .82)), rgba(137, 179, 170, .12); }
+.closing-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(1, 38, 45, 0) 45%, rgba(1, 38, 45, .82)), rgba(137, 179, 170, .12); }
 .closing-copy { position: relative; z-index: 1; padding: calc(64 * var(--u)) var(--m2); }
 .closing-word { font: 400 calc(220 * var(--u))/.88 var(--display); text-transform: lowercase; color: var(--sand); }
 .closing-tx { margin: 20px 0 20px; font: 500 max(17px, calc(22 * var(--u)))/1.5 var(--text); }
@@ -267,7 +267,7 @@ html.menu-open { overflow: hidden; }
   .ph-star { width: 26px; height: 26px; color: var(--coral); margin-top: 8px; }
 
   .s-cover { gap: 14px; }
-  .ph-word { font: 400 min(36vw, 150px)/.8 var(--display); color: var(--sage); text-align: center; letter-spacing: -.01em; margin: 0 -4px -.2em; position: relative; z-index: 1; }
+  .ph-word { font: 400 min(36vw, 150px)/.8 var(--display); color: var(--moss); text-align: center; letter-spacing: -.01em; margin: 0 -4px -.2em; position: relative; z-index: 1; }
   .ph-cover-ph { aspect-ratio: 354 / 250; overflow: hidden; background: var(--moss); }
   .ph-cover-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: grayscale(1); }
   .s-cover .btn { align-self: flex-start; }
@@ -316,7 +316,7 @@ html.menu-open { overflow: hidden; }
 
   .s-photo { padding: 0; justify-content: flex-end; background: var(--moss); color: var(--sand); }
   .s-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 27% 50%; filter: grayscale(1); }
-  .s-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(38, 53, 44, 0) 30%, rgba(38, 53, 44, .85)); }
+  .s-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to bottom, rgba(1, 38, 45, 0) 30%, rgba(1, 38, 45, .85)); }
   .s-photo .more-below { display: none; }
   .s-photo-copy { position: relative; z-index: 2; display: grid; gap: 14px; padding: 22px 18px 30px; }
   .ph-word.sand { color: var(--sand); text-align: left; font-size: 96px; line-height: .88; margin: 0; }
