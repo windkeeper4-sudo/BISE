@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     select(0);
   });
 
-  /* ---------- the diamond star menu (works without motion) ---------- */
+  /* ---------- the bluff menu (works without motion) ---------- */
   let lenis = null;
   const menuToggle = (btn, menu) => {
     const set = (open) => {
@@ -110,10 +110,10 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const mBtn = $('.menu-btn'), mMenu = $('#menu');
   if (mBtn && mMenu) menuToggle(mBtn, mMenu);
-  // the star turns ink over light sections, sand over dark ones
+  // the icon turns ink over light sections, sand over dark ones
   if (mBtn && 'IntersectionObserver' in window) {
     const dark = [$('.site-head'), $('.rates'), $('.closing')].filter(Boolean), on = new Set();
-    const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? on.add(e.target) : on.delete(e.target)); mBtn.classList.toggle('on-light', on.size === 0 && !$('.hero.is-full')); }, { rootMargin: '-30px 0px -94% 0px' });
+    const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? on.add(e.target) : on.delete(e.target)); mBtn.classList.toggle('on-light', on.size === 0); }, { rootMargin: '-30px 0px -94% 0px' });
     dark.forEach((s) => io.observe(s));
   }
 
@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const run = () => {
 
     // the star mark turns while the hero is on screen
-    const spin = gsap.to('.site-head .star, .menu-btn .star', { rotation: 360, duration: 28, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
+    const spin = gsap.to('.site-head .star', { rotation: 360, duration: 28, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
     if (hero) {
       hero.classList.add('is-live');
       ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => { hero.classList.toggle('is-live', s.isActive); s.isActive ? spin.play() : spin.pause(); } });

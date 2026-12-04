@@ -56,17 +56,25 @@ button { font: inherit; color: inherit; }
 .head-cta { margin-left: auto; }
 .nav + .head-cta { margin-left: 0; }
 .menu-btn { position: fixed; z-index: 70; top: calc(max(64px, 104 * var(--u)) / 2 - 17px); right: var(--m); width: 34px; height: 34px; color: var(--sand); transition: color .4s; }
-.menu-btn .star { width: 34px; height: 34px; transition: transform .6s var(--ease); }
+/* menu icon: the bluff with the lighthouse, sea at its foot; on hover a chunk of the edge falls */
+.bluff-ic { width: 34px; height: 34px; overflow: visible; }
+.bluff-ic .ic-land, .bluff-ic .ic-chunk, .bluff-ic .ic-lh { fill: currentColor; }
+.bluff-ic .ic-sea, .bluff-ic .ic-x { stroke: currentColor; }
+.ic-chunk { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.ic-sea { transition: transform .8s var(--ease); }
+.ic-x { opacity: 0; transition: opacity .3s var(--ease); }
+.ic-bluff { transition: opacity .3s var(--ease); }
+@media (hover: hover) { .menu-btn:hover .ic-chunk { transform: translate(4px, 13px) rotate(70deg); opacity: 0; } .menu-btn:hover .ic-sea { transform: translateX(-2px); } }
 .menu-btn.on-light { color: var(--moss); }
 .menu-btn[aria-expanded="true"] { color: var(--sand); }
-.menu-btn[aria-expanded="true"] .star { transform: rotate(45deg); }
-@media (hover: hover) { .menu-btn:hover .star { transform: rotate(45deg); } }
+.menu-btn[aria-expanded="true"] .ic-bluff { opacity: 0; }
+.menu-btn[aria-expanded="true"] .ic-x { opacity: 1; }
 @media (max-width: 1099px) { .nav { display: none; } }
 
-/* the Wayfind diamond menu */
-.menu { --cx: calc(100% - var(--m) - 17px); --cy: calc(max(64px, 104 * var(--u)) / 2); position: fixed; inset: 0; z-index: 65; background: var(--moss); color: var(--sand); display: grid; align-content: center; gap: 36px; padding: 120px var(--m2) var(--m);
-  clip-path: polygon(var(--cx) calc(var(--cy) - 1px), calc(var(--cx) + 1px) var(--cy), var(--cx) calc(var(--cy) + 1px), calc(var(--cx) - 1px) var(--cy)); visibility: hidden; transition: clip-path .8s var(--ease), visibility 0s .8s; }
-.menu.is-open { clip-path: polygon(var(--cx) -300vmax, calc(var(--cx) + 300vmax) var(--cy), var(--cx) 300vmax, calc(var(--cx) - 300vmax) var(--cy)); visibility: visible; transition: clip-path .9s var(--ease), visibility 0s; }
+/* menu: opens like an eroding bluff face sweeping in from the sea side */
+.menu { position: fixed; inset: 0; z-index: 65; background: var(--moss); color: var(--sand); display: grid; align-content: center; gap: 36px; padding: 120px var(--m2) var(--m);
+  clip-path: polygon(100% 0, calc(101% + 0%) 0.0%, calc(101% + 3%) 8.33%, calc(101% + 1%) 16.67%, calc(101% + 5%) 25.0%, calc(101% + 2%) 33.33%, calc(101% + 6%) 41.67%, calc(101% + 3%) 50.0%, calc(101% + 4%) 58.33%, calc(101% + 1%) 66.67%, calc(101% + 5%) 75.0%, calc(101% + 2%) 83.33%, calc(101% + 4%) 91.67%, calc(101% + 0%) 100.0%, 100% 100%); visibility: hidden; transition: clip-path .8s var(--ease), visibility 0s .8s; }
+.menu.is-open { clip-path: polygon(100% 0, calc(-7% + 0%) 0.0%, calc(-7% + 3%) 8.33%, calc(-7% + 1%) 16.67%, calc(-7% + 5%) 25.0%, calc(-7% + 2%) 33.33%, calc(-7% + 6%) 41.67%, calc(-7% + 3%) 50.0%, calc(-7% + 4%) 58.33%, calc(-7% + 1%) 66.67%, calc(-7% + 5%) 75.0%, calc(-7% + 2%) 83.33%, calc(-7% + 4%) 91.67%, calc(-7% + 0%) 100.0%, 100% 100%); visibility: visible; transition: clip-path 1s var(--ease), visibility 0s; }
 .menu nav { display: grid; gap: 4px; }
 .menu nav a { font: 400 clamp(44px, 7.5vw, 110px)/.92 var(--display); text-decoration: none; color: var(--sky); text-transform: lowercase; width: fit-content; }
 @media (hover: hover) { .menu nav a { transition: color .3s; } .menu nav a:hover { color: var(--sand); } }
