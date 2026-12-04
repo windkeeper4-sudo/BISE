@@ -1,0 +1,241 @@
+/* The Moving Bluff · Chapter 3 · Var4 (Variant Fd / Fdm)
+   Motion follows the Footnote demo's own script (instalanding.ai), no libraries:
+   1. marks split one per word, then draw on in reading order as they come into view (240–720 ms by length,
+      hurried when a queue builds, the pen-rest blob last);
+   2. the five sun discs drift down at 1 − 1/(1 + i/2) of the scroll;
+   3. the bluff strata sink at 1 − 1/(1 + x) of the track (hold 20 %, rest 15 %) while the survey notes
+      pencil in line by line beside the lighthouse; when they finish, the lamp lights and the beam sweeps;
+   4. the closing sea settles nearest-first as it arrives, the moon clears the far swell, swells roll forever.
+   Bd's own rules kept: the rate strokes draw once, 3.2 last; the stepper crossfades in 200 ms.
+   Phone: one screen per swipe; each screen plays its moment when it lands. */
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const phoneMQ = matchMedia('(max-width: 760px)');
+
+  /* ---------- 1a. split marks into one mark per word (only the last keeps the pen blob) ---------- */
+  for (const m of $$('mark[data-split]')) {
+    const words = m.textContent.split(/\s+/).filter(Boolean);
+    if (words.length < 2) continue;
+    const frag = document.createDocumentFragment();
+    words.forEach((w, i) => { const s = document.createElement('mark'); s.className = 'w' + (i === words.length - 1 ? ' last' : ''); s.textContent = w; frag.append(s, document.createTextNode(' ')); });
+    frag.lastChild.remove(); m.replaceChildren(frag);
+  }
+
+  /* ---------- ridges (bluff strata), drawn the way the demo's ridgeline paths are ---------- */
+  for (const el of $$('[data-ridge]')) {
+    const [base, amp, s0] = el.dataset.ridge.split(',').map(Number);
+    let seed = s0 * 7919 % 2147483647 || 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let d = `M0 400 L0 ${base}`, px = 0, py = base;
+    for (let x = 55.4; x <= 1441; x += 55.4) { const y = base + (rnd() - .5) * amp, mx = px + 27.7; d += ` C${mx.toFixed(1)} ${py.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; px = x; py = y; }
+    el.innerHTML = `<svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="${d} L1440 400 Z"/></svg>`;
+  }
+
+  /* ---------- swells: each drawn twice its width so it rolls one period without a seam ---------- */
+  for (const el of $$('[data-swell]')) {
+    const [amp, len, ph] = el.dataset.swell.split(',').map(Number);
+    const n = Math.max(1, Math.round(1440 / (2 * Math.PI * len))), k = Math.max(1, Math.round(n * .37) || 1), pts = [];
+    for (let x = 0; x <= 2880; x += 12) { const y = 6 + amp * (.5 + .5 * Math.sin(2 * Math.PI * n * x / 1440 + ph)) * (.7 + .3 * Math.sin(2 * Math.PI * k * x / 1440 + ph * 2)); pts.push(`${x},${y.toFixed(1)}`); }
+    const line = 'M' + pts.join(' L');
+    el.innerHTML = `<svg viewBox="0 0 2880 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="${line} L2880,200 L0,200 Z"/><path class="crest" d="${line}"/></svg>`;
+  }
+  for (const g of $$('svg.glint')) {
+    let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; let s = '';
+    for (let i = 0; i < 22; i++) { const w = 10 + i * 2.6 + rnd() * 10, y = 4 + i * 9.05; s += `<rect class="g${i % 3}" x="${(100 - w / 2 + (rnd() - .5) * 14).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(1.6 + i * .1).toFixed(1)}" rx="2"/>`; }
+    g.innerHTML = s;
+  }
+
+  /* ---------- distance ruler (1.75 px per foot) ---------- */
+  const ruler = (mobile) => {
+    const o = mobile ? 30 : 0, H = mobile ? 300 : 214, g = 112 + o, id = mobile ? 'm' : 'd';
+    const hatch = []; for (let x = 82; x < 552; x += 7) hatch.push(`M${x} ${g + 40}L${x + 40} ${g}`);
+    const lostText = mobile ? 'NEARLY 250 FT LOST' : 'NEARLY 250 FT LOST TO EROSION', lostW = mobile ? 210 : 290, lostX = 122 + (430 - lostW) / 2 + 30, s0 = mobile ? 32 : 28, s1 = mobile ? 56 : 50;
+    return `<svg viewBox="-8 0 576 ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+<defs><clipPath id="v4l-${id}"><rect x="122" y="${g}" width="430" height="40"/></clipPath></defs>
+<rect x="0" y="${g}" width="122" height="40" fill="#e6e4d9"/>
+<g clip-path="url(#v4l-${id})"><rect x="122" y="${g}" width="430" height="40" fill="#fffdf6"/><path d="${hatch.join('')}" stroke="#100f0f" stroke-opacity=".32" stroke-width="1.3" fill="none"/></g>
+<rect x="122" y="${g}" width="430" height="40" fill="none" stroke="#100f0f" stroke-width="1.2"/>
+<path d="M0 ${g}H122" stroke="#100f0f" stroke-width="3"/><path d="M552 ${g - 46}V${g + 40}" stroke="#100f0f" stroke-width="1.6"/>
+<path d="M162 ${g}V${g + 58}" stroke="#5f7055" stroke-width="2.5"/><path d="M122 ${g - 46}V${g + 40}" stroke="#9a6a12" stroke-width="3.5"/>
+<g fill="#fffdf6" stroke="#100f0f" stroke-width="1.4" stroke-linejoin="round"><path d="M15 ${g}L18 ${g - 44}H31L34 ${g}Z"/><rect x="16.5" y="${g - 55}" width="16" height="11"/><path d="M13 ${g - 55}L24.5 ${g - 65}L36 ${g - 55}Z"/></g>
+<rect x="${lostX}" y="${g + 9}" width="${lostW}" height="22" fill="#fffdf6"/><text class="r-lost" x="${lostX + lostW / 2}" y="${g + 24}" text-anchor="middle">${lostText}</text>
+<text class="r-num" x="546" y="${s0}" text-anchor="end" fill="#100f0f">300+ ft</text><text class="r-sub" x="546" y="${s1}" text-anchor="end">1875, as built</text>
+<text class="r-num" x="130" y="${s0}" fill="#9a6a12">55 ft</text><text class="r-sub" x="130" y="${s1}">The 1990s</text>
+<text class="r-num" x="170" y="${g + (mobile ? 84 : 74)}" fill="#5f7055">75–80 ft</text><text class="r-sub" x="170" y="${g + (mobile ? 106 : 94)}">1983</text>
+<g stroke="#100f0f" stroke-width="1.4"><path d="M377 ${H - 12}H552M377 ${H - 17}V${H - 7}M552 ${H - 17}V${H - 7}"/></g>
+<text class="r-sub" x="369" y="${H - 7}" text-anchor="end">100 ft</text><text class="r-sub" x="0" y="${H - 7}">Drawn to scale</text></svg>`;
+  };
+  $$('[data-ruler]').forEach((el) => { el.innerHTML = ruler(el.dataset.ruler === 'mobile'); });
+
+  /* ---------- site-plan stepper (crossfade 200 ms; tabs don't move) ---------- */
+  const SHEET = 'https://www.loc.gov/item/ri0392/', KEY = 'Thin lines below the bluff are earlier edges, labeled with their year.';
+  const PLANS = [
+    { label: '1875', img: '../images/plan-1875.jpg', desc: 'The light station as built. The wagon road runs between the lighthouse and the top of the bluff.', kh: 'Also on this plan', key: 'Lighthouse (built 1875), fog signal house, shed, picket fence, flag pole, privy.', note: KEY },
+    { label: '1909', img: '../images/plan-1909.jpg', desc: 'Radio towers and a wireless telegraph station have joined the light. A thin line below the bluff marks where the edge was in 1873.', kh: 'Also on this plan', key: 'Oil house (c. 1890), siren house, wireless telegraph station (1903), radio tower, weather signal tower.', note: KEY },
+    { label: '1950', img: '../images/plan-1950.jpg', desc: 'The Army planned a radio station here in 1945. Thin lines mark the 1873 and 1909 edges, out beyond the bluff of 1950.', kh: 'Also on this plan', key: 'Garage (1939), Army radio station (proposed 1945), radio tower, power house, transmitter.', note: KEY },
+    { label: '1988', img: '../images/plan-1988.jpg', desc: 'A chain-link fence guards the edge, with the 1873, 1909 and 1950 edges marked beyond it. Five years later, the lighthouse was moved.', kh: 'Also on this plan', key: 'Radio tower and engine house (both abandoned), garage, lightkeeper’s residence, chain-link fence.', note: KEY },
+    { label: 'All edges', img: '../images/plan-all.jpg', all: true, desc: 'The 1988 plan marks every earlier edge: 1873, 1909 and 1950. Between 1875 and 1988 the bluff lost about 262 feet, measured at the property’s southwest corner.', kh: 'Reading the lines', key: 'Lines labeled 1873, 1909 and 1950 run below the 1988 bluff, nearest first: 1950, then 1909, then 1873.', note: 'Source for 262 feet: National Park Service, 1988, in the BISE Long-term Resilience Plan, Table 3.' },
+  ];
+  PLANS.forEach((p) => { const i = new Image(); i.src = p.img; });
+  let uid = 0;
+  for (const root of $$('[data-stepper]')) {
+    const n = ++uid;
+    root.innerHTML = `<div class="st-tabs" role="tablist" aria-label="Survey year">${PLANS.map((p, i) => `<button type="button" role="tab" class="st-tab" id="v4s${n}-t${i}" aria-controls="v4s${n}-p" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${p.label}</button>`).join('')}</div>
+      <div class="st-body" id="v4s${n}-p" role="tabpanel" aria-labelledby="v4s${n}-t0"><div class="st-plan"><img alt="" src="${PLANS[0].img}" style="opacity:1"><img alt="" style="opacity:0"></div>
+      <div class="st-panel"><p class="st-label">Survey</p><p class="st-year"></p><p class="st-desc"></p><div class="st-key"><p class="st-label"></p><p></p></div><p class="st-note"></p><a class="st-link" href="${SHEET}" target="_blank" rel="noopener">View the original drawing sheet →</a></div></div>`;
+    const tabs = $$('.st-tab', root), panel = $('.st-body', root), imgs = $$('.st-plan img', root);
+    const f = { y: $('.st-year', root), d: $('.st-desc', root), kh: $('.st-key .st-label', root), k: $('.st-key p:last-child', root), n: $('.st-note', root) };
+    let front = 0, cur = -1;
+    const fill = (p) => { f.y.textContent = p.label; f.y.classList.toggle('is-long', p.label.length > 4); f.d.textContent = p.desc; f.kh.textContent = p.kh; f.k.textContent = p.key; f.n.textContent = p.note; imgs[front].alt = `HAER site plan, ${p.all ? '1988 plan with every earlier edge marked' : 'light station in ' + p.label}.`; };
+    const select = (i, focus) => {
+      if (i === cur) return; const p = PLANS[i];
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', tabs[i].id); if (focus) tabs[i].focus();
+      if (cur === -1) { cur = i; fill(p); return; }
+      const back = 1 - front; imgs[back].src = p.img; imgs[back].alt = ''; imgs[back].style.opacity = 1; imgs[front].style.opacity = 0; imgs[front].alt = ''; front = back;
+      root.classList.add('is-swapping'); setTimeout(() => { fill(p); root.classList.remove('is-swapping'); }, 200); cur = i;
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(i));
+      t.addEventListener('keydown', (e) => { const k = e.key; if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return; e.preventDefault(); e.stopPropagation(); select(k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true); });
+    });
+    select(0);
+  }
+
+  /* ---------- 2. the hero sun: discs drift at 1 − 1/(1 + i/2) of the scroll ---------- */
+  (() => {
+    const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
+    const discs = [...sun.children].map((el, i) => ({ el, rate: 1 - 1 / (1 + i / 2) }));
+    const DROOP = .6; let queued = false, limit = 0;
+    const measure = () => { const hero = sun.closest('.hero'); limit = hero ? hero.offsetTop + hero.offsetHeight : Infinity; };
+    const paint = () => { queued = false; const s = Math.min(pageYOffset, limit); discs.forEach((d) => { d.el.style.transform = `translate3d(0,${(d.rate * s * DROOP).toFixed(2)}px,0)`; }); };
+    const request = () => { if (queued || pageYOffset > limit + 50) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', () => { measure(); request(); }); measure(); paint();
+  })();
+
+  /* ---------- 3. the strata sink; the notes pencil in; the lamp lights at the end ---------- */
+  (() => {
+    const box = $('#ridge'); if (!box || reduce) return;
+    const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
+    const HOLD = .2, REST = .15, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    let onScreen = true, queued = false, shownWas = -1;
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) request(); }, { rootMargin: '120px' }).observe(box);
+    box.classList.add('is-live');
+    const log = (p, resting) => {
+      if (!term) return; const n = lines.length; let shown = 0;
+      for (let j = 0; j < n - 1; j++) if (p >= .03 + j * .94 / (n - 2)) shown = j + 1;
+      if (resting) shown = n;
+      if (shown === shownWas) return; shownWas = shown;
+      lines.forEach((l, i) => l.classList.toggle('on', i < shown));
+      term.classList.toggle('is-open', shown > 0);
+      box.classList.toggle('is-lit', shown === n);
+    };
+    const paint = () => {
+      queued = false;
+      const pin = parseFloat(getComputedStyle(box).top) || 0, run = track.offsetHeight - box.offsetHeight, scene = layers[0].el.offsetHeight;
+      let s = pin - track.getBoundingClientRect().top; s = Math.max(0, Math.min(run, s));
+      const hold = run * HOLD, rest = run * REST, t = Math.max(0, s - hold), k = scene / .75 / Math.max(1, run - hold - rest);
+      layers.forEach((l) => { const y = Math.min(l.rate * t * k, l.rate * scene / .75); l.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; });
+      log(t / Math.max(1, run - hold - rest), s >= run - rest * .55);
+    };
+    const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
+  })();
+
+  /* ---------- 1b. the pen: marks draw on in reading order as they come into view ---------- */
+  (() => {
+    if (reduce || !('IntersectionObserver' in window)) return;
+    const marks = $$('mark').filter((m) => !m.querySelector('mark')); if (!marks.length) return;
+    document.documentElement.classList.add('hl-anim');
+    const queue = []; let busy = false;
+    const next = () => {
+      if (!queue.length) { busy = false; return; }
+      busy = true; const m = queue.shift(), hurry = queue.length > 3 ? .55 : 1;
+      const dur = Math.min(720, 240 + m.textContent.length * 26) * hurry;
+      m.style.setProperty('--dur', Math.round(dur) + 'ms'); m.classList.add('is-drawn');
+      const sameRun = queue.length && m.classList.contains('w') && queue[0].parentNode === m.parentNode;
+      setTimeout(next, dur * (sameRun ? .92 : 1) + (sameRun ? 40 : 260) * hurry);
+    };
+    const enqueue = (m) => {
+      if (m.classList.contains('is-drawn') || queue.includes(m)) return;
+      queue.push(m); queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      if (!busy) { busy = true; setTimeout(next, 120); }
+    };
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { enqueue(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .6 });
+    const go = () => marks.forEach((m) => io.observe(m));
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(go); else go();
+  })();
+  if (reduce) document.documentElement.classList.remove('hl-anim');
+
+  /* ---------- rate strokes: draw once when first in view ---------- */
+  for (const list of $$('.desk [data-bars]')) {
+    if (!('IntersectionObserver' in window)) { list.classList.add('is-in'); continue; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { list.classList.add('is-in'); io.disconnect(); } }, { threshold: .4 }); io.observe(list);
+  }
+
+  /* ---------- 4. the close: the sea settles nearest-first, the moon clears the far swell ---------- */
+  const settle = (sec, p) => {
+    const e = 1 - (1 - p) * (1 - p);
+    $$('[data-depth]', sec).forEach((l) => { l.style.transform = `translate3d(0,${((1 - e) * parseFloat(l.dataset.depth)).toFixed(1)}px,0)`; });
+    const moon = $('.moon', sec); if (moon) moon.style.transform = `translate3d(0,${((1 - e) * 170).toFixed(1)}px,0)`;
+  };
+  (() => {
+    const sec = $('#next'); if (!sec || reduce) return;
+    let queued = false;
+    const paint = () => { queued = false; const r = sec.getBoundingClientRect(), vh = innerHeight; if (r.bottom < 0 || r.top > vh) return; settle(sec, Math.max(0, Math.min(1, (vh - r.top) / (vh * .85)))); };
+    const request = () => { if (queued) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
+  })();
+
+  /* =================== PHONE: horizontal swipe =================== */
+  const track = $('.ph-track');
+  if (track) {
+    const screens = $$('.screen', track), total = screens.length;
+    const nameEl = $('.ph-name'), countEl = $('.ph-count'), bar = $('.ph-progress span'), [prev, next] = $$('.ph-arrow');
+    const menuBtn = $('.ph-menu-btn'), menu = $('#ph-menu'), list = $('.ph-menu-list');
+    if (!reduce) track.classList.add('is-live');
+    let idx = -1;
+    const tween = (sec, ms) => { const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / ms); settle(sec, p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+    screens.forEach((s, i) => {
+      s.setAttribute('aria-roledescription', 'screen'); s.setAttribute('aria-label', `Screen ${i + 1} of ${total}, ${s.dataset.name}`);
+      const more = document.createElement('p'); more.className = 'more-below'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'More below ↓'; s.appendChild(more);
+      const check = () => { const over = s.scrollHeight - s.clientHeight > 8; more.style.display = over ? '' : 'none'; more.style.opacity = s.scrollTop + s.clientHeight >= s.scrollHeight - 24 ? 0 : 1; };
+      s.addEventListener('scroll', check, { passive: true }); if ('ResizeObserver' in window) new ResizeObserver(check).observe(s);
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = s.dataset.name; b.addEventListener('click', () => { go(i); toggleMenu(false); }); list.append(b);
+      if (!reduce) { $$('.sea', s).forEach((sea) => settle(sea, 0)); }
+    });
+    const toggleMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
+    menuBtn.addEventListener('click', () => toggleMenu(menu.hidden));
+    const arrive = (s) => {
+      // the cover: strata rise into place, then the lamp lights
+      if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); b.classList.remove('is-lit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add('is-lit'), 1300); }
+      // notes pencil in line by line
+      const lines = $$('.note-sheet--ph .ln', s);
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => l.classList.remove('on')); lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 250 + i * 380)); } }
+      $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
+      if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
+    };
+    const show = (i) => {
+      if (i === idx) return; idx = i;
+      nameEl.textContent = `Chapter 3 · ${screens[i].dataset.name}`; countEl.textContent = `screen ${i + 1} of ${total}`;
+      bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
+      screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });
+      $$('button', list).forEach((b, j) => b.setAttribute('aria-current', j === i));
+      arrive(screens[i]);
+    };
+    const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); show(i); };
+    let raf = 0;
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
+    prev.addEventListener('click', () => go(idx - 1)); next.addEventListener('click', () => go(idx + 1));
+    $$('[data-goto]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.goto)));
+    document.addEventListener('keydown', (e) => {
+      if (!phoneMQ.matches || (e.target.closest && e.target.closest('[role="tablist"]'))) return;
+      if (e.key === 'Escape') toggleMenu(false);
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    addEventListener('resize', () => track.scrollTo({ left: Math.max(0, idx) * track.clientWidth }));
+    requestAnimationFrame(() => requestAnimationFrame(() => show(0)));
+  }
+})();
