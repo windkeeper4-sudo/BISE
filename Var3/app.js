@@ -1,62 +1,75 @@
-/* The Moving Bluff · Chapter 3 · Var3 (Variant Bd / Bm)
-   Motion after the Wayfind demo (instalanding.ai): Lenis smooth scroll, a spinning star mark, the diamond
-   star menu, the hero photo opening from under the word to full bleed while pinned, headlines rising
-   through line masks, the headline paragraph firming up line by line, rules
-   drawing across, plans opening from four sides, timeline photos opening from a slit, the closing
-   photo in parallax. The Bd note's own rules win where they speak: bars grow once (600 ms, staggered,
-   3.2 last), the stepper crossfades in 200 ms, buttons press to 0.97. Phone keeps the Bm swipe. */
-document.addEventListener('DOMContentLoaded', () => {
+/* The Moving Bluff · Chapter 3 · Var4 (Variant Fd / Fdm)
+   Motion follows the Footnote demo's own script (instalanding.ai), no libraries:
+   1. marks split one per word, then draw on in reading order as they come into view (240–720 ms by length,
+      hurried when a queue builds, the pen-rest blob last);
+   2. the five sun discs drift down at 1 − 1/(1 + i/2) of the scroll;
+   3. the bluff strata sink at 1 − 1/(1 + x) of the track (hold 20 %, rest 15 %) while the survey notes
+      pencil in line by line beside the lighthouse; the lamp keeps its own time (see lampCycle), not the scroll's;
+   4. the closing sea settles nearest-first as it arrives, the moon clears the far swell, swells roll forever.
+   Bd's own rules kept: the rate strokes draw once, 3.2 last; the stepper crossfades in 200 ms.
+   Phone: one screen per swipe; each screen plays its moment when it lands. */
+(() => {
+  'use strict';
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const init = (sel, fn) => $$(sel).forEach((el) => { try { fn(el); } catch (e) { console.error(e); } });
-  const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const phoneMQ = matchMedia('(max-width: 760px)');
 
-  /* ---------- distance ruler, Bd colors (1.75 px per foot) ---------- */
-  function ruler(mobile) {
+  /* ---------- 1a. split marks into one mark per word (only the last keeps the pen blob) ---------- */
+  for (const m of $$('mark[data-split]')) {
+    const words = m.textContent.split(/\s+/).filter(Boolean);
+    if (words.length < 2) continue;
+    const frag = document.createDocumentFragment();
+    words.forEach((w, i) => { const s = document.createElement('mark'); s.className = 'w' + (i === words.length - 1 ? ' last' : ''); s.textContent = w; frag.append(s, document.createTextNode(' ')); });
+    frag.lastChild.remove(); m.replaceChildren(frag);
+  }
+
+  /* ---------- ridges (bluff strata), drawn the way the demo's ridgeline paths are ---------- */
+  for (const el of $$('[data-ridge]')) {
+    const [base, amp, s0] = el.dataset.ridge.split(',').map(Number);
+    let seed = s0 * 7919 % 2147483647 || 1; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    let d = `M0 400 L0 ${base}`, px = 0, py = base;
+    for (let x = 55.4; x <= 1441; x += 55.4) { const y = base + (rnd() - .5) * amp, mx = px + 27.7; d += ` C${mx.toFixed(1)} ${py.toFixed(1)} ${mx.toFixed(1)} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; px = x; py = y; }
+    el.innerHTML = `<svg viewBox="0 0 1440 400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="${d} L1440 400 Z"/></svg>`;
+  }
+
+  /* ---------- swells: each drawn twice its width so it rolls one period without a seam ---------- */
+  for (const el of $$('[data-swell]')) {
+    const [amp, len, ph] = el.dataset.swell.split(',').map(Number);
+    const n = Math.max(1, Math.round(1440 / (2 * Math.PI * len))), k = Math.max(1, Math.round(n * .37) || 1), pts = [];
+    for (let x = 0; x <= 2880; x += 12) { const y = 6 + amp * (.5 + .5 * Math.sin(2 * Math.PI * n * x / 1440 + ph)) * (.7 + .3 * Math.sin(2 * Math.PI * k * x / 1440 + ph * 2)); pts.push(`${x},${y.toFixed(1)}`); }
+    const line = 'M' + pts.join(' L');
+    el.innerHTML = `<svg viewBox="0 0 2880 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><path d="${line} L2880,200 L0,200 Z"/><path class="crest" d="${line}"/></svg>`;
+  }
+  for (const g of $$('svg.glint')) {
+    let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; let s = '';
+    for (let i = 0; i < 22; i++) { const w = 10 + i * 2.6 + rnd() * 10, y = 4 + i * 9.05; s += `<rect class="g${i % 3}" style="--i:${i};--rt:${(7 + rnd() * 4).toFixed(2)}s" x="${(100 - w / 2 + (rnd() - .5) * 14).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(1.6 + i * .1).toFixed(1)}" rx="2"/>`; }
+    g.innerHTML = s;
+  }
+
+  /* ---------- distance ruler (1.75 px per foot) ---------- */
+  const ruler = (mobile) => {
     const o = mobile ? 30 : 0, H = mobile ? 300 : 214, g = 112 + o, id = mobile ? 'm' : 'd';
     const hatch = []; for (let x = 82; x < 552; x += 7) hatch.push(`M${x} ${g + 40}L${x + 40} ${g}`);
-    const lostText = mobile ? 'NEARLY 250 FT LOST' : 'NEARLY 250 FT LOST TO EROSION', lostW = mobile ? 230 : 298, lostX = 122 + (430 - lostW) / 2 + 30;
-    const s0 = mobile ? 40 : 36, s1 = mobile ? 66 : 60;
+    const lostText = mobile ? 'NEARLY 250 FT LOST' : 'NEARLY 250 FT LOST TO EROSION', lostW = mobile ? 210 : 290, lostX = 122 + (430 - lostW) / 2 + 30, s0 = mobile ? 32 : 28, s1 = mobile ? 56 : 50;
     return `<svg viewBox="-8 0 576 ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-  <defs><clipPath id="v3l-${id}"><rect x="122" y="${g}" width="430" height="40"/></clipPath></defs>
-  <rect x="0" y="${g}" width="122" height="40" fill="#e1c49c"/>
-  <g clip-path="url(#v3l-${id})"><rect x="122" y="${g}" width="430" height="40" fill="#f4eadb"/><path d="${hatch.join('')}" stroke="#181412" stroke-opacity=".38" stroke-width="1.4" fill="none"/></g>
-  <rect x="122" y="${g}" width="430" height="40" fill="none" stroke="#181412" stroke-width="1.5"/>
-  <rect class="r-cover" x="123" y="${g - 1}" width="430" height="42" fill="#f4eadb"/>
-  <path d="M0 ${g}H122" stroke="#181412" stroke-width="3"/>
-  <path d="M552 ${g - 46}V${g + 40}" stroke="#181412" stroke-width="2"/>
-  <path class="r-late" d="M162 ${g}V${g + 58}" stroke="#3b6a5f" stroke-width="3"/>
-  <path d="M122 ${g - 46}V${g + 40}" stroke="#ee8903" stroke-width="4"/>
-  <g fill="#f4eadb" stroke="#181412" stroke-width="1.6" stroke-linejoin="round"><path d="M15 ${g}L18 ${g - 44}H31L34 ${g}Z"/><rect x="16.5" y="${g - 55}" width="16" height="11"/><path d="M13 ${g - 55}L24.5 ${g - 65}L36 ${g - 55}Z"/></g>
-  <g class="r-late"><rect x="${lostX}" y="${g + 9}" width="${lostW}" height="23" fill="#f4eadb"/>
-  <text class="r-lost" x="${lostX + lostW / 2}" y="${g + 25}" text-anchor="middle">${lostText}</text></g>
-  <text class="r-num" x="546" y="${s0 - 8}" text-anchor="end" fill="#3b6a5f">300+ ft</text>
-  <text class="r-sub" x="546" y="${s1 - 8}" text-anchor="end">1875, as built</text>
-  <text class="r-num" x="130" y="${s0 - 8}" fill="#ee8903">55 ft</text>
-  <text class="r-sub" x="130" y="${s1 - 8}">The 1990s</text>
-  <g class="r-late"><text class="r-num" x="170" y="${g + (mobile ? 84 : 72)}" fill="#3b6a5f">75–80 ft</text>
-  <text class="r-sub" x="170" y="${g + (mobile ? 108 : 92)}">1983</text></g>
-  <g stroke="#181412" stroke-width="1.5"><path d="M377 ${H - 12}H552M377 ${H - 17}V${H - 7}M552 ${H - 17}V${H - 7}"/></g>
-  <text class="r-sub" x="369" y="${H - 7}" text-anchor="end">100 ft</text>
-  <text class="r-sub" x="0" y="${H - 7}">Drawn to scale</text></svg>`;
-  }
-  init('[data-ruler]', (el) => { el.innerHTML = ruler(el.dataset.ruler === 'mobile'); });
-
-  /* ---------- bars: widths to scale with the largest; grow once when first seen ---------- */
-  init('[data-bars]', (list) => {
-    const bars = $$('.bar', list).map((b) => ({ b, v: parseFloat(($('.bar-val', b) || {}).textContent) || 0 }));
-    const max = Math.max(...bars.map((x) => x.v), 1);
-    bars.forEach(({ b, v }) => b.style.setProperty('--w', (v / max * 100).toFixed(1)));
-    if (list.closest('.phone')) return;
-    if (!('IntersectionObserver' in window)) return list.classList.add('is-in');
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { list.classList.add('is-in'); io.disconnect(); } }), { threshold: .35 });
-    io.observe(list);
-  });
+<defs><clipPath id="v4l-${id}"><rect x="122" y="${g}" width="430" height="40"/></clipPath></defs>
+<rect x="0" y="${g}" width="122" height="40" fill="#e6e4d9"/>
+<g clip-path="url(#v4l-${id})"><rect x="122" y="${g}" width="430" height="40" fill="#fffdf6"/><path d="${hatch.join('')}" stroke="#100f0f" stroke-opacity=".32" stroke-width="1.3" fill="none"/></g>
+<rect x="122" y="${g}" width="430" height="40" fill="none" stroke="#100f0f" stroke-width="1.2"/>
+<path d="M0 ${g}H122" stroke="#100f0f" stroke-width="3"/><path d="M552 ${g - 46}V${g + 40}" stroke="#100f0f" stroke-width="1.6"/>
+<path d="M162 ${g}V${g + 58}" stroke="#5f7055" stroke-width="2.5"/><path d="M122 ${g - 46}V${g + 40}" stroke="#9a6a12" stroke-width="3.5"/>
+<g fill="#fffdf6" stroke="#100f0f" stroke-width="1.4" stroke-linejoin="round"><path d="M15 ${g}L18 ${g - 44}H31L34 ${g}Z"/><rect x="16.5" y="${g - 55}" width="16" height="11"/><path d="M13 ${g - 55}L24.5 ${g - 65}L36 ${g - 55}Z"/></g>
+<rect x="${lostX}" y="${g + 9}" width="${lostW}" height="22" fill="#fffdf6"/><text class="r-lost" x="${lostX + lostW / 2}" y="${g + 24}" text-anchor="middle">${lostText}</text>
+<text class="r-num" x="546" y="${s0}" text-anchor="end" fill="#100f0f">300+ ft</text><text class="r-sub" x="546" y="${s1}" text-anchor="end">1875, as built</text>
+<text class="r-num" x="130" y="${s0}" fill="#9a6a12">55 ft</text><text class="r-sub" x="130" y="${s1}">The 1990s</text>
+<text class="r-num" x="170" y="${g + (mobile ? 84 : 74)}" fill="#5f7055">75–80 ft</text><text class="r-sub" x="170" y="${g + (mobile ? 106 : 94)}">1983</text>
+<g stroke="#100f0f" stroke-width="1.4"><path d="M377 ${H - 12}H552M377 ${H - 17}V${H - 7}M552 ${H - 17}V${H - 7}"/></g>
+<text class="r-sub" x="369" y="${H - 7}" text-anchor="end">100 ft</text><text class="r-sub" x="0" y="${H - 7}">Drawn to scale</text></svg>`;
+  };
+  $$('[data-ruler]').forEach((el) => { el.innerHTML = ruler(el.dataset.ruler === 'mobile'); });
 
   /* ---------- site-plan stepper (crossfade 200 ms; tabs don't move) ---------- */
-  const SHEET = 'https://www.loc.gov/item/ri0392/';
-  const KEY = 'Thin lines below the bluff are earlier edges, labeled with their year.';
+  const SHEET = 'https://www.loc.gov/item/ri0392/', KEY = 'Thin lines below the bluff are earlier edges, labeled with their year.';
   const PLANS = [
     { label: '1875', img: '../images/plan-1875.jpg', desc: 'The light station as built. The wagon road runs between the lighthouse and the top of the bluff.', kh: 'Also on this plan', key: 'Lighthouse (built 1875), fog signal house, shed, picket fence, flag pole, privy.', note: KEY },
     { label: '1909', img: '../images/plan-1909.jpg', desc: 'Radio towers and a wireless telegraph station have joined the light. A thin line below the bluff marks where the edge was in 1873.', kh: 'Also on this plan', key: 'Oil house (c. 1890), siren house, wireless telegraph station (1903), radio tower, weather signal tower.', note: KEY },
@@ -66,13 +79,13 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
   PLANS.forEach((p) => { const i = new Image(); i.src = p.img; });
   let uid = 0;
-  init('[data-stepper]', (rootEl) => {
+  for (const root of $$('[data-stepper]')) {
     const n = ++uid;
-    rootEl.innerHTML = `<div class="st-tabs" role="tablist" aria-label="Survey year">${PLANS.map((p, i) => `<button type="button" role="tab" class="st-tab" id="v3s${n}-t${i}" aria-controls="v3s${n}-p" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${p.label}</button>`).join('')}</div>
-      <div class="st-body" id="v3s${n}-p" role="tabpanel" aria-labelledby="v3s${n}-t0"><div class="st-plan"><img alt="" src="${PLANS[0].img}" style="opacity:1"><img alt="" style="opacity:0"></div>
+    root.innerHTML = `<div class="st-tabs" role="tablist" aria-label="Survey year">${PLANS.map((p, i) => `<button type="button" role="tab" class="st-tab" id="v4s${n}-t${i}" aria-controls="v4s${n}-p" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${p.label}</button>`).join('')}</div>
+      <div class="st-body" id="v4s${n}-p" role="tabpanel" aria-labelledby="v4s${n}-t0"><div class="st-plan"><img alt="" src="${PLANS[0].img}" style="opacity:1"><img alt="" style="opacity:0"></div>
       <div class="st-panel"><p class="st-label">Survey</p><p class="st-year"></p><p class="st-desc"></p><div class="st-key"><p class="st-label"></p><p></p></div><p class="st-note"></p><a class="st-link" href="${SHEET}" target="_blank" rel="noopener">View the original drawing sheet →</a></div></div>`;
-    const tabs = $$('.st-tab', rootEl), panel = $('.st-body', rootEl), plan = $('.st-plan', rootEl), imgs = $$('img', plan);
-    const f = { y: $('.st-year', rootEl), d: $('.st-desc', rootEl), kh: $('.st-key .st-label', rootEl), k: $('.st-key p:last-child', rootEl), n: $('.st-note', rootEl) };
+    const tabs = $$('.st-tab', root), panel = $('.st-body', root), imgs = $$('.st-plan img', root);
+    const f = { y: $('.st-year', root), d: $('.st-desc', root), kh: $('.st-key .st-label', root), k: $('.st-key p:last-child', root), n: $('.st-note', root) };
     let front = 0, cur = -1;
     const fill = (p) => { f.y.textContent = p.label; f.y.classList.toggle('is-long', p.label.length > 4); f.d.textContent = p.desc; f.kh.textContent = p.kh; f.k.textContent = p.key; f.n.textContent = p.note; imgs[front].alt = `HAER site plan, ${p.all ? '1988 plan with every earlier edge marked' : 'light station in ' + p.label}.`; };
     const select = (i, focus) => {
@@ -81,172 +94,255 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.setAttribute('aria-labelledby', tabs[i].id); if (focus) tabs[i].focus();
       if (cur === -1) { cur = i; fill(p); return; }
       const back = 1 - front; imgs[back].src = p.img; imgs[back].alt = ''; imgs[back].style.opacity = 1; imgs[front].style.opacity = 0; imgs[front].alt = ''; front = back;
-      rootEl.classList.add('is-swapping'); setTimeout(() => { fill(p); rootEl.classList.remove('is-swapping'); }, 200); cur = i;
+      root.classList.add('is-swapping'); setTimeout(() => { fill(p); root.classList.remove('is-swapping'); }, 200); cur = i;
     };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => select(i));
-      t.addEventListener('keydown', (e) => {
-        const k = e.key; if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return;
-        e.preventDefault(); e.stopPropagation();
-        select(k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true);
-      });
+      t.addEventListener('keydown', (e) => { const k = e.key; if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(k)) return; e.preventDefault(); e.stopPropagation(); select(k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : (i + (k === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length, true); });
     });
     select(0);
-  });
-
-  /* ---------- the bluff menu (works without motion) ---------- */
-  let lenis = null;
-  const menuToggle = (btn, menu) => {
-    const set = (open) => {
-      btn.setAttribute('aria-expanded', String(open));
-      if (btn.classList.contains('menu-btn')) btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      menu.classList.toggle('is-open', open); open ? menu.removeAttribute('inert') : menu.setAttribute('inert', '');
-      root.classList.toggle('menu-open', open); if (lenis) open ? lenis.stop() : lenis.start();
-    };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-    menu.addEventListener('click', (e) => { if (e.target.closest('a, button')) set(false); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { set(false); btn.focus(); } });
-    return set;
-  };
-  const mBtn = $('.menu-btn'), mMenu = $('#menu');
-  if (mBtn && mMenu) menuToggle(mBtn, mMenu);
-  // the icon turns ink over light sections, sand over dark ones
-  if (mBtn && 'IntersectionObserver' in window) {
-    const dark = [$('.site-head'), $('.rates'), $('.closing')].filter(Boolean), on = new Set();
-    const io = new IntersectionObserver((es) => { es.forEach((e) => e.isIntersecting ? on.add(e.target) : on.delete(e.target)); mBtn.classList.toggle('on-light', on.size === 0); }, { rootMargin: '-30px 0px -94% 0px' });
-    dark.forEach((s) => io.observe(s));
   }
 
-  /* ---------- phone: horizontal swipe ---------- */
+  /* ---------- 1b. the pen: one steady hand, drawing marks in reading order as they come into view ----------
+     Speed is set by length on screen, not character count, so a short "55" and a long phrase move at the same pace.
+     A split phrase is one continuous stroke across its words. Marks that scroll away before their turn finish at once,
+     so the pen never lags behind the reader. Marks in the survey notes are drawn by the notes themselves. */
+  const pen = (() => {
+    if (reduce || !('IntersectionObserver' in window)) return { add() {} };
+    document.documentElement.classList.add('hl-anim');
+    const ph = phoneMQ.matches; // the phone pen moves quicker: one screen at a time, nothing to wait for
+    const SPEED = ph ? .8 : .45, GAP = ph ? 90 : 160, MIN = ph ? 260 : 340, MAX = ph ? 560 : 900; // px per ms; pause between separate marks
+    const queue = []; let busy = false;
+    const strokes = (m) => (m.matches('mark[data-split]') ? $$('mark.w', m) : [m]);
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+    const next = () => {
+      const m = queue.shift(); if (!m) { busy = false; return; }
+      busy = true;
+      const parts = strokes(m), widths = parts.map((p) => p.getBoundingClientRect().width || 40), total = widths.reduce((a, b) => a + b, 0);
+      if (!inView(m)) { parts.forEach((p) => { p.style.setProperty('--dur', '0ms'); p.classList.add('is-drawn'); }); return next(); }
+      const busyFactor = queue.length > 3 ? 1.35 : 1;
+      const dur = Math.max(MIN, Math.min(MAX, total / SPEED)) / busyFactor;
+      let t = 0;
+      parts.forEach((p, i) => {
+        const d = dur * widths[i] / total, ease = parts.length === 1 ? 'cubic-bezier(.55,.06,.3,1)' : i === 0 ? 'cubic-bezier(.5,0,1,1)' : i === parts.length - 1 ? 'cubic-bezier(0,0,.3,1)' : 'linear';
+        setTimeout(() => { p.style.setProperty('--dur', Math.round(d) + 'ms'); p.style.setProperty('--pen', ease); p.classList.add('is-drawn'); }, t);
+        t += d;
+      });
+      setTimeout(next, dur + GAP / busyFactor);
+    };
+    const add = (m) => {
+      if (m._q || strokes(m).every((p) => p.classList.contains('is-drawn'))) return; m._q = true;
+      queue.push(m); queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      if (!busy) { busy = true; setTimeout(next, 60); }
+    };
+    const top = $$('mark').filter((m) => !m.parentElement.closest('mark') && !m.closest('.ln'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { add(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .9 });
+    const go = () => top.forEach((m) => io.observe(m));
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(go); else go();
+    return { add };
+  })();
+  // a survey-note line draws its mark once the line has pencilled itself in
+  const lineOn = (l) => { if (l.classList.contains('on')) return; l.classList.add('on'); clearTimeout(l._t); l._t = setTimeout(() => $$('mark', l).filter((m) => !m.parentElement.closest('mark')).forEach(pen.add), 300); };
+  /* survey-note lines: the ruled line is always there; only the ink wipes in */
+  $$('.note-sheet .ln').forEach((l) => { const ink = document.createElement('span'); ink.className = 'ln__ink'; ink.append(...l.childNodes); l.append(ink); });
+
+  /* ---------- the lamp: lights by itself a few seconds after the hero appears, sweeps, goes dark,
+     then flashes again at loose intervals for as long as the hero stays on screen ---------- */
+  const lampCycle = (host) => {
+    let t = 0, active = false, first = true, wanted = false;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    const set = (on) => host.classList.toggle('is-lit', on);
+    const on = () => { set(true); t = setTimeout(off, first ? 10000 : rand(6000, 10000)); first = false; }; // first time: one full pass of the sweep
+    const off = () => { set(false); t = setTimeout(on, rand(8000, 18000)); };
+    const run = (delay) => { if (active) return; active = true; clearTimeout(t); t = setTimeout(on, delay); };
+    const halt = () => { active = false; clearTimeout(t); set(false); };
+    const sync = () => (wanted && !document.hidden ? run(first ? 3000 : rand(2500, 5500)) : halt()); // dark while the tab is hidden
+    document.addEventListener('visibilitychange', sync);
+    return { show(v) { wanted = v; sync(); } };
+  };
+
+  /* ---------- 2. the hero sun: discs drift at 1 − 1/(1 + i/2) of the scroll ---------- */
+  (() => {
+    const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
+    const discs = [...sun.children].map((el, i) => ({ el, rate: 1 - 1 / (1 + i / 2) }));
+    const DROOP = .6; let queued = false, limit = 0, held = 0;
+    const measure = () => { const hero = sun.closest('.hero'), pinEl = sun.closest('.hero-pin'); limit = hero ? hero.offsetTop + hero.offsetHeight : Infinity; held = hero && pinEl ? hero.offsetHeight - pinEl.offsetHeight : 0; };
+    const paint = () => { queued = false; const y = Math.min(pageYOffset, limit), q = Math.max(0, Math.min(1, (y / Math.max(1, held) - .52) / .38)), s = q * q * (3 - 2 * q) * held * .35 + Math.max(0, y - held); /* still while the note writes; sets with the bands; drifts as it leaves */ discs.forEach((d) => { d.el.style.transform = `translate3d(0,${(d.rate * s * DROOP).toFixed(2)}px,0)`; }); };
+    const request = () => { if (queued || pageYOffset > limit + 50) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', () => { measure(); request(); }); measure(); paint();
+  })();
+
+  /* ---------- 3. the strata sink; the notes pencil in (the lamp runs on its own clock) ---------- */
+  (() => {
+    const box = $('#ridge'); if (!box || reduce) return;
+    const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
+    // order: the note writes itself in while the scene holds still, then the bands sink, then the whole scene scrolls away
+    const WRITE_END = .36, PENCIL = .41, SINK0 = .52, SINK1 = .9, DEPTH = .3, EXIT = .25, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    let onScreen = true, queued = false, shownWas = -1;
+    const lamp = lampCycle(box);
+    if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; lamp.show(es[0].isIntersecting && es[0].intersectionRatio > .25); if (onScreen) request(); }, { rootMargin: '120px', threshold: [0, .25, .5] }).observe(box);
+    else lamp.show(true);
+    box.classList.add('is-live');
+    const log = (p) => {
+      if (!term) return; const n = lines.length; let shown = 0;
+      for (let j = 0; j < n - 1; j++) if (p >= .08 + j * (WRITE_END - .08) / (n - 2)) shown = j + 1;
+      if (p >= PENCIL) shown = n;
+      if (shown === shownWas) return; shownWas = shown;
+      lines.forEach((l, i) => { if (i < shown) lineOn(l); else { l.classList.remove('on'); clearTimeout(l._t); } });
+    };
+    const paint = () => {
+      queued = false;
+      const pinEl = box.parentElement, pin = parseFloat(getComputedStyle(pinEl).top) || 0, run = Math.max(1, track.offsetHeight - pinEl.offsetHeight), top = track.getBoundingClientRect().top;
+      const s = pin - top, p = Math.max(0, Math.min(1, s / run)), out = Math.max(0, s - run), h = layers[0].el.offsetHeight;
+      // nothing moves while the note is written; then the bands sink behind the ground, still held, then the scene leaves
+      const q = Math.max(0, Math.min(1, (p - SINK0) / (SINK1 - SINK0))), e = q * q * (3 - 2 * q);
+      layers.forEach((l) => { l.el.style.transform = `translate3d(0,${(l.rate * (e * h * DEPTH + out * EXIT)).toFixed(2)}px,0)`; });
+      box.style.setProperty('--sink', e.toFixed(3));
+      if (term) term.classList.toggle('is-open', p > .015); /* the card is taped on as soon as you start scrolling */
+      log(p);
+    };
+    const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
+  })();
+
+  if (reduce) document.documentElement.classList.remove('hl-anim');
+
+  /* ---------- rate strokes: draw once when first in view ---------- */
+  $$('[data-bars] li').forEach((li) => { const st = $('.stroke', li); if (st && st.style.getPropertyValue('--d')) li.style.setProperty('--d', st.style.getPropertyValue('--d')); });
+  for (const list of $$('.desk [data-bars]')) {
+    if (!('IntersectionObserver' in window)) { list.classList.add('is-in'); continue; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { list.classList.add('is-in'); io.disconnect(); } }, { threshold: .4 }); io.observe(list);
+  }
+
+  /* ---------- 4. the close: the sea settles nearest-first, the moon clears the far swell ---------- */
+  const settle = (sec, p) => {
+    const e = 1 - (1 - p) * (1 - p);
+    $$('[data-depth]', sec).forEach((l) => { l.style.transform = `translate3d(0,${((1 - e) * parseFloat(l.dataset.depth)).toFixed(1)}px,0)`; });
+    const moon = $('.moon', sec); if (moon) moon.style.transform = `translate3d(0,${((1 - e) * 170).toFixed(1)}px,0)`;
+  };
+  (() => {
+    const sec = $('#next'); if (!sec || reduce) return;
+    let queued = false;
+    const paint = () => { queued = false; const r = sec.getBoundingClientRect(), vh = innerHeight; if (r.bottom < 0 || r.top > vh) return; settle(sec, Math.max(0, Math.min(1, (vh - r.top) / (vh * .85)))); };
+    const request = () => { if (queued) return; queued = true; requestAnimationFrame(paint); };
+    addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
+  })();
+
+  /* =================== PHONE: horizontal swipe =================== */
   const track = $('.ph-track');
   if (track) {
     const screens = $$('.screen', track), total = screens.length;
     const nameEl = $('.ph-name'), countEl = $('.ph-count'), bar = $('.ph-progress span'), [prev, next] = $$('.ph-arrow');
-    const list = $('.ph-menu-list'), pBtn = $('.ph-menu-btn'), pMenu = $('#ph-menu');
+    const menuBtn = $('.ph-where'), menu = $('#ph-menu'), list = $('.ph-menu-list');
+    if (!reduce) track.classList.add('is-live');
     let idx = -1;
+    const tween = (sec, ms) => { const t0 = performance.now(); const f = (t) => { const p = Math.min(1, (t - t0) / ms); settle(sec, p); if (p < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
     screens.forEach((s, i) => {
-      s.setAttribute('aria-roledescription', 'screen'); s.setAttribute('aria-label', `Screen ${i + 1} of ${total}, ${s.dataset.name}`);
+      s.setAttribute('aria-roledescription', 'section'); s.setAttribute('aria-label', `Section ${i + 1} of ${total}, ${s.dataset.name}`);
       const more = document.createElement('p'); more.className = 'more-below'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'More below ↓'; s.appendChild(more);
       const check = () => { const over = s.scrollHeight - s.clientHeight > 8; more.style.display = over ? '' : 'none'; more.style.opacity = s.scrollTop + s.clientHeight >= s.scrollHeight - 24 ? 0 : 1; };
       s.addEventListener('scroll', check, { passive: true }); if ('ResizeObserver' in window) new ResizeObserver(check).observe(s);
-      if (list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.dataset.name; b.addEventListener('click', () => go(i)); list.append(b); }
+      if (!reduce) { $$('.sea', s).forEach((sea) => settle(sea, 0)); }
     });
-    if (pBtn && pMenu) menuToggle(pBtn, pMenu);
+    // the sections list: one entry per section of the page, each opening at its first screen
+    const GROUPS = [['0', 'Cover', 'cover'], ['I', 'The Numbers', 'headline numbers'], ['II', 'Measured Retreat', 'measured retreat'], ['III', 'The Edge', 'survey by survey'], ['IV', 'Later Studies', 'later studies'], ['§', 'Sources', 'bibliography']]
+      .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
+    const groupBtns = GROUPS.map((g) => {
+      const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src'; else b.setAttribute('aria-label', `Section ${g.n}, ${g.t}`);
+      b.innerHTML = `<span class="pm-n" aria-hidden="true">${g.n}</span><span class="pm-t">${g.t}</span>`;
+      b.addEventListener('click', () => { go(g.at); toggleMenu(false); }); list.append(b); return b;
+    });
+    const toggleMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(menu.hidden); });
+    // tapping anywhere else closes the sections list; opening the chapter menu closes it too
+    document.addEventListener('click', (e) => { if (!menu.hidden && !menu.contains(e.target)) toggleMenu(false); });
+    // in the chapter menu on phone, Chapter 3 goes to the cover and Sources to the bibliography section
+    const cm = $('#cmenu');
+    if (cm) cm.addEventListener('click', (e) => {
+      const a = phoneMQ.matches && e.target.closest('.cm-list a'); if (!a) return;
+      const h = a.getAttribute('href'), to = h === '#top' ? 0 : h === '#sources' ? screens.findIndex((s) => s.dataset.name === 'bibliography') : -1;
+      if (to >= 0) { e.preventDefault(); go(to); }
+    });
+    const arrive = (s) => {
+      // the cover: strata rise into place; the lamp keeps its own time while the cover is showing
+      if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); (b._lamp ||= lampCycle(b)).show(phoneMQ.matches); }
+      // notes pencil in line by line
+      const lines = $$('.note-sheet--ph .ln', s);
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 150 + i * 360)); } }
+      $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
+      if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
+    };
+    // a screen plays its moment once the swipe has landed, not while it is still sliding in
+    let arriveT = 0, arrived = -1;
+    const settleArrive = () => { clearTimeout(arriveT); arriveT = setTimeout(() => { if (idx !== arrived) { arrived = idx; arrive(screens[idx]); } }, 180); };
     const show = (i) => {
-      if (i === idx) return; idx = i;
-      nameEl.textContent = `chapter 3 · ${screens[i].dataset.name}`;
-      countEl.textContent = `screen ${i + 1} of ${total}`;
-      bar.style.width = `${((i + 1) / total) * 100}%`;
-      prev.disabled = i === 0; next.disabled = i === total - 1;
+      if (i === idx) return; idx = i; arrived = -1;
+      nameEl.textContent = `Chapter 3 · ${screens[i].dataset.name}`; countEl.textContent = `section ${i + 1} of ${total}`;
+      bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
+      const pb = $('.ph-bluff'); if (pb && pb._lamp && !screens[i].classList.contains('s-cover')) pb._lamp.show(false);
       screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });
-      const bars = $('[data-bars]', screens[i]); if (bars) bars.classList.add('is-in');
-      if (list) $$('button', list).forEach((b, j) => b.setAttribute('aria-current', j === i));
+      let cur = -1; GROUPS.forEach((g, k) => { if (i >= g.at) cur = k; });
+      if (i === screens.length - 1) cur = -1; // the next-chapter screen sits outside the sections
+      groupBtns.forEach((b, k) => b.setAttribute('aria-current', k === cur));
+      settleArrive();
     };
     const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); show(i); };
     let raf = 0;
-    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth))); }, { passive: true });
+    track.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => show(Math.round(track.scrollLeft / track.clientWidth))); if (arrived !== idx) settleArrive(); }, { passive: true });
     prev.addEventListener('click', () => go(idx - 1)); next.addEventListener('click', () => go(idx + 1));
     $$('[data-goto]').forEach((b) => b.addEventListener('click', () => go(+b.dataset.goto)));
     document.addEventListener('keydown', (e) => {
       if (!phoneMQ.matches || (e.target.closest && e.target.closest('[role="tablist"]'))) return;
+      if (e.key === 'Escape') toggleMenu(false);
       if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
     });
     addEventListener('resize', () => track.scrollTo({ left: Math.max(0, idx) * track.clientWidth }));
     requestAnimationFrame(() => requestAnimationFrame(() => show(0)));
   }
+})();
 
-  /* ---------- big words fill their width (Reddit Sans is wider than the old condensed face) ---------- */
-  const fitAll = () => init('[data-fit]', (el) => {
-    if (!el.getClientRects().length) return;
-    const cs = getComputedStyle(el), box = el.parentElement, bs = getComputedStyle(box);
-    const avail = box.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - parseFloat(cs.marginLeft) - parseFloat(cs.marginRight);
-    el.style.setProperty('--fit', 400); el.style.width = 'max-content'; const w = el.getBoundingClientRect().width; el.style.width = '';
-    if (w > 0) el.style.setProperty('--fit', (400 * avail / w * .99).toFixed(2));
-  });
-  fitAll(); addEventListener('resize', fitAll); if (document.fonts) document.fonts.ready.then(fitAll);
-
-  /* ---------- hero frame starts under the word (also without motion) ---------- */
-  const hero = $('.hero'), frame = hero && $('.hero-frame', hero), word = hero && $('.hero-word', hero);
-  const placeFrame = () => { if (!frame || phoneMQ.matches) return; frame.style.setProperty('--ft', Math.round(word.offsetTop + word.offsetHeight * .7) + 'px'); };
-  placeFrame(); addEventListener('resize', placeFrame); if (document.fonts) document.fonts.ready.then(placeFrame);
-
-  /* =================== desktop motion =================== */
-  if (!root.classList.contains('motion') || !window.gsap || !window.ScrollTrigger || phoneMQ.matches) return;
-  gsap.registerPlugin(ScrollTrigger); if (window.SplitText) gsap.registerPlugin(SplitText);
-  if (window.Lenis) { lenis = new Lenis({ lerp: .1 }); lenis.on('scroll', ScrollTrigger.update); gsap.ticker.add((t) => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const id = a.getAttribute('href'); if (id.length < 2) return; let t = null; try { t = $(id); } catch (_) { return; } if (!t) return;
-    e.preventDefault(); lenis ? lenis.scrollTo(t, { offset: 0, duration: 1.4 }) : t.scrollIntoView({ behavior: 'smooth' });
-  });
-  const below = (el) => el.getBoundingClientRect().top > innerHeight * .92;
-  const run = () => {
-
-    // the star mark turns while the hero is on screen
-    const spin = gsap.to('.site-head .star', { rotation: 360, duration: 28, ease: 'none', repeat: -1, transformOrigin: '50% 50%' });
-    if (hero) {
-      hero.classList.add('is-live');
-      ScrollTrigger.create({ trigger: hero, start: 'top bottom', end: 'bottom top', onToggle: (s) => { hero.classList.toggle('is-live', s.isActive); s.isActive ? spin.play() : spin.pause(); } });
-      // pinned: the photo opens from under "retreat" to full bleed
-      const img = $('img', frame), copy = $('.hero-copy', hero), cap = $('.hero-cap', hero);
-      const ft = () => parseFloat(getComputedStyle(frame).getPropertyValue('--ft')) || hero.offsetHeight * .35;
-      const fb = () => parseFloat(getComputedStyle(hero).getPropertyValue('--fb')) || 30;
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.1), pin: true, scrub: true, invalidateOnRefresh: true,
-        onUpdate: (s) => { hero.classList.toggle('is-full', s.progress > .5); } } });
-      tl.fromTo(frame, { clipPath: () => `inset(${ft()}px ${word.offsetLeft}px ${fb()}px ${word.offsetLeft}px)` }, { clipPath: 'inset(0px 0px 0px 0px)', duration: 1 }, 0);
-      if (img) tl.fromTo(img, { scale: 1 }, { scale: 1.12, duration: 1 }, 0);
-      if (copy) tl.to(copy, { y: () => -innerHeight * .06, duration: 1 }, 0);
-      if (cap) tl.to(cap, { autoAlpha: 0, duration: .3 }, 0);
+/* ---------- chapter menu (desktop): Chapter 1–6 and Sources ---------- */
+(() => {
+  const btns = [...document.querySelectorAll('.cm-btn')], menu = document.getElementById('cmenu');
+  if (!btns.length || !menu) return;
+  const shown = () => btns.find((b) => b.offsetParent) || btns[0];
+  const scrim = document.querySelector('.cm-scrim'), wash = !scrim, root = document.documentElement;
+  menu.querySelectorAll('.cm-list li').forEach((li, i) => li.style.setProperty('--i', i));
+  let open = false, timer = 0;
+  const focusables = () => [...(menu.querySelector('.cm-close') ? [] : [shown()]), ...menu.querySelectorAll('a[href], button')];
+  const set = (o) => {
+    if (o === open) return; open = o; clearTimeout(timer);
+    btns.forEach((b) => { b.setAttribute('aria-expanded', String(o)); b.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+    root.classList.toggle('cm-lock', o);
+    const L = window.__lenis; if (L) o ? L.stop() : L.start();
+    if (o) {
+      menu.classList.remove('is-closing', 'is-reset'); menu.removeAttribute('inert');
+      if (scrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-open')); }
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+      setTimeout(() => { const c = menu.querySelector('.cm-close') || menu.querySelector('a[href]'); if (c) c.focus({ preventScroll: true }); }, 80);
+    } else {
+      menu.setAttribute('inert', '');
+      if (wash) {
+        // the wash carries on across and off the page, then resets out of sight
+        menu.classList.add('is-closing');
+        timer = setTimeout(() => { menu.classList.add('is-reset'); menu.classList.remove('is-open', 'is-closing'); void menu.offsetWidth; menu.classList.remove('is-reset'); }, 1150);
+      } else menu.classList.remove('is-open');
+      if (scrim) { scrim.classList.remove('is-open'); timer = setTimeout(() => { scrim.hidden = true; }, 450); }
+      shown().focus({ preventScroll: true });
     }
-
-    // headlines rise through line masks
-    if (window.SplitText) init('[data-lines]', (el) => { if (!below(el)) return;
-      SplitText.create(el, { type: 'lines', mask: 'lines', autoSplit: true, onSplit: (self) => gsap.from(self.lines, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: el, start: 'top 88%', once: true } }) }); });
-
-    // the headline paragraph firms up line by line, light to regular (Reddit Sans weight axis)
-    if (window.SplitText) init('[data-stretch]', (el) => SplitText.create(el, { type: 'lines', autoSplit: true,
-      onSplit: (self) => gsap.timeline({ defaults: { ease: 'none', duration: 1 }, scrollTrigger: { trigger: el, start: 'top 90%', end: 'bottom 60%', scrub: true } })
-        .fromTo(self.lines, { fontWeight: 200, opacity: .15 }, { fontWeight: 400, opacity: 1, stagger: .45 }) }));
-
-    init('[data-reveal]', (el) => { if (!below(el)) return; gsap.set(el, { y: 36, autoAlpha: 0 });
-      ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(el, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', clearProps: 'transform' }) }); });
-
-    // rules draw across
-    init('[data-rule]', (el) => { if (!below(el)) return; gsap.fromTo(el, { '--rule': 0 }, { '--rule': 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 60%', scrub: true } }); });
-
-    // the ruler: the lost ground sweeps from the 1875 edge back to the 1990s edge
-    init('.desk .ruler', (r) => {
-      const cover = $('.r-cover', r), late = $$('.r-late', r);
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: r, start: 'top 85%', end: 'top 40%', scrub: true } });
-      tl.fromTo(cover, { scaleX: 1 }, { scaleX: 0, duration: 1, transformOrigin: '0% 50%' }, 0).fromTo(late, { opacity: 0 }, { opacity: 1, duration: .25 }, .8);
-    });
-
-    // survey plans open from four sides (Wayfind gallery)
-    const from = { left: 'inset(0% 100% 0% 0%)', right: 'inset(0% 0% 0% 100%)', top: 'inset(0% 0% 100% 0%)', bottom: 'inset(100% 0% 0% 0%)' };
-    const shift = { left: [14, 0], right: [-14, 0], top: [0, 14], bottom: [0, -14] };
-    init('[data-open]', (ph) => { const dir = from[ph.dataset.open] ? ph.dataset.open : 'bottom', img = $('img', ph);
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: ph, start: 'top 92%', end: 'top 45%', scrub: true } });
-      tl.fromTo(ph, { clipPath: from[dir] }, { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
-      if (img) tl.fromTo(img, { xPercent: shift[dir][0], yPercent: shift[dir][1], scale: 1.2 }, { xPercent: 0, yPercent: 0, scale: 1 }, 0); });
-
-    // timeline rows: photos open from a slit, years slide in (Wayfind agent rows)
-    init('.step', (row) => { const ph = $('.step-ph', row), img = ph && $('img', ph), yr = $('.step-yr', row);
-      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: row, start: 'top 94%', end: 'top 45%', scrub: true } });
-      if (ph) tl.fromTo(ph, { clipPath: 'inset(49.5% 0% 49.5% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, 0);
-      if (img) tl.fromTo(img, { scale: 1.35 }, { scale: 1 }, 0);
-      if (yr) tl.fromTo(yr, { xPercent: -10, autoAlpha: .15 }, { xPercent: 0, autoAlpha: 1, duration: .7 }, 0); });
-
-    // survey cards rise in a stagger
-    init('.cards', (list) => { const cards = $$('.card-body', list); if (!below(list)) return; gsap.set(cards, { y: 28, autoAlpha: 0 });
-      ScrollTrigger.create({ trigger: list, start: 'top 80%', once: true, onEnter: () => gsap.to(cards, { y: 0, autoAlpha: 1, duration: 1.1, ease: 'expo.out', stagger: .1, clearProps: 'transform' }) }); });
-
-    // closing: the frame widens to full bleed, the photo drifts
-    init('.closing', (sec) => { const fr = $('.closing-frame', sec);
-      gsap.fromTo(fr, { '--cm': () => getComputedStyle(root).getPropertyValue('--m') }, { '--cm': '0px', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'top 30%', scrub: true } });
-      gsap.fromTo(fr, { '--shift': '-60px' }, { '--shift': '60px', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-
-    ScrollTrigger.refresh();
   };
-  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(run); else run();
-});
+  btns.forEach((b) => b.addEventListener('click', () => set(!open)));
+  document.querySelectorAll('[data-cm-close]').forEach((el) => el.addEventListener('click', () => set(false)));
+  menu.addEventListener('click', (e) => { if (e.target.closest('.cm-list a')) set(false); });
+  addEventListener('keydown', (e) => {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); set(false); return; }
+    if (e.key === 'Tab') {
+      const f = focusables(); if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
