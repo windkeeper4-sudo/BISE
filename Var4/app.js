@@ -42,7 +42,7 @@
   }
   for (const g of $$('svg.glint')) {
     let seed = 3; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647; let s = '';
-    for (let i = 0; i < 22; i++) { const w = 10 + i * 2.6 + rnd() * 10, y = 4 + i * 9.05; s += `<rect class="g${i % 3}" x="${(100 - w / 2 + (rnd() - .5) * 14).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(1.6 + i * .1).toFixed(1)}" rx="2"/>`; }
+    for (let i = 0; i < 22; i++) { const w = 10 + i * 2.6 + rnd() * 10, y = 4 + i * 9.05; s += `<rect class="g${i % 3}" style="--i:${i};--rt:${(2.2 + rnd() * 1.6).toFixed(2)}s" x="${(100 - w / 2 + (rnd() - .5) * 14).toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${(1.6 + i * .1).toFixed(1)}" rx="2"/>`; }
     g.innerHTML = s;
   }
 
