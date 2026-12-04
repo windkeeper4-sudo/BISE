@@ -1,4 +1,4 @@
-/* The Moving Bluff · Chapter 3 · Var4 (Variant Fd / Fdm)
+/* The Moving Bluff · Chapter 3 · Var3 (Variant Fd / Fdm)
    Motion follows the Footnote demo's own script (instalanding.ai), no libraries:
    1. marks split one per word, then draw on in reading order as they come into view (240–720 ms by length,
       hurried when a queue builds, the pen-rest blob last);

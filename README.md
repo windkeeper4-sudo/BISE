@@ -34,5 +34,5 @@ Fonts (Space Grotesk, Inter, JetBrains Mono, Atkinson Hyperlegible) load from Go
 
 ## Layout of the site
 
-- `/` shows a 404 page. Each design variant lives in its own folder: `Var1` (A2 "Solstice"), `Var2` (Dd), `Var3` (Bd), `Var4` (Fd).
+- `/` shows a 404 page. Each design variant lives in its own folder: `Var1` (A2 "Solstice"), `Var2` (Dd), `Var3` (Fd; the earlier Bd version was removed).
 - `images/` is shared by every variant (referenced as `../images/`).

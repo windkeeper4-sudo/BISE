@@ -76,7 +76,7 @@ def lighthouse(x, y, s, body, roof, glow=None, lid="", ground=None):
     def P(px, py):
         return f"{x + px * s:.1f},{y + py * s:.1f}"
     house = (f'<path d="M{P(-44,0)} L{P(-44,-22)} L{P(-30,-38)} L{P(-16,-22)} L{P(-4,-22)} L{P(-4,0)} Z" fill="{body}"/>'
-             f'<rect x="{x - 40 * s:.1f}" y="{y - 44 * s:.1f}" width="{3 * s:.1f}" height="{9 * s:.1f}" fill="{body}"/>'
+             f'<rect x="{x - 40 * s:.1f}" y="{y - 44 * s:.1f}" width="{3 * s:.1f}" height="{19 * s:.1f}" fill="{body}"/>'  # runs down into the roof so it does not float
              f'<rect x="{x - 21 * s:.1f}" y="{y - 32 * s:.1f}" width="{3 * s:.1f}" height="{10 * s:.1f}" fill="{body}"/>')
     tower = (f'<path d="M{P(-6,0)} L{P(-4.2,-46)} L{P(4.2,-46)} L{P(6,0)} Z" fill="{body}"/>'
              f'<rect x="{x - 6 * s:.1f}" y="{y - 48 * s:.1f}" width="{12 * s:.1f}" height="{2.4 * s:.1f}" fill="{roof}"/>')
