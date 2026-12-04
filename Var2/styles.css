@@ -305,7 +305,7 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .s-cover { padding: 12px; background: var(--paper); overflow: hidden; } /* the cover fits the screen: no scrollbars */
   .pc-grid { min-height: 0; overflow: hidden; }
   .pc-grid { background: var(--ink); color: var(--light); display: flex; flex-direction: column; flex: 1; }
-  .pc-big { flex: 1; display: flex; align-items: flex-end; }
+  .pc-big { flex: 1 1 0; min-height: 0; display: flex; align-items: flex-start; } /* RETREAT sits right under A CENTURY OF; its echoes fill the space below */
   .pc-big .fit { width: 100%; }
   .pc-fig { display: grid; grid-template-columns: repeat(4, 1fr); }
   .pc-fig .t { aspect-ratio: 1; }
@@ -313,7 +313,7 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .pc-top { color: var(--light); padding: 18px 16px 4px; font: 900 30px/.95 var(--display); text-transform: uppercase; }
   .pc-top .eyebrow { display: block; margin-bottom: 8px; font-size: 12px; color: var(--amber); font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
   .pc-top .eyebrow { font-size: 12px; margin-bottom: 8px; }
-  .pc-big { padding: 14px 16px 10px; font: 900 1px/.8 var(--display); text-transform: uppercase; }
+  .pc-big { padding: 6px 16px 10px; font: 900 1px/.8 var(--display); text-transform: uppercase; }
   .pc-big .fit { --cap: 120px; line-height: .8; --eb: var(--ink); --eg: .15em; }
   .pc-intro { color: var(--light); padding: 4px 16px 18px; display: grid; gap: 14px; justify-items: start; font-weight: 500; }
   .pc-intro .btn { --bf: var(--amber); --bt: var(--ink); }

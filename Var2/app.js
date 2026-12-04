@@ -75,6 +75,18 @@ document.addEventListener('DOMContentLoaded', () => {
       el.append(c);
     }
   });
+  // an echo that fills its box: as many copies as the space allows, spaced to reach the bottom
+  init('[data-echo-fill]', (el) => {
+    const box = el.parentElement, copies = [...el.querySelectorAll('.echo-copy')];
+    const fit = () => {
+      const cs = getComputedStyle(box), avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const line = parseFloat(getComputedStyle(el).fontSize) * .8, room = Math.max(0, avail - line);
+      const n = Math.max(2, Math.min(copies.length, Math.round(room / (line * .3)))), gap = n ? room / n : 0;
+      el.style.setProperty('--n', n); el.style.setProperty('--eg', gap.toFixed(1) + 'px');
+      copies.forEach((c, i) => { c.style.display = i < n ? '' : 'none'; });
+    };
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); fit();
+  });
   init('[data-turn]', (el) => el.style.setProperty('--turn', el.dataset.turn));
 
   /* ---------- header hides on scroll down ---------- */
