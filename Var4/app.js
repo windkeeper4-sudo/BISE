@@ -160,27 +160,27 @@
   (() => {
     const box = $('#ridge'); if (!box || reduce) return;
     const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
-    const HOLD = .2, REST = .15, DEPTH = .3, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    // order: the note writes itself in while the scene holds still, then the lamp lights, then the whole scene scrolls away
+    const WRITE_END = .62, PENCIL = .7, LIGHT = .78, EXIT = .4, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
     let onScreen = true, queued = false, shownWas = -1;
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) request(); }, { rootMargin: '120px' }).observe(box);
     box.classList.add('is-live');
-    const log = (p, resting) => {
+    const log = (p) => {
+      box.classList.toggle('is-lit', p >= LIGHT);
       if (!term) return; const n = lines.length; let shown = 0;
-      for (let j = 0; j < n - 1; j++) if (p >= .03 + j * .94 / (n - 2)) shown = j + 1;
-      if (resting) shown = n;
+      for (let j = 0; j < n - 1; j++) if (p >= .02 + j * (WRITE_END - .02) / (n - 2)) shown = j + 1;
+      if (p >= PENCIL) shown = n;
       if (shown === shownWas) return; shownWas = shown;
       lines.forEach((l, i) => { if (i < shown) lineOn(l); else { l.classList.remove('on'); clearTimeout(l._t); } });
-      box.classList.toggle('is-lit', shown === n);
     };
     const paint = () => {
       queued = false;
-      const pin = parseFloat(getComputedStyle(box).top) || 0, run = track.offsetHeight - box.offsetHeight, scene = layers[0].el.offsetHeight;
-      let s = pin - track.getBoundingClientRect().top; s = Math.max(0, Math.min(run, s));
-      const hold = run * HOLD, rest = run * REST, travel = Math.max(1, run - hold - rest), t = Math.max(0, s - hold), p = Math.min(1, t / travel);
-      // the bands sink and crowd toward the ground but stay in view: the back band sinks most
-      layers.forEach((l) => { const y = l.rate * p * scene * DEPTH; l.el.style.transform = `translate3d(0,${y.toFixed(2)}px,0)`; });
-      if (term) term.classList.toggle('is-open', s > 0 || track.getBoundingClientRect().top < innerHeight * .35);
-      log(t / travel, s >= run - rest * .55);
+      const pin = parseFloat(getComputedStyle(box).top) || 0, run = Math.max(1, track.offsetHeight - box.offsetHeight), top = track.getBoundingClientRect().top;
+      const s = pin - top, p = Math.max(0, Math.min(1, s / run)), out = Math.max(0, s - run);
+      // nothing moves while the note is written; as the scene leaves, the bands sink behind the ground at their own rates
+      layers.forEach((l) => { l.el.style.transform = `translate3d(0,${(l.rate * out * EXIT).toFixed(2)}px,0)`; });
+      if (term) term.classList.toggle('is-open', top < innerHeight * .35);
+      log(p);
     };
     const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
     addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
