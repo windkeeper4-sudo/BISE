@@ -80,7 +80,7 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 @media (max-width: 1000px) { .nav { display: none; } }
 
 /* hero sheet: creases strongest at the top, gone before the sheet ends */
-.hero { overflow-x: clip; --head: 64px; --runway: 120svh; height: calc(100svh - var(--head) + var(--runway)); }
+.hero { overflow-x: clip; --head: 64px; --runway: 230svh; height: calc(100svh - var(--head) + var(--runway)); }
 .hero-pin { position: sticky; top: var(--head); height: calc(100svh - var(--head)); display: flex; flex-direction: column; overflow: hidden; }
 .hero-sheet.paper { flex: none; padding: clamp(1.75rem, 6vh, 5rem) 0 clamp(1rem, 3vh, 2.5rem); background-color: var(--paper); background-image: var(--grain-page); background-blend-mode: multiply; }
 .hero-sheet::before { opacity: .75; --fade: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .92) 15%, rgb(0 0 0 / .75) 32%, rgb(0 0 0 / .52) 50%, rgb(0 0 0 / .3) 66%, rgb(0 0 0 / .13) 80%, rgb(0 0 0 / .03) 90%, transparent 97%); -webkit-mask-image: var(--fade); mask-image: var(--fade); }
