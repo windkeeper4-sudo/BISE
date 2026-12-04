@@ -206,6 +206,9 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .hl-anim .stroke::after { opacity: 0; transition: opacity .3s ease calc(var(--d, 0ms) + .5s); }
 .hl-anim .bars.is-in .stroke::before { clip-path: inset(-30% -10% -30% -10%); }
 .hl-anim .bars.is-in .stroke::after { opacity: .4; }
+/* each figure is written in only once its own stroke has filled */
+.hl-anim .bars li > b { opacity: 0; translate: -6px 0; transition: opacity .3s ease, translate .4s cubic-bezier(.22, 1, .36, 1); }
+.hl-anim .bars.is-in li > b { opacity: 1; translate: 0 0; transition-delay: calc(var(--d, 0ms) + .62s); }
 
 /* stepper */
 .vitrine { padding: 2rem; --r: -.25deg; }

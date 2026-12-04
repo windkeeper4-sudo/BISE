@@ -191,6 +191,7 @@
   if (reduce) document.documentElement.classList.remove('hl-anim');
 
   /* ---------- rate strokes: draw once when first in view ---------- */
+  $$('[data-bars] li').forEach((li) => { const st = $('.stroke', li); if (st && st.style.getPropertyValue('--d')) li.style.setProperty('--d', st.style.getPropertyValue('--d')); });
   for (const list of $$('.desk [data-bars]')) {
     if (!('IntersectionObserver' in window)) { list.classList.add('is-in'); continue; }
     const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { list.classList.add('is-in'); io.disconnect(); } }, { threshold: .4 }); io.observe(list);
