@@ -270,7 +270,7 @@
   const scrim = document.querySelector('.cm-scrim'), wash = !scrim, root = document.documentElement;
   menu.querySelectorAll('.cm-list li').forEach((li, i) => li.style.setProperty('--i', i));
   let open = false, timer = 0;
-  const focusables = () => [...menu.querySelectorAll('a[href], button')];
+  const focusables = () => [...(menu.querySelector('.cm-close') ? [] : [btn]), ...menu.querySelectorAll('a[href], button')];
   const set = (o) => {
     if (o === open) return; open = o; clearTimeout(timer);
     btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu');
@@ -280,7 +280,7 @@
       menu.classList.remove('is-closing', 'is-reset'); menu.removeAttribute('inert');
       if (scrim) { scrim.hidden = false; requestAnimationFrame(() => scrim.classList.add('is-open')); }
       requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
-      setTimeout(() => { const c = menu.querySelector('.cm-close'); if (c) c.focus({ preventScroll: true }); }, 80);
+      setTimeout(() => { const c = menu.querySelector('.cm-close') || menu.querySelector('a[href]'); if (c) c.focus({ preventScroll: true }); }, 80);
     } else {
       menu.setAttribute('inert', '');
       if (wash) {
