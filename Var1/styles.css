@@ -423,7 +423,8 @@ svg.parallax { display: block; width: 100%; height: 100vh; height: 100lvh; posit
 .cm-close { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, .2); border-radius: 999px; background: none; color: var(--text); cursor: pointer; transition: background .2s, transform .5s var(--ease); }
 .cm-close svg { width: 22px; height: 22px; } .cm-close path { stroke: currentColor; }
 .cm-close:hover { background: rgba(255, 255, 255, .08); transform: rotate(90deg); }
-.cmenu nav { position: relative; margin-top: auto; }
+.cmenu nav { position: relative; margin-top: clamp(8px, 3vh, 32px); }
+.cm-foot { margin-top: auto; }
 .cm-list { list-style: none; margin: 0; padding: 0; display: grid; }
 .cm-list a { display: grid; grid-template-columns: 2.6rem 1fr; align-items: baseline; column-gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--text); }
 .cm-n { font: 500 .78rem/1 var(--mono); letter-spacing: .06em; color: var(--faint); }
