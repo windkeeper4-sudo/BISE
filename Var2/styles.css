@@ -356,8 +356,10 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   /* timeline */
   .ph-rail { position: relative; padding-left: 70px; }
   .ph-rail::before { content: ""; position: absolute; left: 25px; top: 0; bottom: 0; width: 6px; border-radius: var(--pill); background: color-mix(in oklab, var(--ink) 22%, var(--pink)); }
-  .ph-rail .pr-disc { --disc: 56px; width: 56px; position: absolute; left: 0; top: 0; }
-  .ph-rail li { display: grid; gap: 6px; padding-bottom: 22px; font-size: 17px; line-height: 1.45; }
+  .ph-rail li { position: relative; display: grid; gap: 6px; padding-bottom: 22px; font-size: 17px; line-height: 1.45; }
+  /* one small ball per stop on the rail, each its own colour; they don't move */
+  .ph-rail li::before { content: ""; position: absolute; left: -53px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--dot, var(--ink)); box-shadow: 0 0 0 4px var(--pink); }
+  .ph-rail li:nth-child(1) { --dot: var(--amber); } .ph-rail li:nth-child(2) { --dot: var(--sky); } .ph-rail li:nth-child(3) { --dot: var(--ink); } .ph-rail li:nth-child(4) { --dot: var(--light); } .ph-rail li:nth-child(5) { --dot: linear-gradient(90deg, var(--ink) 50%, var(--amber) 50%); }
   .ph-rail strong { font: 900 22px/1 var(--display); text-transform: uppercase; }
 
   /* stepper on phone */
@@ -410,8 +412,6 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
   .motion .screen:not(.is-active) .ph-stat, .motion .screen:not(.is-active) .ph-princ li { transform: translateY(24px); opacity: 0; }
   .motion .screen .ph-int:nth-of-type(2), .motion .screen .ph-card:nth-child(2) { transition-delay: .12s; } .motion .screen .ph-int:nth-of-type(3) { transition-delay: .24s; } .motion .screen .ph-int:nth-of-type(4) { transition-delay: .36s; }
   .motion .screen .ph-card:nth-child(3) { transition-delay: .24s; }
-  .motion .ph-rail .pr-disc { transition: transform 1.4s var(--ease); }
-  .motion .screen.is-active .ph-rail .pr-disc { transform: translateY(calc(var(--run, 300px))) rotate(540deg); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 

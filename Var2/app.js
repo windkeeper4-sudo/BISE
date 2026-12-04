@@ -172,7 +172,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const more = document.createElement('p'); more.className = 'more-below'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'More below ↓'; s.appendChild(more);
       const check = () => { const over = s.scrollHeight - s.clientHeight > 8; more.style.display = over ? '' : 'none'; more.style.opacity = s.scrollTop + s.clientHeight >= s.scrollHeight - 24 ? 0 : 1; };
       s.addEventListener('scroll', check, { passive: true }); new ResizeObserver(check).observe(s);
-      const rail = $('.ph-rail', s); if (rail) new ResizeObserver(() => rail.style.setProperty('--run', Math.max(0, rail.offsetHeight - 56) + 'px')).observe(rail);
     });
     // the sections list: one entry per section of the page, each opening at its first screen
     const where = $('.ph-where'), pmenu = $('#ph-menu'), plist = $('.ph-menu-list');
