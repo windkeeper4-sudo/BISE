@@ -110,7 +110,8 @@
   const pen = (() => {
     if (reduce || !('IntersectionObserver' in window)) return { add() {} };
     document.documentElement.classList.add('hl-anim');
-    const SPEED = .45, GAP = 160, MIN = 340, MAX = 900; // px per ms; pause between separate marks
+    const ph = phoneMQ.matches; // the phone pen moves quicker: one screen at a time, nothing to wait for
+    const SPEED = ph ? .8 : .45, GAP = ph ? 90 : 160, MIN = ph ? 260 : 340, MAX = ph ? 560 : 900; // px per ms; pause between separate marks
     const queue = []; let busy = false;
     const strokes = (m) => (m.matches('mark[data-split]') ? $$('mark.w', m) : [m]);
     const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
@@ -267,7 +268,7 @@
       if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); (b._lamp ||= lampCycle(b)).show(phoneMQ.matches); }
       // notes pencil in line by line
       const lines = $$('.note-sheet--ph .ln', s);
-      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 200 + i * 520)); } }
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 150 + i * 360)); } }
       $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
       if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
     };
