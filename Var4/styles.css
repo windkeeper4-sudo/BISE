@@ -124,7 +124,8 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .ln { display: flex; align-items: baseline; gap: .7rem; white-space: nowrap; }
 .ln .yr { flex: none; width: 4.6rem; font-family: var(--mono); font-size: .78em; color: var(--ink-2); }
 .ln--pencil { margin-top: .35rem; } .ln--pencil .scrawl { font-size: 1.45em; }
-.is-live .note-sheet { opacity: 0; translate: 0 18px; transition: opacity .45s ease, translate .6s cubic-bezier(.22, 1, .36, 1); }
+.is-live .note-sheet { opacity: 0; translate: 0 26px; rotate: -4deg; scale: .97; transition: opacity .4s ease, translate .7s cubic-bezier(.22, 1, .36, 1), rotate .7s cubic-bezier(.22, 1, .36, 1), scale .7s cubic-bezier(.22, 1, .36, 1); }
+.is-live .note-sheet.is-open { rotate: -1.2deg; scale: 1; }
 .is-live .note-sheet.is-open { opacity: 1; translate: 0 0; }
 .ln__ink { display: flex; align-items: baseline; gap: .7rem; }
 .note-sheet .ln { min-height: 1.75em; border-bottom: 1px solid hsl(200 35% 86%); }

@@ -168,7 +168,7 @@
     const log = (p) => {
       box.classList.toggle('is-lit', p >= LIGHT);
       if (!term) return; const n = lines.length; let shown = 0;
-      for (let j = 0; j < n - 1; j++) if (p >= .02 + j * (WRITE_END - .02) / (n - 2)) shown = j + 1;
+      for (let j = 0; j < n - 1; j++) if (p >= .08 + j * (WRITE_END - .08) / (n - 2)) shown = j + 1;
       if (p >= PENCIL) shown = n;
       if (shown === shownWas) return; shownWas = shown;
       lines.forEach((l, i) => { if (i < shown) lineOn(l); else { l.classList.remove('on'); clearTimeout(l._t); } });
@@ -179,7 +179,7 @@
       const s = pin - top, p = Math.max(0, Math.min(1, s / run)), out = Math.max(0, s - run);
       // nothing moves while the note is written; as the scene leaves, the bands sink behind the ground at their own rates
       layers.forEach((l) => { l.el.style.transform = `translate3d(0,${(l.rate * out * EXIT).toFixed(2)}px,0)`; });
-      if (term) term.classList.add('is-open');
+      if (term) term.classList.toggle('is-open', p > .015); /* the card is taped on as soon as you start scrolling */
       log(p);
     };
     const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
