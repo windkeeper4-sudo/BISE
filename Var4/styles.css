@@ -294,7 +294,7 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .close .cta { margin-top: .8rem; align-items: center; }
 
 .foot { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; background: var(--dark); padding: 2.25rem clamp(1.5rem, 12vw, 170px) 3rem; font-family: var(--mono); font-size: var(--step--1); line-height: 1.8; color: hsl(40 10% 72%); }
-.foot .r { text-align: right; }
+.foot .r { text-align: left; padding-left: 9ch; text-indent: -9ch; }
 
 @media (max-width: 1000px) {
   .figures { grid-template-columns: repeat(2, 1fr); }
