@@ -241,8 +241,15 @@
       const more = document.createElement('p'); more.className = 'more-below'; more.setAttribute('aria-hidden', 'true'); more.textContent = 'More below ↓'; s.appendChild(more);
       const check = () => { const over = s.scrollHeight - s.clientHeight > 8; more.style.display = over ? '' : 'none'; more.style.opacity = s.scrollTop + s.clientHeight >= s.scrollHeight - 24 ? 0 : 1; };
       s.addEventListener('scroll', check, { passive: true }); if ('ResizeObserver' in window) new ResizeObserver(check).observe(s);
-      const b = document.createElement('button'); b.type = 'button'; b.textContent = s.dataset.name; b.addEventListener('click', () => { go(i); toggleMenu(false); }); list.append(b);
       if (!reduce) { $$('.sea', s).forEach((sea) => settle(sea, 0)); }
+    });
+    // the sections list: one entry per section of the page, each opening at its first screen
+    const GROUPS = [['0', 'Cover', 'cover'], ['I', 'The Numbers', 'headline numbers'], ['II', 'Measured Retreat', 'measured retreat'], ['III', 'The Edge', 'survey by survey'], ['IV', 'Later Studies', 'later studies'], ['§', 'Sources', 'bibliography']]
+      .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
+    const groupBtns = GROUPS.map((g) => {
+      const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src';
+      b.innerHTML = `<span class="pm-n" aria-hidden="true">${g.n}</span>${g.n === '§' ? '' : `<span class="pm-k">Section ${g.n}</span>`}<span class="pm-t">${g.t}</span>`;
+      b.addEventListener('click', () => { go(g.at); toggleMenu(false); }); list.append(b); return b;
     });
     const toggleMenu = (open) => { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); };
     menuBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(menu.hidden); });
@@ -270,7 +277,9 @@
       bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
       const pb = $('.ph-bluff'); if (pb && pb._lamp && !screens[i].classList.contains('s-cover')) pb._lamp.show(false);
       screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });
-      $$('button', list).forEach((b, j) => b.setAttribute('aria-current', j === i));
+      let cur = -1; GROUPS.forEach((g, k) => { if (i >= g.at) cur = k; });
+      if (i === screens.length - 1) cur = -1; // the next-chapter screen sits outside the sections
+      groupBtns.forEach((b, k) => b.setAttribute('aria-current', k === cur));
       arrive(screens[i]);
     };
     const go = (i) => { i = Math.max(0, Math.min(total - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' }); show(i); };
