@@ -103,6 +103,45 @@
     select(0);
   }
 
+  /* ---------- 1b. the pen: one steady hand, drawing marks in reading order as they come into view ----------
+     Speed is set by length on screen, not character count, so a short "55" and a long phrase move at the same pace.
+     A split phrase is one continuous stroke across its words. Marks that scroll away before their turn finish at once,
+     so the pen never lags behind the reader. Marks in the survey notes are drawn by the notes themselves. */
+  const pen = (() => {
+    if (reduce || !('IntersectionObserver' in window)) return { add() {} };
+    document.documentElement.classList.add('hl-anim');
+    const SPEED = .45, GAP = 160, MIN = 340, MAX = 900; // px per ms; pause between separate marks
+    const queue = []; let busy = false;
+    const strokes = (m) => (m.matches('mark[data-split]') ? $$('mark.w', m) : [m]);
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth; };
+    const next = () => {
+      const m = queue.shift(); if (!m) { busy = false; return; }
+      busy = true;
+      const parts = strokes(m), widths = parts.map((p) => p.getBoundingClientRect().width || 40), total = widths.reduce((a, b) => a + b, 0);
+      if (!inView(m)) { parts.forEach((p) => { p.style.setProperty('--dur', '0ms'); p.classList.add('is-drawn'); }); return next(); }
+      const busyFactor = queue.length > 3 ? 1.35 : 1;
+      const dur = Math.max(MIN, Math.min(MAX, total / SPEED)) / busyFactor;
+      let t = 0;
+      parts.forEach((p, i) => {
+        const d = dur * widths[i] / total, ease = parts.length === 1 ? 'cubic-bezier(.55,.06,.3,1)' : i === 0 ? 'cubic-bezier(.5,0,1,1)' : i === parts.length - 1 ? 'cubic-bezier(0,0,.3,1)' : 'linear';
+        setTimeout(() => { p.style.setProperty('--dur', Math.round(d) + 'ms'); p.style.setProperty('--pen', ease); p.classList.add('is-drawn'); }, t);
+        t += d;
+      });
+      setTimeout(next, dur + GAP / busyFactor);
+    };
+    const add = (m) => {
+      if (m._q || strokes(m).every((p) => p.classList.contains('is-drawn'))) return; m._q = true;
+      queue.push(m); queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      if (!busy) { busy = true; setTimeout(next, 60); }
+    };
+    const top = $$('mark').filter((m) => !m.parentElement.closest('mark') && !m.closest('.ln'));
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { add(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: .9 });
+    const go = () => top.forEach((m) => io.observe(m));
+    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(go); else go();
+    return { add };
+  })();
+  // a survey-note line draws its mark once the line has pencilled itself in
+  const lineOn = (l) => { if (l.classList.contains('on')) return; l.classList.add('on'); clearTimeout(l._t); l._t = setTimeout(() => $$('mark', l).filter((m) => !m.parentElement.closest('mark')).forEach(pen.add), 480); };
   /* ---------- 2. the hero sun: discs drift at 1 − 1/(1 + i/2) of the scroll ---------- */
   (() => {
     const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
@@ -127,7 +166,7 @@
       for (let j = 0; j < n - 1; j++) if (p >= .03 + j * .94 / (n - 2)) shown = j + 1;
       if (resting) shown = n;
       if (shown === shownWas) return; shownWas = shown;
-      lines.forEach((l, i) => l.classList.toggle('on', i < shown));
+      lines.forEach((l, i) => { if (i < shown) lineOn(l); else { l.classList.remove('on'); clearTimeout(l._t); } });
       term.classList.toggle('is-open', shown > 0);
       box.classList.toggle('is-lit', shown === n);
     };
@@ -143,29 +182,6 @@
     addEventListener('scroll', request, { passive: true }); addEventListener('resize', request); paint();
   })();
 
-  /* ---------- 1b. the pen: marks draw on in reading order as they come into view ---------- */
-  (() => {
-    if (reduce || !('IntersectionObserver' in window)) return;
-    const marks = $$('mark').filter((m) => !m.querySelector('mark')); if (!marks.length) return;
-    document.documentElement.classList.add('hl-anim');
-    const queue = []; let busy = false;
-    const next = () => {
-      if (!queue.length) { busy = false; return; }
-      busy = true; const m = queue.shift(), hurry = queue.length > 3 ? .55 : 1;
-      const dur = Math.min(720, 240 + m.textContent.length * 26) * hurry;
-      m.style.setProperty('--dur', Math.round(dur) + 'ms'); m.classList.add('is-drawn');
-      const sameRun = queue.length && m.classList.contains('w') && queue[0].parentNode === m.parentNode;
-      setTimeout(next, dur * (sameRun ? .92 : 1) + (sameRun ? 40 : 260) * hurry);
-    };
-    const enqueue = (m) => {
-      if (m.classList.contains('is-drawn') || queue.includes(m)) return;
-      queue.push(m); queue.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
-      if (!busy) { busy = true; setTimeout(next, 120); }
-    };
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { enqueue(e.target); io.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px', threshold: .6 });
-    const go = () => marks.forEach((m) => io.observe(m));
-    if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(go); else go();
-  })();
   if (reduce) document.documentElement.classList.remove('hl-anim');
 
   /* ---------- rate strokes: draw once when first in view ---------- */
@@ -212,7 +228,7 @@
       if (s.classList.contains('s-cover') && !reduce) { const b = $('.ph-bluff', s); b.classList.add('is-live'); b.classList.remove('is-lit'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.add('is-lit'), 1300); }
       // notes pencil in line by line
       const lines = $$('.note-sheet--ph .ln', s);
-      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => l.classList.remove('on')); lines.forEach((l, i) => setTimeout(() => l.classList.add('on'), 250 + i * 380)); } }
+      if (lines.length) { const host = $('.note-sheet--ph', s); if (!reduce) { host.closest('.screen').classList.add('is-live'); lines.forEach((l) => { l.classList.remove('on'); clearTimeout(l._t); }); lines.forEach((l, i) => setTimeout(() => lineOn(l), 300 + i * 650)); } }
       $$('[data-bars]', s).forEach((b) => b.classList.add('is-in'));
       if (s.classList.contains('s-sea') && !reduce) tween($('.sea', s), 1400);
     };
