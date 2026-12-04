@@ -149,9 +149,9 @@
   (() => {
     const sun = $('.hero .hero-sun'); if (!sun || reduce) return;
     const discs = [...sun.children].map((el, i) => ({ el, rate: 1 - 1 / (1 + i / 2) }));
-    const DROOP = .6; let queued = false, limit = 0;
-    const measure = () => { const hero = sun.closest('.hero'); limit = hero ? hero.offsetTop + hero.offsetHeight : Infinity; };
-    const paint = () => { queued = false; const s = Math.min(pageYOffset, limit); discs.forEach((d) => { d.el.style.transform = `translate3d(0,${(d.rate * s * DROOP).toFixed(2)}px,0)`; }); };
+    const DROOP = .6; let queued = false, limit = 0, held = 0;
+    const measure = () => { const hero = sun.closest('.hero'), pinEl = sun.closest('.hero-pin'); limit = hero ? hero.offsetTop + hero.offsetHeight : Infinity; held = hero && pinEl ? hero.offsetHeight - pinEl.offsetHeight : 0; };
+    const paint = () => { queued = false; const s = Math.max(0, Math.min(pageYOffset, limit) - held); /* still while the hero holds; drifts as it leaves */ discs.forEach((d) => { d.el.style.transform = `translate3d(0,${(d.rate * s * DROOP).toFixed(2)}px,0)`; }); };
     const request = () => { if (queued || pageYOffset > limit + 50) return; queued = true; requestAnimationFrame(paint); };
     addEventListener('scroll', request, { passive: true }); addEventListener('resize', () => { measure(); request(); }); measure(); paint();
   })();
@@ -161,7 +161,7 @@
     const box = $('#ridge'); if (!box || reduce) return;
     const layers = $$('.parallax__layer', box).map((el, i) => ({ el, rate: 1 - 1 / (1 + (6 - i) / 2) }));
     // order: the note writes itself in while the scene holds still, then the lamp lights, then the whole scene scrolls away
-    const WRITE_END = .62, PENCIL = .7, LIGHT = .78, EXIT = .4, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
+    const WRITE_END = .55, PENCIL = .62, LIGHT = .7, EXIT = .4, track = $('#ridgeTrack'), term = $('#term'), lines = term ? $$('.ln', term) : [];
     let onScreen = true, queued = false, shownWas = -1;
     if ('IntersectionObserver' in window) new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; if (onScreen) request(); }, { rootMargin: '120px' }).observe(box);
     box.classList.add('is-live');
@@ -175,11 +175,11 @@
     };
     const paint = () => {
       queued = false;
-      const pin = parseFloat(getComputedStyle(box).top) || 0, run = Math.max(1, track.offsetHeight - box.offsetHeight), top = track.getBoundingClientRect().top;
+      const pinEl = box.parentElement, pin = parseFloat(getComputedStyle(pinEl).top) || 0, run = Math.max(1, track.offsetHeight - pinEl.offsetHeight), top = track.getBoundingClientRect().top;
       const s = pin - top, p = Math.max(0, Math.min(1, s / run)), out = Math.max(0, s - run);
       // nothing moves while the note is written; as the scene leaves, the bands sink behind the ground at their own rates
       layers.forEach((l) => { l.el.style.transform = `translate3d(0,${(l.rate * out * EXIT).toFixed(2)}px,0)`; });
-      if (term) term.classList.toggle('is-open', top < innerHeight * .35);
+      if (term) term.classList.add('is-open');
       log(p);
     };
     const request = () => { if (queued || !onScreen) return; queued = true; requestAnimationFrame(paint); };
