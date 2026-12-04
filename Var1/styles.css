@@ -437,7 +437,8 @@ svg.parallax { display: block; width: 100%; height: 100vh; height: 100lvh; posit
 .cm-list li { opacity: 0; transform: translateX(28px); transition: opacity .4s ease, transform .6s var(--ease); }
 .cmenu.is-open .cm-list li { opacity: 1; transform: none; transition-delay: calc(.12s + var(--i, 0) * 45ms); }
 .cm-foot { position: relative; font: 500 .8rem/1.4 var(--mono); color: var(--muted); letter-spacing: .03em; }
-html.cm-lock, html.cm-lock body { overflow: hidden; }
+html.cm-lock { overflow: hidden; } /* on html only: hiding overflow on body as well breaks the sticky header and hero */
+html { scrollbar-gutter: stable; }
 @media (max-width: 760px) { .cm-btn, .cmenu, .cm-scrim { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .cmenu, .cm-list li, .cm-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .nav { justify-content: flex-start; } .nav-links { margin-inline: auto; } .nav-cta { margin-left: auto; } .nav-links + .nav-cta { margin-left: 0; } .cm-btn { margin-left: 4px; }

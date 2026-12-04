@@ -445,7 +445,8 @@ main > * { position: relative; z-index: 1; background: var(--paper); overflow-x:
 @media (hover: hover) { .cm-list a:hover .cm-t { color: var(--pink); } }
 .cm-list li { opacity: 0; transform: translateY(24px); transition: opacity .3s, transform .3s; }
 .cmenu.is-open:not(.is-closing) .cm-list li { opacity: 1; transform: none; transition: opacity .5s, transform .7s var(--ease); transition-delay: calc(.45s + var(--i, 0) * 50ms); }
-html.cm-lock, html.cm-lock body { overflow: hidden; }
+html.cm-lock { overflow: hidden; } /* on html only: hiding overflow on body as well breaks the sticky header and hero */
+html { scrollbar-gutter: stable; }
 @media (max-width: 760px) { .cm-btn, .cmenu { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .cm-wash, .cm-in, .cm-list li { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .cmenu.is-reset, .cmenu.is-reset * { transition: none !important; } .cmenu.is-reset { visibility: hidden; }

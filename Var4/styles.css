@@ -431,7 +431,8 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .cm-list li { opacity: 0; transition: opacity .2s ease; }
 .cmenu.is-open .cm-list li { opacity: 1; transition: opacity .35s ease; transition-delay: calc(.35s + var(--i, 0) * 40ms); }
 .cm-foot { font-size: 1.45rem; align-self: flex-end; rotate: -3deg; margin-top: 6px; }
-html.cm-lock, html.cm-lock body { overflow: hidden; }
+html.cm-lock { overflow: hidden; } /* on html only: hiding overflow on body as well breaks the sticky header and hero */
+html { scrollbar-gutter: stable; }
 @media (max-width: 760px) { .cm-btn, .cmenu, .cm-scrim { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .cmenu.paper, .cm-list li, .cm-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .top .wide { justify-content: flex-start; } .top .nav { margin-inline: auto; } .top .cm-btn { margin-left: -.75rem; }
