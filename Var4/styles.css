@@ -396,7 +396,7 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
   .hero { height: auto; } .hero-pin { position: relative; top: auto; height: auto; } .parallax { height: 60vh; }
 }
 
-/* ============ chapter menu: a contents sheet slides in from the left margin ============ */
+/* ============ chapter menu: a notepad page drops from under the header, swings, and hangs at an angle ============ */
 .cm-btn { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 3px; color: var(--ink); }
 .cm-btn svg { width: 30px; height: 30px; overflow: visible; }
 .cm-btn .ic-card { fill: var(--sheet, #fffdf6); stroke: var(--ink); stroke-width: 1.5; }
@@ -406,26 +406,31 @@ header.top { position: sticky; top: 0; z-index: 40; background: color-mix(in srg
 .cm-btn .ic-hl { stroke: var(--hl-yellow); stroke-width: 4.5; stroke-linecap: round; fill: none; stroke-dasharray: 12; stroke-dashoffset: 12; transition: stroke-dashoffset .45s cubic-bezier(.55, .06, .3, 1); }
 @media (hover: hover) { .cm-btn:hover .ic-hl { stroke-dashoffset: 0; } }
 .cm-btn:hover { background: var(--paper-2); }
-.cm-scrim { position: fixed; inset: 64px 0 0 0; z-index: 90; background: rgba(16, 15, 15, .32); opacity: 0; transition: opacity .4s ease; }
+.cm-scrim { position: fixed; inset: 64px 0 0 0; z-index: 90; background: rgba(16, 15, 15, .28); opacity: 0; transition: opacity .4s ease; }
 .cm-scrim.is-open { opacity: 1; }
-.cmenu.paper { position: fixed; z-index: 91; top: 64px; bottom: 0; left: 0; width: min(430px, 90vw); display: flex; flex-direction: column; gap: 22px; padding: 20px 26px 30px 76px;
-  background-color: var(--sheet, #fffdf6); background-image: linear-gradient(90deg, transparent 51px, var(--margin) 51px, var(--margin) 52px, transparent 52px); box-shadow: 30px 0 60px -30px rgba(16, 15, 15, .45);
-  transform: translateX(-104%) rotate(-1.5deg); transform-origin: 0 0; visibility: hidden; transition: transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s .7s; overflow: hidden auto; }
-.cmenu.paper.is-open { transform: none; visibility: visible; transition: transform .7s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
-.cm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.cm-close { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 3px; color: var(--pencil); transition: background .2s, rotate .4s ease; }
-.cm-close svg { width: 22px; height: 22px; filter: url(#crayon); } .cm-close path { stroke: currentColor; fill: none; }
-.cm-close:hover { background: var(--paper-2); rotate: 90deg; }
-.cm-list { counter-reset: none; display: grid; margin-top: 8px; }
-.cm-list a { position: relative; display: grid; grid-template-columns: 1fr; padding: 12px 0 10px; border-bottom: 1px solid hsl(200 35% 86%); text-decoration: none; }
-.cm-n { position: absolute; left: -66px; top: 20px; width: 30px; text-align: right; font: 500 .72rem/1 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
-.cm-t { font: 400 clamp(1.9rem, 1.5rem + 1vw, 2.4rem)/1.1 var(--display); letter-spacing: -.01em; transition: translate .35s ease; justify-self: start; }
-.cm-here { font-size: 1.35rem; margin-top: 2px; }
-.cm-src .cm-t { font-family: var(--mono); font-size: .95rem; letter-spacing: .12em; text-transform: uppercase; padding-top: 6px; }
+.cmenu.paper { --cm-x: max(1.5rem, calc((100vw - 1200px) / 2)); position: fixed; z-index: 91; top: 52px; right: var(--cm-x); width: min(440px, 92vw); max-height: calc(100vh - 80px); overflow: hidden auto;
+  display: flex; flex-direction: column; gap: 14px; padding: 46px 28px 26px 78px;
+  background-color: var(--sheet, #fffdf6); background-image: linear-gradient(90deg, transparent 54px, var(--margin) 54px, var(--margin) 55px, transparent 55px);
+  box-shadow: 0 1px 0 var(--paper-3), 0 30px 50px -24px rgba(16, 15, 15, .5), 0 8px 16px -10px rgba(16, 15, 15, .25);
+  transform-origin: 50% 0; transform: translateY(calc(-100% - 60px)) rotate(-6deg); visibility: hidden;
+  transition: transform .42s cubic-bezier(.55, 0, .8, .2), visibility 0s .42s; }
+/* drops, overshoots a little and settles at the same tilt as the notes on the page */
+.cmenu.paper.is-open { transform: rotate(-1.4deg); visibility: visible; transition: transform .95s cubic-bezier(.3, 1.4, .45, 1), visibility 0s; }
+/* the wire binding and the perforation it tears along */
+.cm-rings { position: absolute; left: 0; right: 0; top: 0; height: 30px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30'%3E%3Cpath d='M13 -2 C6 -2 6 20 13 20' fill='none' stroke='%237c7a74' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='20' r='3.6' fill='%23302c33'/%3E%3C/svg%3E") 8px 0 / 26px 30px repeat-x; }
+.cm-rings::after { content: ""; position: absolute; left: 0; right: 0; top: 30px; border-top: 1.5px dotted var(--ink-3); }
+.cm-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.cm-list { display: grid; }
+.cm-list a { position: relative; display: grid; grid-template-columns: 1fr; padding: 9px 0 7px; border-bottom: 1px solid hsl(200 35% 86%); text-decoration: none; }
+.cm-n { position: absolute; left: -64px; top: 17px; width: 30px; text-align: right; font: 500 .72rem/1 var(--mono); letter-spacing: .06em; color: var(--ink-3); }
+.cm-t { font: 400 clamp(1.7rem, 1.35rem + .9vw, 2.15rem)/1.1 var(--display); letter-spacing: -.01em; transition: translate .35s ease; justify-self: start; }
+.cm-here { font-size: 1.3rem; margin-top: 2px; }
+.cm-src .cm-t { font-family: var(--mono); font-size: .92rem; letter-spacing: .12em; text-transform: uppercase; padding-top: 6px; }
 @media (hover: hover) { .cm-list a:hover .cm-t { translate: 6px 0; } }
-.cm-list li { opacity: 0; translate: -16px 0; transition: opacity .3s ease, translate .5s cubic-bezier(.22, 1, .36, 1); }
-.cmenu.is-open .cm-list li { opacity: 1; translate: 0 0; transition-delay: calc(.18s + var(--i, 0) * 45ms); }
-.cm-foot { margin-top: auto; font-size: 1.5rem; }
+.cm-list li { opacity: 0; transition: opacity .2s ease; }
+.cmenu.is-open .cm-list li { opacity: 1; transition: opacity .35s ease; transition-delay: calc(.35s + var(--i, 0) * 40ms); }
+.cm-foot { font-size: 1.45rem; align-self: flex-end; rotate: -3deg; margin-top: 6px; }
 html.cm-lock, html.cm-lock body { overflow: hidden; }
 @media (max-width: 760px) { .cm-btn, .cmenu, .cm-scrim { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .cmenu.paper, .cm-list li, .cm-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; } }
