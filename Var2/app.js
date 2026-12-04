@@ -78,12 +78,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // an echo that fills its box: as many copies as the space allows, spaced to reach the bottom
   init('[data-echo-fill]', (el) => {
     const box = el.parentElement, copies = [...el.querySelectorAll('.echo-copy')];
+    // the word itself leaves the top spot and lands as the last, solid copy; the trail above it fades out toward the top
+    const own = document.createElement('span'); own.className = 'echo-own'; own.style.opacity = 0;
+    [...el.childNodes].filter((nd) => nd.nodeType === 3).forEach((nd) => own.append(nd)); el.prepend(own);
     const fit = () => {
       const cs = getComputedStyle(box), avail = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
       const line = parseFloat(getComputedStyle(el).fontSize) * .8, room = Math.max(0, avail - line);
       const n = Math.max(2, Math.min(copies.length, Math.round(room / (line * .3)))), gap = n ? room / n : 0;
       el.style.setProperty('--n', n); el.style.setProperty('--eg', gap.toFixed(1) + 'px');
-      copies.forEach((c, i) => { c.style.display = i < n ? '' : 'none'; c.style.opacity = i < n ? (1 - (i + 1) / n).toFixed(3) : 0; }); // fades to nothing at the bottom
+      copies.forEach((c, i) => { c.style.display = i < n ? '' : 'none'; c.style.opacity = i < n ? ((i + 1) / n).toFixed(3) : 0; c.style.zIndex = i + 1; }); // solid at the bottom, clear at the top
     };
     if ('ResizeObserver' in window) new ResizeObserver(fit).observe(box); fit();
   });
