@@ -473,3 +473,14 @@ html { scrollbar-gutter: stable; }
 }
 @media (prefers-reduced-motion: reduce) { .cm-wash, .cm-in, .cm-list li { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .cmenu.is-reset, .cmenu.is-reset * { transition: none !important; } .cmenu.is-reset { visibility: hidden; }
+
+/* hero art: point, line, plane (Dec 5) — the art assembles, idles and comes apart; see app.js */
+.fig.fig-b { display:block; width:calc(5 * var(--m)); height:calc(3 * var(--m)); overflow:hidden; background:var(--light); }
+.fig-b .art { display:block; width:100%; height:100%; }
+.fig-b [data-m], .fig-b [data-loop] { transform-box:fill-box; transform-origin:center; }
+.fig-b [data-o="left"] { transform-origin:left center; } .fig-b [data-o="right"] { transform-origin:right center; }
+.fig-b [data-m="draw"] { stroke-dasharray:1 1; }
+html:not(.still) .fig-b:not(.in) [data-m] { opacity:0; }
+/* the live chapter page's phone cover is 4:3 */
+.pc-fig.fig-b { display:block; aspect-ratio:4 / 3; overflow:hidden; } .pc-fig.fig-b .art { width:100%; height:100%; }
+@media (max-width:760px) { .fig.fig-b { width:100%; height:auto; aspect-ratio:5 / 3; } }

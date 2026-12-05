@@ -346,3 +346,59 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 })();
+
+// hero art: point, line, plane (Dec 5) — assembles on arrival, idles, comes apart as the next section covers the hero
+  (() => {
+    const still = window.__still || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { document.documentElement.classList.add('still'); return; }
+    const EASE = { pop: 'cubic-bezier(.34,1.56,.64,1)', out: 'cubic-bezier(.22,1,.36,1)' };
+    const IN = {
+      draw: (el) => [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
+      pop: () => [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
+      rise: () => [{ transform: 'translateY(140px)' }, { transform: 'none' }],
+      wipe: () => [{ transform: 'scaleX(0)' }, { transform: 'none' }],
+      slide: () => [{ transform: 'translateX(-60%)' }, { transform: 'none' }],
+      fall: () => [{ transform: 'translate(-40px,-220px) rotate(-50deg)' }, { transform: 'none' }],
+      move: (el) => [{ transform: `translateX(${el.dataset.dx}px)` }, { transform: 'none' }],
+      fade: () => [{}, {}],
+    };
+    const LOOP = {
+      rain: (el) => [...el.children].forEach((p) => p.animate([{ strokeDashoffset: 0 }, { strokeDashoffset: -68 }], { duration: 520, iterations: Infinity })),
+      pulse: (el) => el.animate([{ scale: 1 }, { scale: 1.07 }], { duration: 1800, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }),
+      twinkle: (el) => el.animate([{ opacity: 1 }, { opacity: .35 }], { duration: 900 + Math.random() * 1400, iterations: Infinity, direction: 'alternate', delay: Math.random() * 800 }),
+      bob: (el) => el.animate([{ translate: '0 0' }, { translate: '0 -7px' }], { duration: 1300, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', delay: Math.random() * 600 }),
+      flash: (el) => el.animate([{ opacity: 1 }, { opacity: 1, offset: .82 }, { opacity: .15, offset: .86 }, { opacity: 1, offset: .9 }, { opacity: .2, offset: .94 }, { opacity: 1 }], { duration: 3600, iterations: Infinity }),
+      sweep: (el) => { el.style.transformBox = 'view-box'; el.style.transformOrigin = el.dataset.o.split(' ').map((v) => v + 'px').join(' ');
+        el.animate([{ rotate: '-5deg' }, { rotate: '6deg' }], { duration: 3200, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' }); },
+    };
+    const play = (fig) => {
+      if (fig.classList.contains('in')) return; fig.classList.add('in');
+      fig.querySelectorAll('[data-m]').forEach((el) => {
+        const m = el.dataset.m, d = (+el.dataset.d || 0) * 1000, op = el.getAttribute('opacity') || 1;
+        const k = IN[m](el); k[0].opacity = 0; k[1].opacity = op;
+        el.animate(k, { duration: m === 'draw' ? 900 : m === 'move' ? 1400 : 800, delay: d, easing: m === 'pop' ? EASE.pop : EASE.out, fill: 'backwards' })
+          .finished.then(() => { if (el.dataset.loop) LOOP[el.dataset.loop](el); });
+      });
+    };
+    const figs = [...document.querySelectorAll('.fig-b')];
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && play(e.target)), { threshold: .35 });
+    figs.forEach((f) => io.observe(f));
+    // leaving: as the hero scrolls away the composition comes apart (lines retract, shapes shrink and turn, planes sink)
+    const OUT = {
+      draw: (el, p) => { el.style.strokeDashoffset = p; },
+      pop: (el, p, i) => { el.style.scale = 1 - p * .85; el.style.rotate = (i % 2 ? 1 : -1) * p * 40 + 'deg'; },
+      rise: (el, p) => { el.style.translate = `0 ${p * 90}px`; }, fall: (el, p) => { el.style.translate = `${p * 40}px ${p * 120}px`; },
+      wipe: (el, p) => { el.style.scale = `${1 - p * .7} 1`; }, slide: (el, p) => { el.style.translate = `${-p * 120}px 0`; },
+      move: (el, p) => { el.style.translate = `${-p * 60}px 0`; }, fade: (el, p) => { el.style.opacity = 1 - p; },
+    };
+    const parts = figs.filter((f) => f.closest('.hero')).map((f) => [f, [...f.querySelectorAll('[data-m]')]]);
+    let ticking = false;
+    const onScroll = () => { ticking = false;
+      parts.forEach(([f, els]) => { const hero = f.closest('.hero'), next = hero.nextElementSibling;
+        // progress of the next section covering the hero (works when the hero is pinned and when it scrolls away)
+        const p = next ? Math.min(1, Math.max(0, (innerHeight - next.getBoundingClientRect().top) / (innerHeight * .5)))
+                       : Math.min(1, Math.max(0, -hero.getBoundingClientRect().top / (hero.offsetHeight * .6)));
+        if (p === +f.dataset.p) return; f.dataset.p = p;
+        els.forEach((el, i) => { if (!el.dataset.loop || el.dataset.m === 'draw') OUT[el.dataset.m](el, p, i); }); }); };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  })();
