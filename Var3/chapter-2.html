@@ -12,7 +12,6 @@
 <link rel="stylesheet" href="styles.css">
 <style>
 html{scrollbar-gutter:auto!important}
-header.top,.cmenu,.cm-scrim{display:none!important}
 .vitrine svg{display:block}
 .vitrine .label{margin-top:1rem}
 .plate1--tall .plate1__sheet img{aspect-ratio:auto;object-fit:contain;max-height:none}
@@ -33,6 +32,75 @@ header.top,.cmenu,.cm-scrim{display:none!important}
 .notes2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
 .notes2 .note h3{font-family:var(--display);font-weight:400;font-size:2rem;line-height:1.1}
 .print img.contain{object-fit:contain;background:#fff}
+</style><link rel="stylesheet" href="unslop.css">
+<style id="phone-ch">
+@media (max-width: 760px) {
+  .ph-key { display: grid; gap: 8px; margin-top: 12px; font-size: 13px; line-height: 1.45; }
+  .ph-key li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; }
+  .ph-key .sw { width: 22px; height: 14px; margin-top: 2px; border-radius: 2px; }
+  .ph-key .sw.line { height: 0; margin-top: 9px; border-top: 3px dashed var(--sw); border-radius: 0; }
+  .ph-key .n { width: 22px; height: 22px; border-radius: 50%; background: #b1392f; color: var(--paper); display: grid; place-items: center; font: 700 12px/1 var(--mono); }
+  .ph-key b { font-weight: 600; }
+  .vitrine--ph svg { display: block; width: 100%; height: auto; }
+  .vitrine--ph figcaption { margin-top: 10px; }
+  .print--tall img { aspect-ratio: auto; max-height: 430px; width: 100%; object-fit: contain; background: #fff; }
+  .print--plan .scrawl, .print--photo .scrawl { white-space: normal; font-size: 1.45rem; line-height: 1.1; }
+  .s-plates .print img { aspect-ratio: 16 / 10; }
+  .s-plates { gap: 10px; }
+  .ph-cards.tight { gap: 9px; } .ph-cards.tight li { padding: 10px 14px 11px; gap: 2px; } .ph-cards.tight h3 { font-size: 21px; } .ph-cards.tight p { font-size: 13.5px; line-height: 1.45; }
+  .print--plan img { aspect-ratio: 4 / 3; object-fit: contain; background: #fff; }
+  .print--photo img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .ph-cards { display: grid; gap: 12px; }
+  .ph-cards li { padding: 12px 16px 14px; rotate: var(--r, 0deg); display: grid; gap: 4px; }
+  .ph-cards h3 { font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--sage); }
+  .ph-cards p { font-size: 14px; line-height: 1.5; color: var(--soft); }
+  .ph-cards .fh { display: flex; align-items: center; gap: 10px; }
+  .ph-cards .fh .n { width: 26px; height: 26px; flex: none; border-radius: 50%; background: #b1392f; color: var(--paper); display: grid; place-items: center; font: 700 13px/1 var(--mono); }
+  .ph-cards dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; margin-top: 4px; font-size: 12.5px; line-height: 1.4; }
+  .ph-cards dt { font: 500 10px/1.6 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .ph-notes { display: grid; gap: 14px; }
+  .ph-notes .note { padding: 14px 16px; }
+  .ph-notes h3 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; margin: 2px 0 6px; }
+  .ph-notes p { font-size: 14.5px; line-height: 1.55; }
+  .ph-table { padding: 12px 14px; rotate: -.3deg; font-size: 13px; }
+  .ph-table .hd, .ph-table .vals { display: grid; grid-template-columns: repeat(4, 1fr); text-align: right; font-family: var(--mono); }
+  .ph-table .hd { font-size: 10px; letter-spacing: .1em; color: var(--ink-2); padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+  .ph-table .row { padding: 6px 0 5px; border-bottom: 1px solid var(--rule); }
+  .ph-table .row:last-child { border-bottom: 0; }
+  .ph-table .ind { font-size: 13.5px; line-height: 1.35; }
+  .ph-table .vals { font-size: 14px; margin-top: 3px; }
+  .ph-table .vals span:last-child mark { padding: 0 .2em; }
+  .ph-table .lv { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .scrawl.ph-scrawl { font-size: 1.6rem; line-height: 1.1; align-self: center; text-align: center; }
+}
+</style><style id="hero-ch">
+/* Ch1 sunrise: low sun behind the title */
+.hero--ch1 .hero-sun { top: -3.5rem; right: auto; left: 40%; width: clamp(300px, 34vw, 480px); }
+.hero--ch1 .hero-sun i:nth-child(1) { --c: hsl(38 92% 94%); } .hero--ch1 .hero-sun i:nth-child(2) { --c: hsl(33 96% 89%); }
+.hero--ch1 .hero-sun i:nth-child(3) { --c: hsl(30 96% 84%); } .hero--ch1 .hero-sun i:nth-child(4) { --c: hsl(38 96% 77%); } .hero--ch1 .hero-sun i:nth-child(5) { --c: hsl(46 92% 62%); }
+.hero--ch1 .parallax__layer__0 { filter: hue-rotate(22deg) saturate(1.05); }
+/* Ch2 grey squall: no sun, washed-out strata, rain */
+.hero--ch2 .hero-sun { display: none; }
+.hero--ch2 .hero-sheet.paper, .hero--ch2 .hero-pin, .hero--ch2 .parallax { background-color: hsl(42 14% 92%); }
+.hero--ch2 .parallax__layer { filter: saturate(.32) sepia(.12) brightness(.97); }
+.hero .rain { position: absolute; left: 0; right: 0; top: -14%; bottom: 0; width: 100%; height: 114%; z-index: 4; pointer-events: none; }
+/* the edge creeps: lighthouse at 56%, the ground drawn closer (Home 88% · Ch1 84% · Ch2 80%) */
+.hero--ch1 .lh--hero, .hero--ch2 .lh--hero { left: 56%; }
+.hero--ch1 .parallax__layer__6 > svg { translate: -4% 0; }
+.hero--ch2 .parallax__layer__6 > svg { translate: -8% 0; }
+@media (max-width: 900px) { .hero--ch1 .lh--hero, .hero--ch2 .lh--hero { left: 56%; } }
+@media (max-width: 760px) {
+  .cover--ch1 .ph-bluff .hero-sun { right: auto; left: 200px; top: 22px; width: 150px; }
+  .cover--ch1 .ph-bluff .hero-sun i:nth-child(1) { --c: hsl(38 92% 94%); } .cover--ch1 .ph-bluff .hero-sun i:nth-child(2) { --c: hsl(33 96% 89%); }
+  .cover--ch1 .ph-bluff .hero-sun i:nth-child(3) { --c: hsl(30 96% 84%); } .cover--ch1 .ph-bluff .hero-sun i:nth-child(4) { --c: hsl(38 96% 77%); } .cover--ch1 .ph-bluff .hero-sun i:nth-child(5) { --c: hsl(46 92% 62%); }
+  .cover--ch1 .ph-stratum:nth-of-type(1) { filter: hue-rotate(22deg) saturate(1.05); }
+  .cover--ch2 { background-color: hsl(42 14% 92%); }
+  .cover--ch2 .ph-bluff .hero-sun { display: none; }
+  .cover--ch2 .ph-stratum { filter: saturate(.32) sepia(.12) brightness(.97); }
+  .cover--ch2 .ph-bluff .rain { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }
+  .cover--ch1 .lh--ph, .cover--ch2 .lh--ph { left: 56%; }
+  .cover--ch1 .ph-ground { translate: -4% 0; } .cover--ch2 .ph-ground { translate: -8% 0; }
+}
 </style></head>
 <body>
 
@@ -53,15 +121,15 @@ header.top,.cmenu,.cm-scrim{display:none!important}
   <span class="cm-rings" aria-hidden="true"></span>
   <div class="cm-top"><p class="label">Contents</p></div>
   <nav aria-label="Chapters"><ol class="cm-list">
-      <li><a href="#chapter-1"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
-      <li><a href="#chapter-2"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span></a></li>
-      <li><a href="#top" aria-current="page"><span class="cm-n">03</span><span class="cm-t"><mark class="hl-yellow">Chapter 3</mark></span><span class="cm-here scrawl">you are here</span></a></li>
+      <li><a href="chapter-1.html"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
+      <li><a href="#top" aria-current="page"><span class="cm-n">02</span><span class="cm-t"><mark class="hl-yellow">Chapter 2</mark></span><span class="cm-here scrawl">you are here</span></a></li>
+      <li><a href="index.html"><span class="cm-n">03</span><span class="cm-t">Chapter 3</span></a></li>
       <li><a href="#chapter-4"><span class="cm-n">04</span><span class="cm-t">Chapter 4</span></a></li>
       <li><a href="#chapter-5"><span class="cm-n">05</span><span class="cm-t">Chapter 5</span></a></li>
       <li><a href="#chapter-6"><span class="cm-n">06</span><span class="cm-t">Chapter 6</span></a></li>
       <li class="cm-src"><a href="#sources"><span class="cm-n">§</span><span class="cm-t">Sources</span></a></li>
   </ol></nav>
-  <p class="cm-foot scrawl">a century of retreat</p>
+  <p class="cm-foot scrawl">what wears it down</p>
 </aside>
 
 <!-- =================== DESKTOP / TABLET =================== -->
@@ -70,16 +138,58 @@ header.top,.cmenu,.cm-scrim{display:none!important}
   <div class="wide">
     <a class="brand" href="#top">THE MOVING BLUFF</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#numbers">I. Numbers</a><a href="#retreat">II. Retreat</a><a href="#surveys">III. Surveys</a><a href="#studies">IV. Studies</a><a href="#sources">Bibliography</a>
+      <a href="#s1">I. Forces</a><a href="#s2">II. Waves</a><a href="#s3">III. Rain</a><a href="#s4">IV. Climate</a><a href="#sources">Bibliography</a>
     </nav>
-    <a class="btn btn--line" href="#chapter-4">Chapter 04 →</a>
+    <a class="btn btn--line" href="index.html">Chapter 03 →</a>
       <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
         <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg>
       </button>
   </div>
 </header>
 
-<main><section class="plate1 plate1--tall" aria-label="Plate I"><div class="sheet paper plate1__sheet"><img src="../images/ch2-station-58.jpg" alt="The lighthouse and keeper’s house at the left of a wide, level lawn that runs out to the Atlantic." width="964" height="766"></div><span class="scrawl plate1__scrawl" aria-hidden="true">the lawn runs to the edge ↓</span><div class="museum-label"><p class="label gold">Plate I</p><p class="ml-title">The lighthouse, the Mohegan Bluffs and the Atlantic, looking east, 2015</p><p class="ml-credit">HAER photograph · Library of Congress</p></div></section><section class="room" id="s1"><div class="room-head"><p class="label gold">Section I</p><h2>The Four Erosion Forces</h2><span class="ornament" aria-hidden="true"></span></div>
+<main><!-- HERO -->
+<section class="hero hero--ch2" id="ridgeTrack" aria-labelledby="h1">
+ <div class="hero-pin">
+  <div class="hero-sheet paper">
+    <div class="wrap">
+      <span class="hero-sun" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <p class="label">Chapter 2 of 6</p>
+      <h1 id="h1">What Wears It <mark class="hl-orange">Down</mark></h1>
+      <p class="lede">What forces are taking the bluff apart, and how?</p>
+      <div class="cta"><a class="btn btn--fill" href="#start">Start reading</a><button class="btn btn--line" type="button" data-open-chapters>All chapters</button></div>
+    </div>
+  </div>
+
+    <div class="parallax" id="ridge" aria-hidden="true">
+      <div class="parallax__layer parallax__layer__0" data-ridge="46,26,3"></div>
+      <div class="parallax__layer parallax__layer__1" data-ridge="105,40,5"></div>
+      <div class="parallax__layer parallax__layer__2" data-ridge="150,46,8"></div>
+      <div class="parallax__layer parallax__layer__3" data-ridge="198,48,11"></div>
+      <div class="parallax__layer parallax__layer__4" data-ridge="244,50,13"></div>
+      <div class="parallax__layer parallax__layer__5" data-ridge="290,46,17"></div>
+      <div class="parallax__layer parallax__layer__6">
+        <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-hero.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
+        <div class="lh lh--hero">
+          <span class="beam"></span>
+          <svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg>
+          <span class="lh__glow"></span>
+        </div>
+      </div>
+      <div class="parallax__cover"></div>
+      <svg class="rain" viewBox="0 0 1440 640" preserveAspectRatio="none" aria-hidden="true"><path d="M439,80l-9.1,28.4 M67,334l-7.6,23.9 M46,315l-6.0,18.6 M602,26l-6.2,19.5 M588,526l-6.4,20.0 M290,394l-10.6,33.2 M814,242l-10.8,33.6 M29,547l-7.2,22.6 M173,58l-7.3,22.9 M1168,99l-8.7,27.3 M906,226l-8.6,26.8 M53,19l-6.8,21.3 M967,262l-7.4,23.0 M827,279l-7.3,22.8 M1136,441l-7.0,21.9 M810,327l-10.2,32.0 M1040,170l-10.8,33.7 M135,256l-9.6,30.1 M185,303l-6.0,18.6 M949,485l-8.7,27.2 M1256,187l-9.3,29.1 M840,363l-8.1,25.3 M1203,603l-8.2,25.6 M943,20l-9.4,29.2 M918,635l-10.0,31.2 M381,235l-9.2,28.7 M-7,285l-6.6,20.7 M133,19l-9.7,30.3 M151,143l-7.8,24.3 M1250,33l-8.1,25.2 M773,563l-10.0,31.1 M1239,164l-7.9,24.6 M491,564l-10.7,33.3 M183,96l-6.9,21.7 M305,300l-8.8,27.4 M349,-17l-7.9,24.7 M506,354l-10.6,33.2 M982,320l-8.9,27.9 M961,16l-10.4,32.4 M1114,557l-9.8,30.8 M541,243l-6.3,19.7 M899,21l-6.1,19.1 M269,87l-7.5,23.4 M38,-20l-6.5,20.4 M110,220l-5.9,18.4 M1254,385l-6.5,20.4 M333,209l-7.6,23.8 M142,540l-10.8,33.9 M650,299l-6.2,19.4 M111,206l-7.1,22.2 M1187,87l-5.9,18.4 M1367,329l-6.5,20.3 M764,-2l-8.5,26.4 M1408,550l-9.3,29.1 M346,222l-6.6,20.7 M1102,332l-9.7,30.5 M448,127l-9.9,31.0 M1418,543l-9.9,30.9 M1171,468l-6.9,21.6 M726,215l-5.9,18.5 M1,164l-7.1,22.1 M985,611l-8.0,25.2 M1347,632l-10.6,33.3 M500,126l-6.9,21.6 M251,115l-9.0,28.0 M1292,535l-8.2,25.7 M926,508l-6.2,19.4 M938,580l-9.8,30.5 M1070,296l-6.7,20.9 M1128,199l-9.9,30.8 M1398,241l-7.8,24.4 M1361,458l-6.6,20.7 M148,80l-10.4,32.5 M1154,76l-10.0,31.2 M1411,414l-7.6,23.6 M772,66l-5.8,18.2 M1397,409l-8.5,26.4 M1342,266l-10.2,31.9 M1183,119l-7.0,22.0 M394,139l-8.8,27.4 M344,257l-6.4,20.1 M1307,213l-8.1,25.3 M823,577l-7.9,24.7 M1318,311l-8.5,26.5 M735,-8l-8.0,25.0 M231,-17l-9.9,30.8 M215,293l-9.5,29.6 M784,195l-8.4,26.3 M782,498l-6.3,19.7 M789,144l-7.2,22.4 M1103,315l-8.6,27.0 M1085,582l-8.0,25.1 M867,314l-8.4,26.2 M985,279l-8.5,26.5 M667,601l-9.3,29.2 M1257,602l-7.1,22.2 M788,603l-10.1,31.4 M163,60l-8.0,25.1 M67,139l-6.1,19.2 M951,497l-10.4,32.4 M189,453l-9.1,28.6 M172,563l-10.7,33.5 M285,609l-7.8,24.4 M681,633l-10.0,31.3 M199,265l-8.4,26.2 M462,109l-7.4,23.1 M1029,-7l-8.6,26.9 M612,-8l-7.5,23.3 M883,318l-6.1,19.0 M1418,500l-10.7,33.5 M115,155l-6.0,18.6 M1113,158l-6.4,20.1 M585,582l-10.0,31.1 M343,79l-10.5,32.7 M804,442l-6.2,19.4 M45,434l-7.9,24.8 M67,599l-9.0,28.2 M1146,35l-10.1,31.7 M59,549l-8.1,25.3 M462,345l-10.5,32.8 M356,65l-8.5,26.4 M313,52l-6.6,20.6 M35,113l-7.4,23.0 M411,481l-7.2,22.6 M700,97l-7.5,23.6 M-13,145l-5.8,18.2 M1045,344l-6.7,21.0 M663,597l-6.3,19.7 M1172,265l-8.3,25.9 M1195,239l-8.4,26.1 M978,628l-7.5,23.5 M1192,446l-9.0,28.2 M559,209l-6.0,18.9 M152,27l-9.6,29.9 M338,88l-6.2,19.4 M1205,555l-9.2,28.7 M377,140l-7.3,22.7 M640,84l-8.0,25.1 M350,615l-10.7,33.6 M770,141l-10.7,33.5 M418,215l-5.8,18.0 M525,293l-8.3,26.0 M257,313l-5.8,18.1 M351,39l-7.8,24.4 M22,-5l-7.3,22.9 M305,366l-8.5,26.5 M1071,414l-9.4,29.5 M1261,237l-7.4,23.2 M1417,79l-9.5,29.6 M912,9l-10.0,31.4 M1280,394l-9.5,29.7 M1162,72l-8.4,26.4 M706,531l-9.9,30.9 M1183,365l-10.3,32.3 M971,438l-6.9,21.7 M6,68l-7.6,23.8 M115,532l-8.6,26.9 M889,393l-9.2,28.9 M684,-18l-9.8,30.8 M1067,312l-8.5,26.6 M936,24l-9.5,29.8 M333,29l-7.1,22.2 M1039,115l-9.5,29.8 M1404,306l-7.7,24.1 M669,431l-9.7,30.3 M873,404l-6.2,19.2 M178,148l-9.6,29.9 M411,355l-5.8,18.2 M50,157l-9.2,28.8 M984,426l-7.2,22.7 M724,287l-8.1,25.5 M135,570l-6.8,21.2 M1408,598l-5.8,18.3 M639,521l-10.7,33.5 M625,157l-6.8,21.4 M1359,119l-8.7,27.3 M170,326l-10.6,33.2 M156,521l-8.4,26.1 M1273,444l-6.9,21.7 M1289,301l-5.9,18.4 M-35,305l-8.1,25.2 M407,73l-7.5,23.5 M428,535l-5.8,18.0 M1071,534l-6.4,19.9 M1331,451l-10.4,32.4 M389,226l-7.8,24.3 M1438,369l-7.6,23.8 M594,162l-6.0,18.8 M111,531l-7.2,22.6 M1345,145l-7.1,22.3 M716,105l-7.7,24.0 M1375,564l-9.9,31.0 M894,583l-10.6,33.1 M773,455l-6.0,18.8 M1044,278l-9.6,30.0 M914,169l-6.0,18.8 M1332,64l-8.2,25.6 M469,177l-9.5,29.8 M1405,152l-9.1,28.5 M405,348l-7.8,24.3 M208,87l-6.8,21.3 M1301,308l-6.9,21.5 M1301,638l-8.1,25.2 M167,107l-6.2,19.5 M466,40l-7.0,21.8 M342,356l-10.3,32.2 M1069,252l-7.9,24.6 M736,229l-7.5,23.4 M52,163l-10.7,33.5 M146,312l-9.0,28.1 M1237,123l-7.1,22.3 M328,244l-8.0,25.1 M1372,540l-10.2,32.0 M-8,1l-9.4,29.4 M1286,292l-8.8,27.4 M-40,238l-10.5,32.8 M1182,545l-10.7,33.6 M328,52l-6.6,20.5 M733,430l-10.6,33.1 M1028,407l-9.7,30.2 M637,344l-6.0,18.6 M1118,134l-10.5,32.7 M915,180l-6.4,20.0 M333,400l-9.3,29.2 M126,26l-8.4,26.4 M823,236l-6.9,21.6 M850,-13l-7.3,22.8 M642,613l-9.1,28.3 M1268,294l-7.0,21.8 M326,614l-9.4,29.3 M415,-6l-8.3,26.0 M958,257l-7.1,22.1 M948,591l-6.9,21.6 M10,203l-7.9,24.7 M970,111l-9.8,30.8 M1054,313l-6.8,21.3 M1395,186l-10.0,31.1 M302,126l-9.7,30.2 M397,608l-8.3,25.9 M237,127l-7.9,24.7 M945,606l-6.5,20.3 M542,121l-10.7,33.6 M170,14l-6.1,19.0 M542,573l-10.3,32.1 M1044,638l-10.5,32.9 M447,102l-10.6,33.0 M1065,1l-9.2,28.6 M520,227l-7.5,23.3 M211,-18l-7.2,22.5 M480,611l-6.4,20.0 M1387,117l-7.6,23.7 M1176,523l-8.0,24.9 M33,292l-7.7,24.0 M1321,107l-7.6,23.8 M1288,-0l-7.9,24.6 M1162,486l-6.0,18.7 M12,21l-10.5,32.7 M340,473l-10.4,32.4 M462,160l-10.7,33.3 M873,153l-9.4,29.5 M428,162l-5.8,18.1 M1078,585l-9.0,28.1 M1356,-4l-7.0,21.7 M663,611l-10.6,33.3 M532,146l-8.0,24.9 M690,593l-6.7,20.9 M1148,467l-10.0,31.2 M1104,381l-7.4,23.2 M433,219l-9.8,30.5 M77,110l-9.6,30.0 M326,23l-5.9,18.5 M778,195l-10.8,33.7 M1268,632l-7.1,22.2 M84,44l-8.3,26.0 M1010,275l-7.0,21.7 M577,389l-9.2,28.8 M1067,539l-9.2,28.6 M139,535l-7.3,22.7 M799,226l-9.5,29.8 M255,143l-7.0,21.9 M187,564l-8.7,27.3 M443,241l-10.8,33.9 M711,133l-9.9,30.9 M927,634l-6.3,19.6 M663,521l-10.1,31.4 M1313,7l-7.3,22.7 M136,105l-10.7,33.6 M823,594l-7.7,24.0 M1242,276l-7.1,22.2 M1111,604l-6.3,19.7 M842,389l-6.9,21.5 M506,73l-6.8,21.3 M337,376l-9.1,28.4 M261,-12l-7.4,23.2 M964,102l-7.4,23.0 M261,505l-8.6,26.8 M54,47l-7.8,24.3 M774,402l-6.2,19.5 M202,439l-7.9,24.6 M379,183l-10.6,33.3 M422,354l-7.6,23.7 M576,550l-10.9,33.9 M498,110l-9.5,29.6 M261,-16l-10.4,32.4 M587,521l-7.8,24.5 M1267,284l-6.6,20.6 M-18,344l-9.0,28.3 M1306,39l-8.9,28.0 M509,313l-6.5,20.3 M379,324l-10.5,32.8 M121,304l-9.9,30.9 M1391,110l-6.4,20.0 M1356,624l-8.2,25.7 M39,591l-7.7,24.2 M1298,389l-10.0,31.2 M197,499l-6.9,21.6 M559,539l-10.0,31.3 M231,124l-7.8,24.4 M726,233l-6.4,20.0 M326,458l-10.4,32.4 M21,351l-9.6,30.1 M16,533l-6.4,19.9 M847,343l-9.0,28.0 M413,257l-8.7,27.3 M590,415l-8.0,25.1 M609,-5l-8.9,27.9 M684,135l-9.7,30.2 M1114,282l-6.7,20.9 M660,51l-6.4,20.1 M597,41l-8.0,25.1 M715,7l-9.0,28.2 M82,464l-9.7,30.4 M717,16l-8.3,26.1 M519,608l-6.5,20.2 M1228,637l-9.5,29.7 M1166,108l-10.8,33.7 M688,611l-10.5,32.7 M204,500l-10.5,32.9 M57,212l-9.6,30.1 M195,572l-7.2,22.4 M1167,75l-8.3,26.0 M1321,117l-7.1,22.2 M709,191l-5.9,18.6 M230,86l-10.6,33.0 M966,571l-6.6,20.7 M1122,56l-8.5,26.5 M902,217l-10.2,32.0 M782,363l-10.3,32.1 M115,635l-9.0,28.1 M543,506l-7.1,22.2 M1426,361l-7.6,23.8 M1092,272l-6.7,20.8 M1061,12l-10.0,31.1 M335,402l-10.8,33.7 M827,418l-7.4,23.0 M-37,2l-6.5,20.4 M872,265l-8.4,26.2 M1285,67l-6.9,21.6 M927,-5l-5.8,18.0 M485,50l-7.6,23.7 M292,365l-8.8,27.4 M262,392l-8.2,25.6 M159,598l-7.0,21.9 M181,43l-9.0,28.2 M1250,496l-7.8,24.4 M351,-12l-9.1,28.3 M792,211l-9.1,28.3 M617,599l-9.5,29.7 M328,576l-6.0,18.7 M747,248l-7.0,21.8 M46,494l-5.8,18.2 M775,601l-6.5,20.3 M255,381l-8.4,26.1 M910,517l-6.7,20.8 M418,178l-6.0,18.8 M1276,497l-9.4,29.4 M-31,537l-9.6,29.9 M649,470l-8.1,25.2 M294,49l-6.9,21.7 M17,201l-9.6,30.0 M989,538l-9.4,29.4 M354,345l-8.0,25.0 M1127,325l-7.1,22.2 M910,617l-6.9,21.5 M1262,-10l-7.1,22.2 M309,471l-10.6,33.1 M1064,196l-10.3,32.1 M446,138l-10.4,32.5 M893,437l-9.2,28.6 M1409,290l-10.1,31.4 M992,546l-8.0,25.0 M1032,356l-7.3,22.9 M274,391l-6.2,19.2 M1308,75l-5.9,18.4 M118,593l-7.5,23.5 M170,-1l-6.0,18.7 M985,398l-9.3,29.2 M1050,23l-8.8,27.4 M498,520l-10.0,31.1 M1279,24l-10.2,31.9 M1313,603l-6.3,19.7 M264,54l-5.9,18.6 M1215,516l-9.0,28.1 M1181,397l-7.2,22.6 M108,45l-9.6,30.1 M263,191l-7.9,24.8 M-9,149l-7.2,22.5 M1019,223l-7.4,23.1 M1387,312l-10.1,31.6 M875,0l-7.9,24.6 M606,490l-7.5,23.5 M1003,335l-6.9,21.5 M1236,40l-10.0,31.1 M212,-19l-6.8,21.2 M1088,625l-5.8,18.1 M686,304l-9.8,30.7 M233,306l-7.5,23.6 M1191,152l-10.6,33.1 M380,122l-9.3,29.2 M698,53l-9.0,28.2" stroke="hsl(220 8% 38% / .5)" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+      <div class="note-sheet paper" id="term">
+        <p class="note-sheet__head">Field notes · four forces</p>
+        <p class="ln"><span class="yr">1</span>rain on the face</p>
+        <p class="ln"><span class="yr">2</span>runoff from above</p>
+        <p class="ln"><span class="yr">3</span><mark class="hl-cyan">springs</mark> from the layers</p>
+        <p class="ln"><span class="yr">4</span><mark class="hl-orange">waves</mark> at the base</p>
+        <p class="ln ln--pencil"><span class="scrawl">slow waves, sudden storms.</span></p>
+      </div>
+    </div>
+ </div>
+</section>
+<!-- /HERO -->
+<section class="plate1 plate1--tall" id="start" aria-label="Plate I"><div class="sheet paper plate1__sheet"><img src="../images/ch2-station-58.jpg" alt="The lighthouse and keeper’s house at the left of a wide, level lawn that runs out to the Atlantic." width="964" height="766"></div><span class="scrawl plate1__scrawl" aria-hidden="true">the lawn runs to the edge ↓</span><div class="museum-label"><p class="label gold">Plate I</p><p class="ml-title">The lighthouse, the Mohegan Bluffs and the Atlantic, looking east, 2015</p><p class="ml-credit">HAER photograph · Library of Congress</p></div></section><section class="room" id="s1"><div class="room-head"><p class="label gold">Section I</p><h2>The Four Erosion Forces</h2><span class="ornament" aria-hidden="true"></span></div>
   <p class="intro">A geological report by LeMessurier Associates of Cambridge, Massachusetts (1985) names <mark data-split class="hl-yellow">four forces</mark> at work on the bluff. The resilience plan works through them in order, from the top of the bluff down to the sea.</p>
   <figure class="sheet paper vitrine"><svg viewBox="0 0 1100 440" width="100%" role="img" aria-label="Illustrative cross-section showing where the four erosion forces work: rain on the bare face, runoff spilling over the top edge, seepage breaking out where the layers meet the face, and waves at the base." xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fc"><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z"/></clipPath></defs><rect width="1100" height="440" fill="#fffdf6"/><rect x="690" y="384" width="410" height="56" fill="#c4dde9"/><g clip-path="url(#fc)"><rect width="1100" height="248" fill="#f4e1a6"/><rect y="248" width="1100" height="440" fill="#7d7466"/></g><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z" fill="none" stroke="#100f0f" stroke-width="2"/><path d="M0,110 L560,110" stroke="#5f7055" stroke-width="6"/><path d="M610,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M632,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M654,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M676,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M698,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M720,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M742,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M764,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M786,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M300,104 C420,100 520,102 566,112 C592,118 606,140 612,168" stroke="#2f86b0" stroke-width="3.4" fill="none" stroke-dasharray="16 8" stroke-linecap="round"/><path d="M120,236 L652,236" stroke="#2f86b0" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/><path d="M662,238 q14,6 16,24" stroke="#2f86b0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1060,392 C1000,384 940,400 880,392 C840,386 800,398 770,390" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9"/><path d="M1040,406 C1000,398 940,414 880,406 C840,400 800,412 770,404" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M1020,420 C1000,412 940,428 880,420 C840,414 800,426 770,418" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.5"/><circle cx="700" cy="150" r="17" fill="#b1392f"/><text x="700" y="156" font-family="Source Serif 4" font-size="17" font-weight="800" fill="#fffcf0" text-anchor="middle">1</text><text x="730" y="146" font-family="Source Serif 4" font-size="18" font-weight="700" fill="#100f0f" text-anchor="start">Rain</text><text x="730" y="166" font-family="Source Serif 4" font-size="14" font-weight="400" fill="#100f0f" text-anchor="start">hits the bare face</text><circle cx="500" cy="76" r="17" fill="#b1392f"/><text x="500" y="82" font-family="Source Serif 4" font-size="17" font-weight="800" fill="#fffcf0" text-anchor="middle">2</text><text x="300" y="50" font-family="Source Serif 4" font-size="18" font-weight="700" fill="#100f0f" text-anchor="start">Runoff</text><text x="300" y="70" font-family="Source Serif 4" font-size="14" font-weight="400" fill="#100f0f" text-anchor="start">pours over the edge</text><circle cx="360" cy="236" r="17" fill="#b1392f"/><text x="360" y="242" font-family="Source Serif 4" font-size="17" font-weight="800" fill="#fffcf0" text-anchor="middle">3</text><text x="120" y="288" font-family="Source Serif 4" font-size="18" font-weight="700" fill="#fffcf0" text-anchor="start">Seepage</text><text x="120" y="308" font-family="Source Serif 4" font-size="14" font-weight="400" fill="#fffcf0" text-anchor="start">springs burst from the cliff</text><circle cx="860" cy="362" r="17" fill="#b1392f"/><text x="860" y="368" font-family="Source Serif 4" font-size="17" font-weight="800" fill="#fffcf0" text-anchor="middle">4</text><text x="890" y="330" font-family="Source Serif 4" font-size="18" font-weight="700" fill="#100f0f" text-anchor="start">Waves</text><text x="890" y="350" font-family="Source Serif 4" font-size="14" font-weight="400" fill="#100f0f" text-anchor="start">eat the base</text><text x="24" y="70" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#6f6e69" text-anchor="start" letter-spacing="1.2">TOP OF THE BLUFF</text></svg><figcaption class="label">Figure 1 · where each force works, an illustrative cross-section</figcaption></figure>
   <div class="listing paper"><div class="listing-head"><span class="label">LeMessurier Associates, 1985 → LTR p. 31</span><span class="label">Top of the bluff to the sea</span></div>
@@ -117,9 +227,158 @@ header.top,.cmenu,.cm-scrim{display:none!important}
     <p class="label">Next chapter</p>
     <h2>III. A Century of <mark data-split class="hl-yellow">Retreat</mark></h2>
     <p>Previous: I. How the Bluff Formed.</p>
-    <div class="cta center"><a class="btn btn--line" href="#prev">← Chapter 01</a><a class="btn btn--glow" href="#chapter-3">Chapter 03 <span aria-hidden="true">→</span></a></div>
+    <div class="cta center"><a class="btn btn--line" href="chapter-1.html">← Chapter 01</a><a class="btn btn--glow" href="index.html">Chapter 03 <span aria-hidden="true">→</span></a></div>
   </div></section>
 </main>
 <footer class="foot"><span>The Moving Bluff · A coastal erosion story<br>for the Block Island Southeast Lighthouse.</span>
 <span class="r">Sources: BISE Long-term Resilience Plan v3 &amp; Cyclical Maintenance Plan (AECOM, 2026)<br>HAER RI,5-NESH,1-, Library of Congress</span></footer>
+
+<!-- PHONE-CH -->
+</div><!-- /desk -->
+<div class="phone" aria-label="Chapter 2, phone version">
+  <header class="ph-head"><span class="brand">THE MOVING BLUFF</span><button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg></button></header>
+  <div class="ph-progress" aria-hidden="true"><span></span></div>
+  <div class="ph-menu paper" id="ph-menu" hidden><p class="label">Sections</p><nav class="ph-menu-list" aria-label="Sections"></nav></div>
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Chapter 2 sections" data-chapter="Chapter 2" data-groups='[["0", "Cover", "cover"], ["I", "Four Forces", "four forces"], ["II", "Slow Versus Sudden", "slow versus sudden"], ["—", "Rain & Groundwater", "rain and groundwater"], ["III", "Bigger Bursts", "bigger bursts"], ["—", "Waves & the Sea", "waves and the sea"], ["IV", "Climate Changes", "projected changes"], ["§", "Sources", "bibliography"]]'>
+    <section class="screen s-cover cover--ch2" data-name="cover">
+      <p class="label">Chapter 2 of 6</p>
+      <h1 class="ph-title">What Wears It <mark class="hl-orange">Down</mark></h1>
+      <p class="ph-body">What forces are taking the bluff apart, and how?</p>
+      <button type="button" class="btn btn--fill ph-begin" data-goto="1">Swipe to begin →</button>
+      <div class="ph-bluff" aria-hidden="true"><svg class="rain" viewBox="0 0 390 310" preserveAspectRatio="none" aria-hidden="true"><path d="M155,165l-10.5,32.8 M160,148l-8.8,27.4 M39,149l-9.0,28.1 M301,11l-7.3,22.9 M-1,247l-9.3,29.1 M-22,304l-10.7,33.4 M241,183l-6.6,20.5 M-34,154l-6.1,19.0 M42,60l-5.9,18.5 M159,125l-10.1,31.5 M183,191l-8.3,26.0 M245,131l-7.2,22.5 M389,309l-10.1,31.4 M264,84l-6.9,21.7 M84,3l-9.7,30.3 M132,259l-7.7,24.2 M372,260l-5.8,18.0 M50,280l-8.2,25.5 M382,111l-6.1,19.2 M231,237l-7.1,22.3 M-3,90l-10.7,33.4 M286,19l-7.0,21.9 M3,-0l-9.8,30.8 M36,165l-8.1,25.2 M42,222l-6.4,20.1 M237,18l-7.9,24.7 M52,69l-10.7,33.5 M305,80l-10.3,32.2 M51,110l-10.1,31.7 M236,13l-10.8,33.8 M52,65l-9.7,30.4 M101,78l-6.1,19.2 M-1,172l-7.0,21.9 M219,103l-8.1,25.3 M372,140l-8.7,27.2 M333,40l-6.5,20.5 M351,250l-7.0,22.0 M42,224l-10.6,33.0 M45,294l-10.3,32.1 M220,119l-6.3,19.7 M-23,298l-7.0,21.8 M263,65l-10.0,31.2 M216,77l-6.7,20.8 M270,3l-6.9,21.7 M201,261l-8.9,27.8 M80,283l-6.8,21.3 M-33,69l-8.0,25.1 M-14,38l-7.6,23.9 M206,23l-7.6,23.8 M343,304l-9.1,28.5 M257,173l-6.5,20.2 M-25,-14l-10.4,32.6 M261,298l-5.9,18.3 M234,139l-9.5,29.7 M97,310l-6.1,19.2 M195,223l-10.4,32.4 M277,212l-9.8,30.7 M353,96l-9.3,29.0 M347,267l-7.9,24.7 M300,265l-8.7,27.2 M229,106l-8.7,27.3 M222,6l-9.0,28.2 M387,270l-9.5,29.7 M127,223l-8.7,27.3 M149,257l-6.2,19.3 M283,-10l-8.8,27.6 M167,56l-9.3,29.2 M174,183l-10.5,32.7 M70,-16l-7.3,22.8 M252,47l-6.6,20.7 M349,198l-8.0,25.1 M343,88l-9.2,28.7 M45,122l-9.9,30.9 M353,270l-7.7,24.2 M211,84l-6.5,20.2 M173,256l-10.1,31.6 M266,294l-7.2,22.4 M33,129l-7.2,22.4 M52,117l-9.0,28.0 M172,84l-10.1,31.4 M382,129l-6.1,19.2 M-26,268l-6.0,18.7 M265,168l-7.3,22.9 M300,-14l-6.5,20.2 M156,-12l-10.0,31.3 M62,26l-6.0,18.8 M231,127l-9.0,28.1 M242,246l-10.7,33.3 M254,46l-8.2,25.6 M37,-16l-8.2,25.6" stroke="hsl(220 8% 40% / .55)" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg>
+        <span class="hero-sun"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="ph-stratum" data-ridge="60,26,3" style="--i:0"></div><div class="ph-stratum" data-ridge="120,40,5" style="--i:1"></div><div class="ph-stratum" data-ridge="165,46,8" style="--i:2"></div><div class="ph-stratum" data-ridge="210,48,11" style="--i:3"></div><div class="ph-stratum" data-ridge="255,50,13" style="--i:4"></div><div class="ph-stratum" data-ridge="300,46,17" style="--i:5"></div>
+        <svg class="ph-ground" viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-ph.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
+        <div class="lh lh--ph"><span class="beam"></span><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg><span class="lh__glow"></span></div>
+      </div>
+    </section>
+
+    <section class="screen" data-name="from the archive">
+      <p class="label">From the archive</p>
+      <div class="print paper print--photo" style="--r:-.8deg"><img src="../images/ch2-station-58.jpg" alt="The lighthouse and keeper’s house at the left of a wide, level lawn that runs out to the Atlantic." width="964" height="766" loading="lazy"><span class="scrawl">the lawn runs to the edge</span></div>
+      <p class="label gold sm">Plate I · the lighthouse, the Mohegan Bluffs and the Atlantic, looking east, 2015 · HAER, LOC</p>
+    </section>
+
+    <section class="screen" data-name="four forces">
+<div class="room-head room-head--ph"><p class="label gold">Section I</p><h2>The Four Erosion Forces</h2><span class="ornament" aria-hidden="true"></span></div>
+      <p class="ph-body sm">A geological report by LeMessurier Associates of Cambridge, Massachusetts (1985) names <mark data-split class="hl-yellow">four forces</mark> at work on the bluff. The resilience plan works through them in order, from the top of the bluff down to the sea.</p>
+      <figure class="sheet paper vitrine vitrine--ph" style="--r:-.3deg"><svg viewBox="280 10 820 430" width="100%" role="img" aria-label="Illustrative cross-section showing where the four erosion forces work: rain on the bare face, runoff spilling over the top edge, seepage breaking out where the layers meet the face, and waves at the base." xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fc"><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z"/></clipPath></defs><rect width="1100" height="440" fill="#fffdf6"/><rect x="690" y="384" width="410" height="56" fill="#c4dde9"/><g clip-path="url(#fc)"><rect width="1100" height="248" fill="#f4e1a6"/><rect y="248" width="1100" height="440" fill="#7d7466"/></g><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z" fill="none" stroke="#100f0f" stroke-width="2"/><path d="M0,110 L560,110" stroke="#5f7055" stroke-width="6"/><path d="M610,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M632,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M654,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M676,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M698,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M720,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M742,20 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M764,34 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M786,48 l-12,40" stroke="#2f86b0" stroke-width="2.4" stroke-linecap="round"/><path d="M300,104 C420,100 520,102 566,112 C592,118 606,140 612,168" stroke="#2f86b0" stroke-width="3.4" fill="none" stroke-dasharray="16 8" stroke-linecap="round"/><path d="M120,236 L652,236" stroke="#2f86b0" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/><path d="M662,238 q14,6 16,24" stroke="#2f86b0" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1060,392 C1000,384 940,400 880,392 C840,386 800,398 770,390" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9"/><path d="M1040,406 C1000,398 940,414 880,406 C840,400 800,412 770,404" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M1020,420 C1000,412 940,428 880,420 C840,414 800,426 770,418" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.5"/><circle cx="700" cy="150" r="34" fill="#b1392f"/><text x="700" y="162" font-family="JetBrains Mono" font-size="34" font-weight="700" fill="#fffcf0" text-anchor="middle">1</text><circle cx="500" cy="76" r="34" fill="#b1392f"/><text x="500" y="88" font-family="JetBrains Mono" font-size="34" font-weight="700" fill="#fffcf0" text-anchor="middle">2</text><circle cx="360" cy="236" r="34" fill="#b1392f"/><text x="360" y="248" font-family="JetBrains Mono" font-size="34" font-weight="700" fill="#fffcf0" text-anchor="middle">3</text><circle cx="860" cy="362" r="34" fill="#b1392f"/><text x="860" y="374" font-family="JetBrains Mono" font-size="34" font-weight="700" fill="#fffcf0" text-anchor="middle">4</text></svg>
+        <figcaption class="label sm">Figure 1 · where each force works, an illustrative cross-section</figcaption></figure>
+    </section>
+
+    <section class="screen s-paper2" data-name="rain and runoff">
+      <p class="label">Force by force · 1 and 2</p>
+      <ol class="ph-cards"><li class="paper" style="--r:-.5deg"><div class="fh"><span class="n">1</span><h3>Rain hits the face</h3></div><p>Raindrops strike the bare face of the bluff, knocking loose sand and gravel and washing it downhill.</p><dl><dt>How fast</dt><dd>A little at a time, every storm</dd><dt>On site</dt><dd>Fresh grooves and loose sand at the foot of the face</dd></dl></li><li class="paper" style="--r:.4deg"><div class="fh"><span class="n">2</span><h3>Runoff pours over the edge</h3></div><p>Water that lands on the ground above sheets toward the cliff and spills over the top, cutting gullies into the face.</p><dl><dt>How fast</dt><dd>Worst when heavy rain falls fast</dd><dt>On site</dt><dd>Gullies cut down from the top edge</dd></dl></li></ol>
+    </section>
+
+    <section class="screen s-paper2" data-name="seepage and waves">
+      <p class="label">Force by force · 3 and 4</p>
+      <ol class="ph-cards"><li class="paper" style="--r:-.3deg"><div class="fh"><span class="n">3</span><h3>Springs burst from the cliff</h3></div><p>Groundwater soaks down through the loose upper layers and breaks out of the cliff face as springs, washing material out from inside.</p><dl><dt>How fast</dt><dd>Worse after wet winters and springs</dd><dt>On site</dt><dd>Dark, wet patches where the layers meet</dd></dl></li><li class="paper" style="--r:.5deg"><div class="fh"><span class="n">4</span><h3>Waves eat the base</h3></div><p>Waves pound the base of the bluff and carry away what falls. Undercut from below, the cliff above eventually comes down.</p><dl><dt>How fast</dt><dd>Slow and steady, until a big storm does it all at once</dd><dt>On site</dt><dd>A steep, freshly cut toe at the base of the bluff</dd></dl></li></ol>
+    </section>
+
+    <section class="screen s-paper2" data-name="one at a time">
+      <div class="sheet paper ph-sheet" style="--r:.4deg"><div class="note"><span class="who">Note · one at a time</span><q>Stopping one force is not enough. A measure that controls surface runoff still leaves waves eroding the bluff from below.</q><cite>Long-term Resilience Plan (AECOM, 2026), p. 31</cite></div></div>
+      <p class="src">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 22, 31, citing LeMessurier Associates 1985 and CRMC 2001; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
+    </section>
+
+    <section class="screen s-dark" data-name="statement">
+      <span class="ornament ornament--light" aria-hidden="true"></span>
+      <p class="inscription__text ph-ins">Slow and steady, then <mark data-split class="hl-yellow">all at once</mark>.</p>
+      <span class="ornament ornament--light" aria-hidden="true"></span>
+      <p class="label gold2 center">Waves wear the base every day · storm surge strikes in bursts</p>
+    </section>
+
+    <section class="screen" data-name="slow versus sudden">
+<div class="room-head room-head--ph"><p class="label gold">Section II</p><h2>Slow Versus Sudden</h2><span class="ornament" aria-hidden="true"></span></div>
+      <div class="ph-notes"><div class="note paper" style="--r:-.4deg"><span class="who">Slow</span><h3>Wave action</h3><p>Wave action gradually erodes and reshapes the coastline at a relatively constant rate. It plays the most direct and frequent role in coastal erosion, and changes in tidal range and rising sea levels let waves reach farther.</p></div><div class="note paper" style="--r:.4deg"><span class="who">Sudden</span><h3>Storm surge</h3><p>Storm surge is episodic and intense, causing sudden and potentially large-scale erosion during extreme weather.</p></div></div>
+    </section>
+
+    <section class="screen" data-name="wave height">
+      <p class="label">Waves, not sea level</p>
+      <p class="ph-body sm">Research has also found that <mark data-split class="hl-cyan">wave height matters significantly more than sea level rise</mark> when determining future rates of coastal bluff erosion. Coastal erosion is the gradual movement of the coastline inland due to ocean waves and currents. Wind, waves, and longshore currents carry sediment along the coast or out to sea.</p>
+      <p class="ph-body sm">The lighthouse stands <mark data-split class="hl-green">approximately 157 feet above sea level</mark>, beyond the direct reach of storm surge. Instead, surge and rising sea levels damage the bluff by attacking its base.</p>
+    </section>
+
+    <section class="screen" data-name="the cliff edge">
+      <div class="print paper print--tall" style="--r:-.8deg"><img src="../images/ch2-sheet2-1988.jpg" alt="HAER drawing sheet: a map of Block Island with Southeast Light marked, a regional location map, and the 1988 site plan of the light station along the Mohegan Bluffs." width="682" height="1024" loading="lazy"><span class="scrawl">the island, the site, the edge</span></div>
+      <p class="label gold sm">Plate II · site and cliff edge, showing erosion · HAER sheet 2 of 12, 1988 · LOC</p>
+      <p class="src">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 3, 14, 22, 24, citing Jacobs 2025, Hackney et al. 2015 and Pang et al. 2023.</p>
+    </section>
+
+    <section class="screen s-paper2" data-name="rain and groundwater">
+      <p class="label">The trends</p>
+      <h2 class="ph-h">Rain &amp; Groundwater</h2>
+      <p class="ph-body sm soft">Block Island receives approximately 39–42 inches of precipitation annually, slightly below Rhode Island’s statewide average of 45 inches. July is the driest month at about 2.6 inches; March and December are the wettest at 4.5–5.5 inches. Autumn and winter bring more storms, including nor’easters.</p>
+      <div class="figures figures--ph"><div class="fig"><b><mark class="hl-cyan">16%</mark></b><span>more rain and snow a year in Rhode Island since 1950</span></div><div class="fig"><b><mark class="hl-cyan">2×</mark></b><span>as many 2-inch, 24-hour rainstorms since the mid-20th century</span></div><div class="fig"><b><mark class="hl-cyan">60%</mark></b><span>more extreme precipitation events in the Northeast since 1958</span></div><div class="fig"><b><mark data-split class="hl-cyan">4–6 in</mark></b><span>more precipitation a year projected by mid-century</span></div></div>
+    </section>
+
+    <section class="screen" data-name="bigger bursts">
+<div class="room-head room-head--ph"><p class="label gold">Section III</p><h2>Wetter, in Bigger Bursts</h2><span class="ornament" aria-hidden="true"></span></div>
+      <p class="ph-body sm">The greatest increases are expected in winter and spring. Under high emissions, winter precipitation could rise by 10–15%. Storms producing more than 3 inches of rain in 24 hours are also expected to become more frequent, raising the risk of accelerated bluff erosion when heavy rain comes with storm surge.</p>
+      <p class="ph-body sm">Wetter winters and springs allow more groundwater to soak into the bluff, destabilizing slopes and increasing the likelihood of <mark data-split class="hl-orange">block slump events</mark>. Summer droughts followed by intense thunderstorms can also produce rapid surface runoff.</p>
+    </section>
+
+    <section class="screen" data-name="drainage">
+      <p class="label">Where the water starts</p>
+      <p class="ph-body sm">Drainage around the lighthouse matters too. Water should flow away from the structure without creating concentrated runoff that could affect foundations, surrounding ground levels, or the bluff itself.</p>
+      <div class="print paper print--photo" style="--r:-.8deg"><img src="../images/ch2-station-55.jpg" alt="The brick keeper’s house and lantern beside a gravel lot and utility pole, with the ocean on the horizon." width="966" height="774" loading="lazy"><span class="scrawl">where the water starts</span></div>
+      <p class="label gold sm">Plate III · the land above the bluff, looking southeast, 2015 · HAER, LOC</p>
+      <p class="src">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 20, 21, 23, citing USGCRP 2023; Cyclical Maintenance Plan (AECOM, 2026), p. 23.</p>
+    </section>
+
+    <section class="screen s-paper2" data-name="waves and the sea">
+      <p class="label">The trends</p>
+      <h2 class="ph-h">Waves &amp; the Sea</h2>
+      <p class="ph-body sm soft">Rising seas will accelerate bluff erosion and increase the frequency of block slump events along the Mohegan Bluffs, where loose glacial sediments are especially vulnerable to wave action and groundwater saturation.</p>
+      <ol class="ph-cards"><li class="paper" style="--r:-.5deg"><h3>10+ in</h3><p>of sea-level rise along coastal Rhode Island since 1930, faster than the global average.</p></li><li class="paper" style="--r:.4deg"><h3>+10–12 in</h3><p>projected by 2050.</p></li></ol>
+    </section>
+
+    <section class="screen s-paper2" data-name="by 2100">
+      <p class="label">Higher seas, stronger storms</p>
+      <ol class="ph-cards"><li class="paper" style="--r:-.3deg"><h3>+1–4 ft</h3><p>by 2100 under higher emissions, with more block slump events along the bluffs.</p></li><li class="paper" style="--r:.5deg"><h3>6–8 ft</h3><p>of storm surge possible as hurricanes intensify. Nor’easters bring 20–30 mph winds, gusts over 50.</p></li><li class="paper" style="--r:-.4deg"><h3>Ice</h3><p>Less snow, but more freezing rain and ice storms as winters hover near freezing.</p></li></ol>
+      <p class="src">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 21, 24, 25; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
+    </section>
+
+    <section class="screen" data-name="projected changes">
+<div class="room-head room-head--ph"><p class="label gold">Section IV</p><h2>Projected Climate Changes</h2><span class="ornament" aria-hidden="true"></span></div>
+      <p class="ph-body sm">How precipitation and temperature could change across Washington County, which includes Block Island, at different levels of global warming.</p>
+      <div class="sheet paper ph-table"><div class="lv"><span class="label sm">Washington County</span><span class="label sm">Global warming</span></div>
+        <div class="hd"><span>1.5 °C</span><span>2 °C</span><span>3 °C</span><span>5 °C</span></div><div class="row"><p class="ind">Change in annual precipitation (in)</p><div class="vals"><span>4.8</span><span>5.9</span><span>9.1</span><span><mark class="hl-orange">14</mark></span></div></div><div class="row"><p class="ind">Change in days with extreme precipitation</p><div class="vals"><span>14</span><span>16</span><span>48</span><span><mark class="hl-orange">71</mark></span></div></div><div class="row"><p class="ind">Change in precipitation on wettest day (in)</p><div class="vals"><span>5.4</span><span>6.4</span><span>13</span><span><mark class="hl-orange">21</mark></span></div></div><div class="row"><p class="ind">Change in average annual temperature (°F)</p><div class="vals"><span>2.1</span><span>3.4</span><span>5.8</span><span><mark class="hl-orange">7.4</mark></span></div></div><div class="row"><p class="ind">Change in days below 32 °F</p><div class="vals"><span>−16</span><span>−25</span><span>−42</span><span><mark class="hl-orange">−54</mark></span></div></div></div>
+      <p class="src">Selected rows from Long-term Resilience Plan (AECOM, 2026), Table 4, p. 24; source USGCRP 2023 (NCA5). Columns are global warming levels.</p>
+    </section>
+
+    <section class="screen" data-name="bibliography">
+<div class="room-head room-head--ph"><p class="label gold">Sources</p><h2>Bibliography</h2><span class="ornament" aria-hidden="true"></span></div>
+      <ol class="bib bib--ph"><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li>LeMessurier Associates, 1985; CRMC 2001; Jacobs 2025; Hackney et al. 2015; Pang et al. 2023; USGCRP 2023 (NCA5), as cited in the <i>LTR</i>.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li></ol>
+    </section>
+
+    <section class="screen s-sea" data-name="next chapter">
+      <div class="sea sea--ph" aria-hidden="true">
+        <div class="sea__sky"></div>
+        <span class="moon"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="sea__layer w0" data-depth="30" data-swell="6,40,0" style="--h:1;--t:220s;--b:15s;--bob:2px"></div>
+        <div class="sea__layer w1" data-depth="50" data-swell="10,50,1.3" style="--h:.77;--t:170s;--b:13.5s;--bob:3px"></div>
+        <div class="sea__layer w2" data-depth="70" data-swell="20,60,2.1" style="--h:.57;--t:130s;--b:12s;--bob:4px"></div>
+        <div class="sea__layer w3" data-depth="90" data-swell="40,70,.7" style="--h:.39;--t:100s;--b:10.5s;--bob:5px"></div>
+        <div class="head" data-depth="100"><svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><image href="art/rock.webp" x="0" y="0" width="600" height="200" preserveAspectRatio="none"/></svg><div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div></div>
+        <div class="sea__layer w4" data-depth="110" data-swell="50,80,2.6" style="--h:.2;--t:75s;--b:9s;--bob:6px"></div>
+      </div>
+      <div class="close__copy close__copy--ph">
+        <p class="label">Next chapter</p>
+        <h2>III. A Century of <mark class="hl-yellow">Retreat</mark></h2>
+        <p>Previous: I. How the Bluff Formed.</p>
+        <div class="cta center"><a class="btn btn--line" href="chapter-1.html">← Chapter 01</a><a class="btn btn--glow" href="index.html">Chapter 03 <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </div>
+  <nav class="ph-bar" aria-label="Sections">
+    <button type="button" class="ph-arrow" aria-label="Previous section">←</button>
+    <button type="button" class="ph-where" aria-expanded="false" aria-controls="ph-menu" aria-haspopup="true"><span class="ph-name" aria-live="polite">Chapter 2 · cover</span><span class="ph-count">section 1 of 18</span></button>
+    <button type="button" class="ph-arrow next" aria-label="Next section">→</button>
+  </nav>
+</div>
+<!-- /PHONE-CH -->
+
+<script>document.querySelectorAll('[data-open-chapters]').forEach((b) => b.addEventListener('click', () => { const m = [...document.querySelectorAll('.cm-btn')].find((x) => x.offsetParent); if (m) m.click(); }));</script>
+<script src="unslop.js"></script>
 <script src="app.js" defer></script></body></html>

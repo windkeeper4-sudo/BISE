@@ -11,8 +11,8 @@ P = dict(bg='#fffdf6', sand='#f4e1a6', sandDot='#c9a65a', till='#7d7466', tillDo
          ink='#100f0f', onbg='#100f0f', lab='#fffcf0', muted='#6f6e69', accent='#b1392f', accent2='#5f7055', bgOn='#fffcf0',
          seaLab='#46443f', font='Source Serif 4', mono='JetBrains Mono')  # same palette as build_v3.py
 
-R = '/home/claude/BISE/Var3'
-IDX = open(f'{R}/u-index.html').read()
+R = '/home/claude/bise/Var3'
+IDX = open(f'{R}/index.html').read()
 HEAD = re.search(r'  <header class="ph-head">.*?</header>\n', IDX, re.S).group(0)
 BLUFF = re.search(r'      <div class="ph-bluff" aria-hidden="true">.*?\n      </div>\n', IDX, re.S).group(0)
 SEA = re.search(r'      <div class="sea sea--ph" aria-hidden="true">.*?\n      </div>\n', IDX, re.S).group(0)
@@ -58,6 +58,9 @@ CSS = """<style id="phone-ch">
   .scrawl.ph-scrawl { font-size: 1.6rem; line-height: 1.1; align-self: center; text-align: center; }
 }
 </style>"""
+
+
+from hero_v3 import RAIN_PH
 
 
 def mk(s, col='green'):
@@ -106,12 +109,15 @@ def scr(name, body, cls=''):
     return f'\n    <section class="screen{(" " + cls) if cls else ""}" data-name="{name}">\n{body}\n    </section>\n'
 
 
-def cover(n, t1, t2, q):
+def cover(n, t1, t2, q, col='green'):
+    bluff = BLUFF.rstrip()
+    if n == 2:  # midday squall: rain over the strata (see hero_v3.py)
+        bluff = bluff.replace('<div class="ph-bluff" aria-hidden="true">', '<div class="ph-bluff" aria-hidden="true">' + RAIN_PH, 1)
     return scr('cover', f"""      <p class="label">Chapter {n} of 6</p>
-      <h1 class="ph-title">{t1} {mk(t2)}</h1>
+      <h1 class="ph-title">{t1} {mk(t2, col)}</h1>
       <p class="ph-body">{q}</p>
       <button type="button" class="btn btn--fill ph-begin" data-goto="1">Swipe to begin →</button>
-{BLUFF.rstrip()}""", 's-cover')
+{bluff}""", f's-cover cover--ch{n}')
 
 
 def plate(src, w, h, alt, scrawl, cap, cls, r='-.8deg'):
@@ -130,13 +136,13 @@ def bib(c):
     return scr('bibliography', head_block('Sources', 'Bibliography', '') + '\n      <ol class="bib bib--ph">' + ''.join(f'<li>{s}</li>' for s in c['sources']) + '</ol>')
 
 
-def nxt(roman, t1, t2, prev, back, fwd, fwd_n):
+def nxt(roman, t1, t2, prev, back, fwd, fwd_n, back_href='#prev', fwd_href=None):
     return scr('next chapter', SEA.rstrip() + f"""
       <div class="close__copy close__copy--ph">
         <p class="label">Next chapter</p>
         <h2>{roman}. {t1} {mk(t2, 'yellow')}</h2>
         <p>{prev}</p>
-        <div class="cta center"><a class="btn btn--line" href="#prev">{back}</a><a class="btn btn--glow" href="#chapter-{fwd_n}">{fwd} <span aria-hidden="true">→</span></a></div>
+        <div class="cta center"><a class="btn btn--line" href="{back_href}">{back}</a><a class="btn btn--glow" href="{fwd_href or f'#chapter-{fwd_n}'}">{fwd} <span aria-hidden="true">→</span></a></div>
       </div>""", 's-sea')
 
 
@@ -149,7 +155,7 @@ def ch1(c):
     figs = ''.join(f'<div class="fig"><b>{mk(a)}</b><span>{b.replace("<br>", " ")}</span></div>' for a, b in c['stats'])
     m, st = c['made'], c['site']
     steps = ''.join(f'<li class="paper" style="--r:{r}"><span class="label sm">{a}</span><h3>{b}</h3><p>{t}</p></li>' for (a, b, t), r in zip(c['facts'], ('-.6deg', '.5deg', '-.35deg', '.6deg')))
-    s = [cover(1, 'How the Bluff', 'Formed', c['q']),
+    s = [cover(1, 'How the Bluff', 'Formed', c['q'], 'yellow'),
          scr('from the archive', '      <p class="label">From the archive</p>\n' + plate(im['bluffs'][0], 511, 736, im['bluffs'][3], 'the bluffs, 1882', 'Plate I · Mohegan Bluffs and the new light-house, 1882 · Livermore 1881 · HAER, LOC', 'print--tall')),
          scr('how the island formed', head_block('Section I', 'How the Island Formed', '') + f"""
       <div class="sheet paper ph-sheet" style="--r:-.4deg">
@@ -189,7 +195,7 @@ def ch1(c):
 {plate(im['survey'][0], 978, 735, im['survey'][3], '1872 · the first survey of the site', 'Preliminary survey of the site, 1872 · HAER, LOC', 'print--plan', '-1deg')}""", 's-paper2'),
          scr('around the light', f'      <ol class="ph-cards tight">{steps}</ol>\n      <p class="src">{c["site_src"]}</p>', 's-paper2'),
          bib(c),
-         nxt('II', 'What Wears', 'It Down', 'Previous: Home.', '← Home', 'Chapter 02', 2)]
+         nxt('II', 'What Wears', 'It Down', 'Previous: Home.', '← Home', 'Chapter 02', 2, fwd_href='chapter-2.html')]
     groups = [['0', 'Cover', 'cover'], ['I', 'The Island', 'how the island formed'], ['II', 'What It’s Made Of', 'what it is made of'],
               ['III', 'Site and Height', 'site and height'], ['—', 'The Lie of the Land', 'lie of the land'], ['§', 'Sources', 'bibliography']]
     return s, groups
@@ -210,7 +216,7 @@ def ch2(c):
     rr = ('-.5deg', '.4deg', '-.3deg', '.5deg', '-.4deg')
     sc = lambda a, b: ''.join(f'<li class="paper" style="--r:{rr[k]}"><h3>{x}</h3><p>{t}</p></li>' for k, (x, t) in enumerate(sea_steps[a:b], a))
     rows = ''.join(f'<div class="row"><p class="ind">{a}</p><div class="vals">' + ''.join(f'<span>{mk(v, "orange") if k == 3 else v}</span>' for k, v in enumerate(vals)) + '</div></div>' for a, vals in c['table'])
-    s = [cover(2, 'What Wears', 'It Down', c['q']),
+    s = [cover(2, 'What Wears It', 'Down', c['q'], 'orange'),
          scr('from the archive', '      <p class="label">From the archive</p>\n' + plate(im['lawn'][0], 964, 766, im['lawn'][3], 'the lawn runs to the edge', 'Plate I · the lighthouse, the Mohegan Bluffs and the Atlantic, looking east, 2015 · HAER, LOC', 'print--photo')),
          scr('four forces', head_block('Section I', 'The Four Erosion Forces', '') + f"""
       <p class="ph-body sm">{c['four_intro'].replace('four forces', mk('four forces', 'yellow'))}</p>
@@ -249,7 +255,7 @@ def ch2(c):
         <div class="hd">{''.join(f'<span>{x}</span>' for x in c['table_cols'])}</div>{rows}</div>
       <p class="src">{c['table_src']}</p>"""),
          bib(c),
-         nxt('III', 'A Century of', 'Retreat', 'Previous: I. How the Bluff Formed.', '← Chapter 01', 'Chapter 03', 3)]
+         nxt('III', 'A Century of', 'Retreat', 'Previous: I. How the Bluff Formed.', '← Chapter 01', 'Chapter 03', 3, back_href='chapter-1.html', fwd_href='index.html')]
     groups = [['0', 'Cover', 'cover'], ['I', 'Four Forces', 'four forces'], ['II', 'Slow Versus Sudden', 'slow versus sudden'],
               ['—', 'Rain & Groundwater', 'rain and groundwater'], ['III', 'Bigger Bursts', 'bigger bursts'], ['—', 'Waves & the Sea', 'waves and the sea'],
               ['IV', 'Climate Changes', 'projected changes'], ['§', 'Sources', 'bibliography']]
@@ -257,7 +263,7 @@ def ch2(c):
 
 
 for c, fn in ((C1, ch1), (C2, ch2)):
-    path = f'{R}/u-chapter-{c["n"]}.html'
+    path = f'{R}/chapter-{c["n"]}.html'
     html = open(path).read()
     html = re.sub(r'\n?<!-- PHONE-CH -->.*?<!-- /PHONE-CH -->\n?', '\n', html, flags=re.S)
     html = re.sub(r'<style id="phone-ch">.*?</style>', '', html, flags=re.S)

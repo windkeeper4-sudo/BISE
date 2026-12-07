@@ -1,4 +1,5 @@
-"""Var3 (Footnote): Chapter 1 and 2 desktop pages on Var3/styles.css + app.js (marks, sea). Hero comes from Figma.
+"""Var3 (Footnote): Chapter 1 and 2 desktop pages. NOTE: since Dec 6 the live Var3 chapter pages are the unslop versions with phone screens and real links; re-running this overwrites them with the plain desktop build (then rerun phone_v3.py and re-add unslop.css/js and the links).
+Originally: on Var3/styles.css + app.js (marks, sea). Hero comes from Figma.
 usage: python3 build_v3.py"""
 import re
 from content import C1, C2
