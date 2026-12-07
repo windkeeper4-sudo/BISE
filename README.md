@@ -35,4 +35,5 @@ Fonts (Space Grotesk, Inter, JetBrains Mono, Atkinson Hyperlegible) load from Go
 ## Layout of the site
 
 - `/` shows a 404 page. Each design variant lives in its own folder: `Var1` (A2 "Solstice"), `Var2` (Dd), `Var3` (Fd; the earlier Bd version was removed).
+- `Var3/index.html` is the Var3 home page (from Figma "Home — Desktop · Var3 · Unslop" and its phone storyboard); its chapters are `chapter-1.html`, `chapter-2.html` and `chapter-3.html`. "The Moving Bluff" in the top left of every Var3 page links back to the home page.
 - `images/` is shared by every variant (referenced as `../images/`).
