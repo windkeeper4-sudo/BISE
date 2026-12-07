@@ -246,7 +246,7 @@
       if (!reduce) { $$('.sea', s).forEach((sea) => settle(sea, 0)); }
     });
     // the sections list: one entry per section of the page, each opening at its first screen
-    const GROUPS = [['0', 'Cover', 'cover'], ['I', 'The Numbers', 'headline numbers'], ['II', 'Measured Retreat', 'measured retreat'], ['III', 'The Edge', 'survey by survey'], ['IV', 'Later Studies', 'later studies'], ['§', 'Sources', 'bibliography']]
+    const GROUPS = (track.dataset.groups ? JSON.parse(track.dataset.groups) : [['0', 'Cover', 'cover'], ['I', 'The Numbers', 'headline numbers'], ['II', 'Measured Retreat', 'measured retreat'], ['III', 'The Edge', 'survey by survey'], ['IV', 'Later Studies', 'later studies'], ['§', 'Sources', 'bibliography']])
       .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
     const groupBtns = GROUPS.map((g) => {
       const b = document.createElement('button'); b.type = 'button'; if (g.n === '§') b.className = 'pm-src'; else b.setAttribute('aria-label', `Section ${g.n}, ${g.t}`);
@@ -278,7 +278,7 @@
     const settleArrive = () => { clearTimeout(arriveT); arriveT = setTimeout(() => { if (idx !== arrived) { arrived = idx; arrive(screens[idx]); } }, 180); };
     const show = (i) => {
       if (i === idx) return; idx = i; arrived = -1;
-      nameEl.textContent = `Chapter 3 · ${screens[i].dataset.name}`; countEl.textContent = `section ${i + 1} of ${total}`;
+      nameEl.textContent = `${track.dataset.chapter || 'Chapter 3'} · ${screens[i].dataset.name}`; countEl.textContent = `section ${i + 1} of ${total}`;
       bar.style.width = `${((i + 1) / total) * 100}%`; prev.disabled = i === 0; next.disabled = i === total - 1;
       const pb = $('.ph-bluff'); if (pb && pb._lamp && !screens[i].classList.contains('s-cover')) pb._lamp.show(false);
       screens.forEach((el, j) => { el.toggleAttribute('inert', j !== i); el.classList.toggle('is-active', j === i); });

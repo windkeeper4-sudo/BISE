@@ -1,0 +1,15 @@
+/* Var3 polish pass (Dec 6, v2). Loaded after styles.css on the u-*.html copies only.
+   v1 stripped the field-sheet character (marks, tilts, grain, pencil notes, museum type) and was rejected.
+   v2 keeps all of that and fixes only real problems. */
+
+/* contrast: the faint grey (#b7b5ac, ~1.9:1 on paper) becomes the secondary grey */
+.label.faint, .src, .src.center { color: var(--ink-2); }
+
+/* the yellow glow ring on the closing button is a web-template touch; a plain paper shadow instead */
+.btn--glow { box-shadow: 0 10px 24px -14px rgba(16, 15, 15, .5); }
+.btn--glow:hover { box-shadow: 0 12px 28px -14px rgba(16, 15, 15, .55); }
+
+/* one vertical rhythm for every section band */
+.room { padding-top: 96px; padding-bottom: 112px; }
+.rates, .chrono { padding-top: 96px; padding-bottom: 112px; }
+.inscription { padding-top: 96px; padding-bottom: 96px; }

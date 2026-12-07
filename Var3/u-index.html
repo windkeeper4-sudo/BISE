@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A century of retreat · The Moving Bluff (Var3)</title>
+<meta name="description" content="Chapter 3 of The Moving Bluff: how far the bluff at the Block Island Southeast Lighthouse retreated between 1875 and the 1990s, and how fast.">
+<meta name="theme-color" content="#fffcf0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=JetBrains+Mono:wght@400;500;700&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="unslop.css">
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".08" numOctaves="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="5" stitchTiles="stitch" result="noise"/><feDiffuseLighting in="noise" lighting-color="white" surfaceScale="3"><feDistantLight azimuth="30" elevation="60"/></feDiffuseLighting></filter>
+    <filter id="crayon"><feTurbulence type="fractalNoise" baseFrequency="0.9" stitchTiles="stitch" result="noise" seed="0"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/><feComposite in="rough" in2="SourceGraphic" operator="in"/></filter>
+    <path id="tower" d="M30,300 L38,90 L62,90 L70,300 Z M31,80 L69,80 L69,90 L31,90 Z M40,50 L42,50 L42,80 L40,80 Z M58,50 L60,50 L60,80 L58,80 Z M35,51 L50,30 L65,51 Z M49,18 L51,18 L51,31 L49,31 Z"/>
+    <path id="rock" d="M0,200 L0,74 L22,70 L48,62 L70,63 L96,52 L118,46 L132,41 L300,40 L318,47 L336,52 L352,64 L372,70 L390,86 L412,98 L436,118 L458,126 L482,144 L510,156 L540,172 L572,184 L600,192 L600,200 Z"/>
+    <symbol id="lighthouse" viewBox="0 0 100 300"><rect class="lh__glass" x="42" y="50" width="16" height="30"/><image href="art/lighthouse.webp" x="0" y="0" width="100" height="300" preserveAspectRatio="none"/></symbol>
+  </defs>
+</svg>
+
+<!-- chapter menu: shared by desktop and phone -->
+<div class="cm-scrim" data-cm-close hidden></div>
+<aside class="cmenu paper" id="cmenu" aria-label="Chapters" inert>
+  <span class="cm-rings" aria-hidden="true"></span>
+  <div class="cm-top"><p class="label">Contents</p></div>
+  <nav aria-label="Chapters"><ol class="cm-list">
+      <li><a href="#chapter-1"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
+      <li><a href="#chapter-2"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span></a></li>
+      <li><a href="#top" aria-current="page"><span class="cm-n">03</span><span class="cm-t"><mark class="hl-yellow">Chapter 3</mark></span><span class="cm-here scrawl">you are here</span></a></li>
+      <li><a href="#chapter-4"><span class="cm-n">04</span><span class="cm-t">Chapter 4</span></a></li>
+      <li><a href="#chapter-5"><span class="cm-n">05</span><span class="cm-t">Chapter 5</span></a></li>
+      <li><a href="#chapter-6"><span class="cm-n">06</span><span class="cm-t">Chapter 6</span></a></li>
+      <li class="cm-src"><a href="#sources"><span class="cm-n">§</span><span class="cm-t">Sources</span></a></li>
+  </ol></nav>
+  <p class="cm-foot scrawl">a century of retreat</p>
+</aside>
+
+<!-- =================== DESKTOP / TABLET =================== -->
+<div class="desk">
+<header class="top" id="top">
+  <div class="wide">
+    <a class="brand" href="#top">THE MOVING BLUFF</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#numbers">I. Numbers</a><a href="#retreat">II. Retreat</a><a href="#surveys">III. Surveys</a><a href="#studies">IV. Studies</a><a href="#sources">Bibliography</a>
+    </nav>
+    <a class="btn btn--line" href="#chapter-4">Chapter 04 →</a>
+      <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg>
+      </button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="ridgeTrack" aria-labelledby="h1">
+ <div class="hero-pin">
+  <div class="hero-sheet paper">
+    <div class="wrap">
+      <span class="hero-sun" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <p class="label">Chapter 3 of 6 · A century of retreat</p>
+      <h1 id="h1">A Century of <mark class="hl-green">Retreat</mark></h1>
+      <p class="lede">How far has the edge moved, and how fast? In 1875 the lighthouse stood more than <mark data-split class="hl-yellow">300 feet</mark> from the edge of the bluff. By the 1990s, it was <mark class="hl-green">55.</mark></p>
+      <div class="cta"><a class="btn btn--fill" href="#numbers">Start with the numbers</a><a class="btn btn--line" href="#surveys">See the survey plans</a></div>
+    </div>
+  </div>
+
+    <div class="parallax" id="ridge" aria-hidden="true">
+      <div class="parallax__layer parallax__layer__0" data-ridge="46,26,3"></div>
+      <div class="parallax__layer parallax__layer__1" data-ridge="105,40,5"></div>
+      <div class="parallax__layer parallax__layer__2" data-ridge="150,46,8"></div>
+      <div class="parallax__layer parallax__layer__3" data-ridge="198,48,11"></div>
+      <div class="parallax__layer parallax__layer__4" data-ridge="244,50,13"></div>
+      <div class="parallax__layer parallax__layer__5" data-ridge="290,46,17"></div>
+      <div class="parallax__layer parallax__layer__6">
+        <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-hero.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
+        <div class="lh lh--hero">
+          <span class="beam"></span>
+          <svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg>
+          <span class="lh__glow"></span>
+        </div>
+      </div>
+      <div class="parallax__cover"></div>
+      <div class="note-sheet paper" id="term">
+        <p class="note-sheet__head">Survey notes · distance to the edge</p>
+        <p class="ln"><span class="yr">1875</span><mark class="hl-green" data-split>300+ ft</mark> to the edge</p>
+        <p class="ln"><span class="yr">1983</span><mark class="hl-green" data-split>75–80 ft</mark></p>
+        <p class="ln"><span class="yr">1990s</span><mark class="hl-green" data-split>55 ft</mark></p>
+        <p class="ln"><span class="yr">1909–50</span><mark class="hl-orange" data-split>3.2 ft a year</mark></p>
+        <p class="ln"><span class="yr">average</span><mark class="hl-yellow" data-split>2.3 ft a year</mark></p>
+        <p class="ln"><span class="yr">1993</span>rolled 360 ft back, in three legs</p>
+        <p class="ln ln--pencil"><span class="scrawl">the light moved. the edge keeps coming.</span></p>
+      </div>
+    </div>
+ </div>
+</section>
+
+<section class="plate1" aria-label="Plate I">
+  <div class="sheet paper plate1__sheet"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial photograph, 1962: the light station and outbuildings above the eroding bluff edge." width="782" height="792"></div>
+  <span class="scrawl plate1__scrawl" aria-hidden="true">the station, 1962 ↓</span>
+  <div class="museum-label"><p class="label gold">Plate I</p><p class="ml-title">Aerial view of the light station and the bluff, 1962</p><p class="ml-credit">U.S. Coast Guard photograph · HAER RI,5-NESH,1- · Library of Congress</p></div>
+</section>
+
+<section class="room" id="numbers" aria-labelledby="h-num">
+  <div class="room-head"><p class="label gold">Section I</p><h2 id="h-num">The Headline Numbers</h2><span class="ornament" aria-hidden="true"></span></div>
+  <div class="sheet paper marked">
+    <div class="sheet-head"><span class="label">Light station · 1875 to the 1990s</span></div>
+    <p class="marked__p">When the lighthouse was built in 1875, it stood <mark data-split class="hl-green">more than 300 feet</mark> from the edge of the bluff. Over the next century, <mark data-split class="hl-green">nearly 250 feet</mark> of that ground was lost to erosion. By 1983, only <mark data-split class="hl-green">about 75 to 80 feet</mark> remained. By the 1990s, the buildings were just <mark data-split class="hl-green">55 feet</mark> from the edge.</p>
+    <p class="marked__aside">The U.S. Coast Guard had been monitoring the bluff since the 1950s.</p>
+    <div class="note"><span class="who">Note · 55 feet</span><q>Distance from the light station to the edge of the bluff in the 1990s.</q><cite>BISE Cyclical Maintenance Plan (AECOM, 2026), pp. 8, 11</cite></div>
+  </div>
+  <div class="figures">
+    <div class="fig"><b><mark data-split class="hl-green">300+ ft</mark></b><span>to the edge, 1875</span></div>
+    <div class="fig"><b><mark data-split class="hl-green">75–80 ft</mark></b><span>left by 1983</span></div>
+    <div class="fig"><b><mark data-split class="hl-green">55 ft</mark></b><span>left by the 1990s</span></div>
+    <div class="fig"><b><mark data-split class="hl-green">262 ft</mark></b><span>of bluff lost, 1875–1988</span></div>
+  </div>
+  <figure class="sheet paper ruler-sheet">
+    <div class="ruler" data-ruler="desktop" role="img" aria-label="Scale drawing: the lighthouse stood more than 300 feet from the edge in 1875, 75 to 80 feet in 1983, and 55 feet in the 1990s. Nearly 250 feet were lost to erosion."></div>
+    <figcaption class="label">Figure 1 · distance from the lighthouse to the edge, drawn to scale</figcaption>
+  </figure>
+  <p class="src center">Sources: BISE Cyclical Maintenance Plan, pp. 8, 11; Long-term Resilience Plan, p. 5 (AECOM, 2026). 262 ft: NPS 1988, at the property’s southwest corner.</p>
+  <div class="plates">
+    <figure class="plate"><div class="print paper" style="--r:-1.2deg"><img src="../images/haer-24-bluffs-c1890.jpg" alt="Stereo photograph, about 1890: the light station at the top of the steep, gullied Mohegan Bluffs." width="1096" height="668" loading="lazy"><span class="scrawl">the bluffs, from the east</span></div>
+      <figcaption class="museum-label"><p class="label gold">Plate II</p><p class="ml-title">The light and the Mohegan Bluffs, looking east, ca. 1890</p><p class="ml-credit">Stereograph half · HAER, Library of Congress</p></figcaption></figure>
+    <figure class="plate"><div class="print paper" style="--r:.9deg"><img src="../images/haer-25-fence-c1890.jpg" alt="Stereo photograph, about 1890: the keeper’s house and lighthouse tower behind a white picket fence." width="1096" height="668" loading="lazy"><span class="scrawl">keeper’s house &amp; tower</span></div>
+      <figcaption class="museum-label"><p class="label gold">Plate III</p><p class="ml-title">The light station, looking northwest, ca. 1890</p><p class="ml-credit">Mansfield Collection; copy in HAER, Library of Congress</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="inscription" aria-label="Statement">
+  <span class="ornament ornament--light" aria-hidden="true"></span>
+  <p class="inscription__text">Over <mark data-split class="hl-yellow">two feet</mark> lost every year, on average.</p>
+  <span class="ornament ornament--light" aria-hidden="true"></span>
+  <p class="label gold2">Across the full 113-year period, 1875–1988</p>
+</section>
+
+<section class="room" id="retreat" aria-labelledby="h-ret">
+  <div class="room-head"><p class="label gold">Section II</p><h2 id="h-ret">Measured Retreat, 1875–1988</h2><span class="ornament" aria-hidden="true"></span></div>
+  <p class="intro">A 1988 National Park Service map measured how far the edge moved between four surveys. <mark data-split class="hl-orange">The middle period, 1909 to 1950,</mark> ran almost twice as fast as the others.</p>
+  <div class="listing paper">
+    <div class="listing-head"><span class="label">NPS survey map, 1988 → Table 3</span><span class="label">Southwest corner of the property</span></div>
+    <table class="ledger">
+      <thead><tr><th>Interval</th><th>Years</th><th>Retreat</th><th>Rate per year</th><th aria-hidden="true"></th></tr></thead>
+      <tbody>
+        <tr><td>1875–1909</td><td>34</td><td><mark data-split class="hl-green">66 ft (20 m)</mark></td><td><mark data-split class="hl-yellow">1.9 ft (0.6 m)</mark></td><td></td></tr>
+        <tr><td>1909–1950</td><td>41</td><td><mark data-split class="hl-green">131 ft (40 m)</mark></td><td><mark data-split class="hl-orange">3.2 ft (1.0 m)</mark></td><td><span class="scrawl">← nearly twice as fast</span></td></tr>
+        <tr><td>1950–1988</td><td>38</td><td><mark data-split class="hl-green">66 ft (20 m)</mark></td><td><mark data-split class="hl-yellow">1.7 ft (0.5 m)</mark></td><td></td></tr>
+        <tr class="total"><td>1875–1988</td><td>113</td><td>262 ft (80 m)</td><td>2.3 ft (0.7 m)</td><td><span class="scrawl">← the whole period</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src center">Measured off the southwest corner of the lighthouse property, so totals differ slightly from distances measured at the lighthouse itself. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>
+</section>
+
+<section class="rates" aria-labelledby="h-rates">
+  <div class="rates__in">
+    <p class="label">The rates</p>
+    <h2 id="h-rates">Erosion is episodic, not steady.</h2>
+    <p class="rates__p">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
+    <ol class="bars" data-bars>
+      <li><span class="label ink">1875–1909</span><span class="stroke" style="--w:59.4;--c:var(--hl-yellow);--d:0ms"></span><b>1.9 ft a year</b></li>
+      <li><span class="label ink">1909–1950</span><span class="stroke" style="--w:100;--c:var(--hl-orange);--d:240ms"></span><b>3.2 ft a year</b></li>
+      <li><span class="label ink">1950–1988</span><span class="stroke" style="--w:53.1;--c:var(--hl-yellow);--d:80ms"></span><b>1.7 ft a year</b></li>
+      <li><span class="label ink">average</span><span class="stroke" style="--w:71.9;--c:var(--hl-green);--d:160ms"></span><b>2.3 ft a year</b></li>
+    </ol>
+  </div>
+</section>
+
+<section class="room" id="surveys" aria-labelledby="h-sur">
+  <div class="room-head"><p class="label gold">Section III</p><h2 id="h-sur">The Edge, Survey by Survey</h2><span class="ornament" aria-hidden="true"></span></div>
+  <p class="intro">In 1988, the Historic American Engineering Record drew the light station as it stood in 1875, 1909, 1950 and 1988. Step through the four plans and watch the bluff edge close in on the lighthouse.</p>
+  <div class="sheet paper vitrine"><div class="stepper" data-stepper></div></div>
+  <p class="label center faint">Plates IV–VIII · site plans, 1875–1988 · HAER RI,5-NESH,1-, sheet 3 of 12, 1988 · Library of Congress</p>
+  <span class="scrawl center-scrawl">↑ the thin lines below the bluff are the earlier edges</span>
+</section>
+
+<section class="chrono" aria-labelledby="h-chr">
+  <div class="chrono__in">
+    <p class="label">How it happened</p>
+    <h2 id="h-chr">A Chronology</h2>
+    <p class="chrono__p">Key moments in the life of the lighthouse, from construction to the move.</p>
+    <div class="chrono__prints">
+      <div class="print paper print--sm" style="--r:-1.4deg"><img src="../images/haer-25-fence-c1890.jpg" alt="The keeper’s house and lighthouse tower, about 1890." width="1096" height="668" loading="lazy"><span class="scrawl">1875 · ca. 1890 print</span></div>
+      <div class="print paper print--sm" style="--r:1.1deg"><img src="../images/aerial-1951.jpg" alt="U.S. Coast Guard aerial photograph, 1951: the lighthouse, keeper’s house and radio towers, with the bluff edge at upper left." width="900" height="662" loading="lazy"><span class="scrawl">1951 · Coast Guard aerial</span></div>
+    </div>
+    <ol class="steps">
+      <li class="step paper" style="--r:-.6deg"><h3>1875</h3><p>The lighthouse is built, more than 300 feet from the edge of the bluff.</p></li>
+      <li class="step paper" style="--r:.5deg"><h3>1950s</h3><p>The U.S. Coast Guard begins monitoring the bluff.</p></li>
+      <li class="step paper" style="--r:-.35deg"><h3>1983</h3><p>Only about 75 to 80 feet of land remain.</p></li>
+      <li class="step paper" style="--r:.6deg"><h3 class="gold">1990s</h3><p>The buildings are just 55 feet from the edge.</p></li>
+      <li class="step paper" style="--r:-.4deg"><h3>1993</h3><p>The lighthouse is rolled 360 feet back from the edge, in three legs.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="room" id="studies" aria-labelledby="h-stu">
+  <div class="room-head"><p class="label gold">Section IV</p><h2 id="h-stu">What Later Studies Found</h2><span class="ornament" aria-hidden="true"></span></div>
+  <div class="cols">
+    <p>Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University. His research found the bluff retreating <mark data-split class="hl-cyan">about 0.75 feet a year</mark> on average between 1886 and 2018, with the rate more than doubling to <mark data-split class="hl-cyan">1.6 feet a year</mark> between 2011 and 2018.</p>
+    <p>Along the southeast coast, average retreat over that period was <mark data-split class="hl-cyan">more than 90 feet,</mark> and over 300 feet in places. Shoreline-change studies of the island’s southeast corner record <mark data-split class="hl-cyan">0.1 to 1.4 feet a year,</mark> with some of the highest rates close to the lighthouse. Erosion is often slow, <mark data-split class="hl-yellow">about 0.6 feet</mark> (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
+  </div>
+  <p class="src center">Sources: BISE Long-term Resilience Plan (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, Oakley 2022 and Oakley 2023.</p>
+  <aside class="note note--big"><span class="who">A note on the numbers</span><h3>Why the rates don’t agree</h3><p>The reports quote erosion rates from 0.1 to 3.2 feet a year. They come from different periods, different stretches of the bluff, and different methods, from historical maps to shoreline-change analysis. Long-term averages make erosion look gradual, but they smooth out the big collapses. Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate. So the answer depends on which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p><cite>Source: BISE Long-term Resilience Plan (AECOM, 2026), p. 22</cite></aside>
+  <div class="faq">
+    <p class="label">Visitor questions</p>
+    <details class="paper" style="--r:-.4deg" open><summary>Why don’t the rates agree?<span class="tick" aria-hidden="true">+</span></summary><p>The reports quote erosion rates from 0.1 to 3.2 feet a year. They come from different periods, different stretches of the bluff, and different methods, from historical maps to shoreline-change analysis.</p></details>
+    <details class="paper" style="--r:.5deg"><summary>Isn’t erosion slow?<span class="tick" aria-hidden="true">+</span></summary><p>Often, about 0.6 feet a year on average. But long-term averages smooth out the big collapses. Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate.</p></details>
+    <details class="paper" style="--r:-.25deg"><summary>Where were these measured?<span class="tick" aria-hidden="true">+</span></summary><p>The 262 feet was measured off the southwest corner of the lighthouse property, so totals differ slightly from distances measured at the lighthouse itself.</p></details>
+  </div>
+</section>
+
+<section class="room room--bib" id="sources" aria-labelledby="h-bib">
+  <div class="room-head"><p class="label gold">Sources</p><h2 id="h-bib">Bibliography</h2><span class="ornament" aria-hidden="true"></span></div>
+  <ol class="bib">
+    <li>AECOM. <i>Block Island Southeast Lighthouse (BISE) Long-term Resilience Plan</i>, Version 3. Prepared for South Fork Wind, July 21, 2026.</li>
+    <li>AECOM. <i>BISE Cyclical Maintenance Plan</i> (draft). Prepared for South Fork Wind, June 4, 2026.</li>
+    <li>Historic American Engineering Record. <i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Library of Congress Prints and Photographs Division. Photographs; site plans, sheet 3 of 12 (1988).</li>
+    <li>National Park Service. Bluff-retreat map, 1988. As reproduced in the <i>Long-term Resilience Plan</i>, Figure 9 and Table 3.</li>
+    <li>Oakley, Bryan A., et al. 2017; Oakley 2022; Oakley 2023. As cited in the <i>Long-term Resilience Plan</i>.</li>
+  </ol>
+</section>
+
+<section class="close" id="next" aria-labelledby="h-next">
+  <div class="sea" aria-hidden="true">
+    <div class="sea__sky"></div>
+    <span class="moon"><i></i><i></i><i></i><i></i><i></i></span>
+    <div class="sea__layer w0" data-depth="40" data-swell="6,90,0" style="--h:1;--t:220s;--b:15s;--bob:2px"></div>
+    <div class="sea__layer w1" data-depth="70" data-swell="13,110,1.3" style="--h:.77;--t:170s;--b:13.5s;--bob:3px"></div>
+    <div class="sea__layer w2" data-depth="100" data-swell="25,130,2.1" style="--h:.57;--t:130s;--b:12s;--bob:4px"></div>
+    <svg class="glint" viewBox="0 0 200 200" preserveAspectRatio="none"></svg>
+    <div class="sea__layer w3" data-depth="130" data-swell="50,150,.7" style="--h:.39;--t:100s;--b:10.5s;--bob:5px"></div>
+    <div class="head" data-depth="150">
+      <svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><image href="art/rock.webp" x="0" y="0" width="600" height="200" preserveAspectRatio="none"/></svg>
+      <div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div>
+    </div>
+    <div class="sea__layer w4" data-depth="170" data-swell="62,170,2.6" style="--h:.2;--t:75s;--b:9s;--bob:6px"></div>
+  </div>
+  <div class="close__copy">
+    <p class="label">Next chapter</p>
+    <h2 id="h-next">IV. When the Cliff <mark data-split class="hl-yellow">Lets Go</mark></h2>
+    <p>Previous: II. What Wears It Down.</p>
+    <div class="cta center"><a class="btn btn--line" href="#chapter-2">← Chapter 02</a><a class="btn btn--glow" href="#chapter-4">Chapter 04 <span aria-hidden="true">→</span></a></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <span>The Moving Bluff · A coastal erosion story<br>for the Block Island Southeast Lighthouse.</span>
+  <span class="r">Sources: BISE Long-term Resilience Plan v3 &amp; Cyclical Maintenance Plan (AECOM, 2026)<br>HAER RI,5-NESH,1-, Library of Congress · NPS 1988 · Oakley et al.</span>
+</footer>
+</div>
+
+<!-- =================== PHONE: one screen per swipe =================== -->
+<div class="phone" aria-label="Chapter 3, phone version">
+  <header class="ph-head"><span class="brand">THE MOVING BLUFF</span><button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><rect class="ic-card" x="4.5" y="6.5" width="23" height="21" rx="1"/><rect class="ic-tape" x="11" y="3.5" width="10" height="5" rx=".6"/><path class="ic-hl" d="M8.5 14.6h11"/><path class="ic-ln" d="M8.5 15h15M8.5 19.5h15M8.5 24h9"/><path class="ic-mg" d="M7 9v17"/></g><g class="ic-x"><path d="M9 9l14 14M23 9L9 23"/></g></svg></button></header>
+  <div class="ph-progress" aria-hidden="true"><span></span></div>
+  <div class="ph-menu paper" id="ph-menu" hidden><p class="label">Sections</p><nav class="ph-menu-list" aria-label="Sections"></nav></div>
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Chapter 3 sections">
+
+    <section class="screen s-cover" data-name="cover">
+      <p class="label">Chapter 3 of 6 · A century of retreat</p>
+      <h1 class="ph-title">A Century of <mark class="hl-green">Retreat</mark></h1>
+      <p class="ph-body">How far has the edge moved, and how fast? In 1875 the lighthouse stood more than <mark data-split class="hl-yellow">300 feet</mark> from the edge of the bluff. By the 1990s, it was <mark class="hl-green">55.</mark></p>
+      <button type="button" class="btn btn--fill ph-begin" data-goto="1">Swipe to begin →</button>
+      <div class="ph-bluff" aria-hidden="true">
+        <span class="hero-sun"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="ph-stratum" data-ridge="60,26,3" style="--i:0"></div><div class="ph-stratum" data-ridge="120,40,5" style="--i:1"></div><div class="ph-stratum" data-ridge="165,46,8" style="--i:2"></div><div class="ph-stratum" data-ridge="210,48,11" style="--i:3"></div><div class="ph-stratum" data-ridge="255,50,13" style="--i:4"></div><div class="ph-stratum" data-ridge="300,46,17" style="--i:5"></div>
+        <svg class="ph-ground" viewBox="0 0 1440 400" preserveAspectRatio="none"><image href="art/ground-ph.webp" x="0" y="0" width="1440" height="400" preserveAspectRatio="none"/></svg>
+        <div class="lh lh--ph"><span class="beam"></span><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg><span class="lh__glow"></span></div>
+      </div>
+    </section>
+
+    <section class="screen s-paper2" data-name="survey notes">
+      <p class="label">Survey notes</p>
+      <h2 class="ph-h">Distance to the edge, survey by survey</h2>
+      <div class="note-sheet paper note-sheet--ph">
+        <p class="ln"><span class="yr">1875</span><mark class="hl-green" data-split>300+ ft</mark> to the edge</p>
+        <p class="ln"><span class="yr">1983</span><mark class="hl-green" data-split>75–80 ft</mark></p>
+        <p class="ln"><span class="yr">1990s</span><mark class="hl-green" data-split>55 ft</mark></p>
+        <p class="ln"><span class="yr">1909–50</span><mark class="hl-orange" data-split>3.2 ft a year</mark></p>
+        <p class="ln"><span class="yr">average</span><mark class="hl-yellow" data-split>2.3 ft a year</mark></p>
+        <p class="ln"><span class="yr">1993</span>rolled 360 ft back, in three legs</p>
+        <p class="ln ln--pencil"><span class="scrawl">the light moved. the edge keeps coming.</span></p>
+      </div>
+    </section>
+
+    <section class="screen" data-name="headline numbers">
+      <div class="room-head room-head--ph"><p class="label gold">Section I</p><h2>The Headline Numbers</h2><span class="ornament" aria-hidden="true"></span></div>
+      <div class="sheet paper ph-sheet" style="--r:-.4deg">
+        <p class="label sm">Light station · 1875 to the 1990s</p>
+        <p class="ph-body">When the lighthouse was built in 1875, it stood <mark data-split class="hl-green">more than 300 feet</mark> from the edge of the bluff. Over the next century, <mark data-split class="hl-green">nearly 250 feet</mark> of that ground was lost to erosion. By 1983, only <mark data-split class="hl-green">about 75 to 80 feet</mark> remained. By the 1990s, the buildings were just <mark data-split class="hl-green">55 feet</mark> from the edge.</p>
+        <div class="note"><span class="who">Note · 55 feet</span><q>Distance from the light station to the edge of the bluff in the 1990s.</q><cite>BISE Cyclical Maintenance Plan, pp. 8, 11</cite></div>
+      </div>
+      <p class="ph-small">The U.S. Coast Guard had been monitoring the bluff since the 1950s.</p>
+    </section>
+
+    <section class="screen" data-name="distance to the edge">
+      <p class="label">Distance to the edge</p>
+      <div class="figures figures--ph">
+        <div class="fig"><b><mark data-split class="hl-green">300+ ft</mark></b><span>to the edge, 1875</span></div>
+        <div class="fig"><b><mark data-split class="hl-green">75–80 ft</mark></b><span>left by 1983</span></div>
+        <div class="fig"><b><mark data-split class="hl-green">55 ft</mark></b><span>left by the 1990s</span></div>
+        <div class="fig"><b><mark data-split class="hl-green">262 ft</mark></b><span>of bluff lost, 1875–1988</span></div>
+      </div>
+      <figure class="sheet paper ruler-sheet ruler-sheet--ph" style="--r:.5deg"><div class="ruler" data-ruler="mobile" role="img" aria-label="Scale drawing: 300 feet from the edge in 1875, 75 to 80 feet in 1983, 55 feet in the 1990s. Nearly 250 feet lost."></div><figcaption class="label sm">Figure 1 · drawn to scale</figcaption></figure>
+      <p class="src">Sources: BISE Cyclical Maintenance Plan, pp. 8, 11; Long-term Resilience Plan, p. 5 (AECOM, 2026). 262 ft: NPS 1988, at the property’s southwest corner.</p>
+    </section>
+
+    <section class="screen" data-name="from the archive">
+      <p class="label">From the archive</p>
+      <div class="print paper print--wide" style="--r:-.8deg"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial photograph, 1962." width="782" height="792" loading="lazy"><span class="scrawl">Plate I · the station, 1962</span></div>
+      <p class="label gold sm">Plate I · U.S. Coast Guard aerial, 1962 · HAER, LOC</p>
+      <div class="ph-two">
+        <div class="print paper print--small" style="--r:-1.6deg"><img src="../images/haer-24-bluffs-c1890.jpg" alt="The light and the Mohegan Bluffs, looking east, about 1890." width="1096" height="668" loading="lazy"><span class="scrawl">II · from the east</span></div>
+        <div class="print paper print--small" style="--r:1.2deg"><img src="../images/haer-25-fence-c1890.jpg" alt="The keeper’s house and tower, about 1890." width="1096" height="668" loading="lazy"><span class="scrawl">III · keeper’s house</span></div>
+      </div>
+      <p class="label gold sm">Plates II–III · ca. 1890 · HAER and the Mansfield Collection, LOC</p>
+    </section>
+
+    <section class="screen s-dark" data-name="the average">
+      <span class="ornament ornament--light" aria-hidden="true"></span>
+      <p class="inscription__text ph-ins">Over <mark data-split class="hl-yellow">two feet</mark> lost every year, on average.</p>
+      <span class="ornament ornament--light" aria-hidden="true"></span>
+      <p class="label gold2 center">Across the full 113-year period<br>1875–1988</p>
+    </section>
+
+    <section class="screen" data-name="measured retreat">
+      <div class="room-head room-head--ph"><p class="label gold">Section II</p><h2>Measured Retreat, 1875–1988</h2><span class="ornament" aria-hidden="true"></span></div>
+      <p class="ph-body sm">A 1988 National Park Service map measured how far the edge moved between four surveys. <mark data-split class="hl-orange">The middle period, 1909 to 1950,</mark> ran almost twice as fast.</p>
+      <div class="listing paper ph-ledger" style="--r:.6deg">
+        <div class="pl-row"><span>1875–1909</span><mark data-split class="hl-yellow">1.9 ft/yr</mark><small>34 years · 66 ft (20 m)</small></div>
+        <div class="pl-row"><span>1909–1950</span><mark data-split class="hl-orange">3.2 ft/yr</mark><small>41 years · 131 ft (40 m)</small><span class="scrawl">↑ nearly twice as fast</span></div>
+        <div class="pl-row"><span>1950–1988</span><mark data-split class="hl-yellow">1.7 ft/yr</mark><small>38 years · 66 ft (20 m)</small></div>
+        <div class="pl-row total"><span>1875–1988</span><b>2.3 ft/yr</b><small>113 years · 262 ft (80 m)</small><span class="scrawl">the whole period</span></div>
+      </div>
+    </section>
+
+    <section class="screen s-paper2" data-name="the rates">
+      <p class="label">The rates</p>
+      <h2 class="ph-h">Erosion is episodic, not steady.</h2>
+      <p class="ph-body sm soft">Between 1909 and 1950, retreat along the southwest corner of the property ran at nearly twice the rate of the other intervals.</p>
+      <ol class="bars bars--ph" data-bars>
+        <li><span class="label ink">1875–1909</span><b>1.9 ft a year</b><span class="stroke" style="--w:59.4;--c:var(--hl-yellow);--d:0ms"></span></li>
+        <li><span class="label ink">1909–1950</span><b>3.2 ft a year</b><span class="stroke" style="--w:100;--c:var(--hl-orange);--d:700ms"></span></li>
+        <li><span class="label ink">1950–1988</span><b>1.7 ft a year</b><span class="stroke" style="--w:53.1;--c:var(--hl-yellow);--d:1400ms"></span></li>
+        <li><span class="label ink">average</span><b>2.3 ft a year</b><span class="stroke" style="--w:71.9;--c:var(--hl-green);--d:2100ms"></span></li>
+      </ol>
+    </section>
+
+    <section class="screen" data-name="survey by survey">
+      <div class="room-head room-head--ph"><p class="label gold">Section III</p><h2>The Edge, Survey by Survey</h2><span class="ornament" aria-hidden="true"></span></div>
+      <div class="sheet paper vitrine vitrine--ph" style="--r:-.3deg"><div class="stepper stepper--phone" data-stepper></div></div>
+    </section>
+
+    <section class="screen s-paper2" data-name="chronology">
+      <p class="label">How it happened</p>
+      <h2 class="ph-h">A Chronology</h2>
+      <p class="ph-body sm soft">Key moments in the life of the lighthouse, from construction to the move.</p>
+      <ol class="slips">
+        <li class="paper" style="--r:-.6deg"><span class="label sm">01</span><b>1875</b><span>Built, more than 300 ft from the edge</span></li>
+        <li class="paper" style="--r:.5deg"><span class="label sm">02</span><b>1950s</b><span>Coast Guard begins monitoring</span></li>
+        <li class="paper" style="--r:-.35deg"><span class="label sm">03</span><b>1983</b><span>About 75 to 80 ft remain</span></li>
+        <li class="paper" style="--r:.6deg"><span class="label sm">04</span><b class="gold">1990s</b><span>Buildings 55 ft from the edge</span></li>
+        <li class="paper" style="--r:-.4deg"><span class="label sm">05</span><b>1993</b><span>Rolled 360 ft back in three legs</span></li>
+      </ol>
+    </section>
+
+    <section class="screen" data-name="later studies">
+      <div class="room-head room-head--ph"><p class="label gold">Section IV</p><h2>What Later Studies Found</h2><span class="ornament" aria-hidden="true"></span></div>
+      <p class="ph-body">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University. His research found the bluff retreating <mark data-split class="hl-cyan">about 0.75 feet a year</mark> on average between 1886 and 2018, with the rate more than doubling to <mark data-split class="hl-cyan">1.6 feet a year</mark> between 2011 and 2018.</p>
+      <p class="src">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
+    </section>
+
+    <section class="screen" data-name="near the lighthouse">
+      <p class="label">Near the lighthouse</p>
+      <p class="ph-body">Along the southeast coast, average retreat over that period was <mark data-split class="hl-cyan">more than 90 feet,</mark> and over 300 feet in places. Shoreline-change studies of the island’s southeast corner record <mark data-split class="hl-cyan">0.1 to 1.4 feet a year,</mark> with some of the highest rates close to the lighthouse.</p>
+      <aside class="note note--ph"><span class="who">A note on the numbers</span><h3>Why the rates don’t agree</h3><p>Long-term averages make erosion look gradual, but they smooth out the big collapses. The answer depends on which stretch of coast you measure, which years you pick, and whether a major collapse happened in between.</p><cite>LTR (AECOM, 2026), p. 22</cite></aside>
+    </section>
+
+    <section class="screen" data-name="visitor questions">
+      <p class="label">Visitor questions</p>
+      <div class="faq faq--ph">
+        <details class="paper" style="--r:-.4deg" open><summary>Why don’t the rates agree?<span class="tick" aria-hidden="true">+</span></summary><p>Rates from 0.1 to 3.2 feet a year come from different periods, stretches of the bluff and methods.</p></details>
+        <details class="paper" style="--r:.5deg"><summary>Isn’t erosion slow?<span class="tick" aria-hidden="true">+</span></summary><p>Often, about 0.6 feet a year. But averages smooth out the big collapses.</p></details>
+        <details class="paper" style="--r:-.25deg"><summary>Where were these measured?<span class="tick" aria-hidden="true">+</span></summary><p>Off the southwest corner of the lighthouse property, not at the lighthouse itself.</p></details>
+      </div>
+    </section>
+
+    <section class="screen" data-name="bibliography">
+      <div class="room-head room-head--ph"><p class="label gold">Sources</p><h2>Bibliography</h2><span class="ornament" aria-hidden="true"></span></div>
+      <ol class="bib bib--ph">
+        <li>AECOM. <i>BISE Long-term Resilience Plan</i>, Version 3. For South Fork Wind, July 21, 2026.</li>
+        <li>AECOM. <i>BISE Cyclical Maintenance Plan</i> (draft). For South Fork Wind, June 4, 2026.</li>
+        <li>Historic American Engineering Record. <i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Library of Congress.</li>
+        <li>National Park Service. Bluff-retreat map, 1988 (<i>LTR</i> Figure 9, Table 3).</li>
+        <li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the <i>LTR</i>.</li>
+      </ol>
+    </section>
+
+    <section class="screen s-sea" data-name="next chapter">
+      <div class="sea sea--ph" aria-hidden="true">
+        <div class="sea__sky"></div>
+        <span class="moon"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="sea__layer w0" data-depth="30" data-swell="6,40,0" style="--h:1;--t:220s;--b:15s;--bob:2px"></div>
+        <div class="sea__layer w1" data-depth="50" data-swell="10,50,1.3" style="--h:.77;--t:170s;--b:13.5s;--bob:3px"></div>
+        <div class="sea__layer w2" data-depth="70" data-swell="20,60,2.1" style="--h:.57;--t:130s;--b:12s;--bob:4px"></div>
+        <div class="sea__layer w3" data-depth="90" data-swell="40,70,.7" style="--h:.39;--t:100s;--b:10.5s;--bob:5px"></div>
+        <div class="head" data-depth="100"><svg class="head__rock" viewBox="0 0 600 200" preserveAspectRatio="none"><image href="art/rock.webp" x="0" y="0" width="600" height="200" preserveAspectRatio="none"/></svg><div class="lh lh--close"><svg viewBox="0 0 100 300"><use href="#lighthouse"/></svg></div></div>
+        <div class="sea__layer w4" data-depth="110" data-swell="50,80,2.6" style="--h:.2;--t:75s;--b:9s;--bob:6px"></div>
+      </div>
+      <div class="close__copy close__copy--ph">
+        <p class="label">Next chapter</p>
+        <h2>IV. When the Cliff <mark data-split class="hl-yellow">Lets Go</mark></h2>
+        <p>Previous: II. What Wears It Down.</p>
+        <div class="cta center"><a class="btn btn--line" href="#chapter-2">← Chapter 02</a><a class="btn btn--glow" href="#chapter-4">Chapter 04 <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </div>
+
+  <nav class="ph-bar" aria-label="Sections">
+    <button type="button" class="ph-arrow" aria-label="Previous section">←</button>
+    <button type="button" class="ph-where" aria-expanded="false" aria-controls="ph-menu" aria-haspopup="true"><span class="ph-name" aria-live="polite">Chapter 3 · cover</span><span class="ph-count">section 1 of 15</span></button>
+    <button type="button" class="ph-arrow next" aria-label="Next section">→</button>
+  </nav>
+</div>
+
+<script src="unslop.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
