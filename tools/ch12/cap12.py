@@ -136,6 +136,7 @@ SECTIONS = r"""() => {
 async def desktop(b):
     pg = await new_page(b, viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
     await pg.goto(f'{BASE}/{V}/{PAGE}', wait_until='networkidle'); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(800)
+    await pg.add_style_tag(content='html{scrollbar-gutter:auto!important}'); await pg.wait_for_timeout(300)  # full 1440 width, no reserved scrollbar strip
     H = await pg.evaluate('document.documentElement.scrollHeight')
     for y in range(0, H, 700):
         await pg.evaluate(f'window.scrollTo(0,{y})'); await pg.wait_for_timeout(50)

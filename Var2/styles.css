@@ -519,3 +519,4 @@ html:not(.still) .fig-b:not(.in) [data-m] { opacity:0; }
 .c-meta, .pr-when, .foot-grid, .foot-src, .c-facts dt, .st-note, .st-link, .src, .tag, figcaption, .w-grid2 figcaption, .pr-photo figcaption, .eyebrow, .side .eyebrow, .tu-src, .nav, .head-cta, .btn-sm { font-size: 14px; }
 .sheetfig figcaption { font-size: 14px; }
 .nu-fig small { font-size: .32em; font-weight: 800; letter-spacing: 0; }
+.tag, figcaption, .w-grid2 figcaption, .sheetfig figcaption, .about-photo figcaption { font-size: 14px !important; }
