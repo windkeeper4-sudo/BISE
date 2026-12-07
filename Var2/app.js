@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const c = document.createElement('span'); c.className = 'echo-copy'; c.setAttribute('aria-hidden', 'true'); c.textContent = text;
       c.style.zIndex = -i; c.style.transform = 'translateY(calc(' + i + ' * var(--eg, .34em)))';
       if (el.hasAttribute('data-echo-inks')) c.dataset.ink = i;
+      if (el.hasAttribute('data-echo-fade')) c.style.opacity = (1 - i * .8 / n).toFixed(2); // the tail fades: word solid, last copy 20%
       el.append(c);
     }
   });
@@ -258,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // interval rows grow from circles
   init('[data-grow]', (list) => { const rows = $$('.c-row', list);
     gsap.fromTo(rows, { clipPath: (i, el) => `inset(0 ${el.offsetWidth - el.offsetHeight}px 0 0 round ${el.offsetHeight / 2}px)` },
-      { clipPath: (i, el) => `inset(0 0px 0 0 round ${el.offsetHeight / 2}px)`, ease: 'power1.inOut', stagger: .15, scrollTrigger: { trigger: list, start: 'top 82%', end: 'bottom 70%', scrub: .6, invalidateOnRefresh: true } }); });
+      { clipPath: 'inset(0 0px 0 0 round 24px)', ease: 'power1.inOut', stagger: .15, scrollTrigger: { trigger: list, start: 'top 82%', end: 'bottom 70%', scrub: .6, invalidateOnRefresh: true } }); });
 
   // EPISODIC: the echoes fan out in four inks, then the statement arrives
   init('.manifesto', (sec) => { const copies = $$('.echo-copy', sec), text = $('.mf-text', sec); if (!copies.length) return;
@@ -351,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   (() => {
     const still = window.__still || matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) { document.documentElement.classList.add('still'); return; }
-    const EASE = { pop: 'cubic-bezier(.34,1.56,.64,1)', out: 'cubic-bezier(.22,1,.36,1)' };
+    const EASE = { pop: 'cubic-bezier(.22,1,.36,1)', out: 'cubic-bezier(.22,1,.36,1)' };  // one smooth easing, no overshoot (Dec 7)
     const IN = {
       draw: (el) => [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }],
       pop: () => [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
