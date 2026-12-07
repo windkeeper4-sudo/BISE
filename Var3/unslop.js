@@ -14,3 +14,15 @@
     marks.forEach((m) => { if (!keep.has(m)) m.replaceWith(...m.childNodes); });
   });
 })();
+
+/* Eroding edge under a section title (Dec 7): plays once when it comes into view. */
+(function () {
+  const lines = document.querySelectorAll('.edge-line');
+  if (!lines.length || window.__still || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    requestAnimationFrame(() => e.target.classList.add('is-in'));
+    io.unobserve(e.target);
+  }), { threshold: .9 });
+  lines.forEach((l) => { l.classList.add('ed-anim'); io.observe(l); });
+})();
