@@ -591,3 +591,22 @@ html { scrollbar-gutter: stable; }
 .content .cv-trace-head { color: var(--p-faint); }
 .content .cv-restart { color: var(--p-ink); background: rgba(248, 238, 228, .9); border-color: var(--p-ink); text-transform: none; letter-spacing: .02em; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .content .cv-restart:hover { border-color: var(--p-ink); background: var(--paper); }
+
+/* Chapter menu on the paper chapter (Ch3 only; Chapters 1-2 keep the night drawer until they move to paper).
+   Paper drawer, ink type, Medium weight; the sun sets into its bottom edge, like the dusk band. */
+.paper .cm-scrim { background: rgba(46, 31, 56, .38); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.paper .cmenu { background: #f8eee4; color: #2a1a2c; border-left: 1px solid rgba(42, 26, 44, .14); box-shadow: -24px 0 60px -30px rgba(46, 31, 56, .45); }
+.paper .cm-glow { inset: auto 8px -100px auto; width: 200px; aspect-ratio: 1; background: #f2c14e; }
+.paper .cm-kicker { font-weight: 700; color: #2a1a2c; }
+.paper .cm-close { border-color: rgba(42, 26, 44, .35); color: #2a1a2c; }
+.paper .cm-close:hover { background: rgba(42, 26, 44, .06); }
+.paper .cm-list a { border-top-color: rgba(42, 26, 44, .16); color: #2a1a2c; }
+.paper .cm-src a { border-bottom-color: rgba(42, 26, 44, .16); }
+.paper .cm-n { color: #8a7480; }
+.paper .cm-t { font-weight: 500; letter-spacing: -.015em; }
+.paper .cm-list a[aria-current] .cm-t { color: #4a2a4e; }
+.paper .cm-here { color: #b8365f; text-transform: none; letter-spacing: .02em; }
+.paper .cm-here::before { background: #d9507a; box-shadow: none; }
+.paper .cm-src .cm-t { color: #4a2a4e; }
+@media (hover: hover) and (pointer: fine) { .paper .cm-list a:hover .cm-t { color: #b8365f; } }
+.paper .cm-foot { color: #8a7480; letter-spacing: .02em; }
