@@ -462,3 +462,116 @@ html { scrollbar-gutter: stable; }
 @media (prefers-reduced-motion: reduce) { .cmenu, .cm-list li, .cm-scrim { transition-duration: .01ms !important; transition-delay: 0s !important; } }
 .nav { justify-content: flex-start; } .nav-links { margin-inline: auto; } .nav-cta { margin-left: auto; } .nav-links + .nav-cta { margin-left: 0; } .cm-btn { margin-left: 4px; }
 @media (max-width: 960px) { .nav-links + .nav-cta { margin-left: auto; } }
+
+/* ============ Paper carries the sunset (Figma "Var1 · Paper carries the sunset (mockup)", Dec 2026) ============
+   The sunset scene above is unchanged. Below it, three hill bands in the hero's tints step down into warm paper;
+   paper and sand alternate; one dusk band holds the big statement with the sun setting into its bottom edge.
+   No dark rounded cards, no pill badges, no code-style labels, no gradient text. Headlines Medium; size makes the hierarchy. */
+.content {
+  --paper: #f8eee4; --sand: #f2e0d1; --dusk: #2e1f38;
+  --p-ink: #2a1a2c; --p-body: #5a4654; --p-faint: #8a7480; --p-label: #b8365f; --p-plum: #4a2a4e; --p-hot: #d9507a; --p-sun: #f2c14e;
+  --p-rule: rgba(42, 26, 44, .9); --p-hair: rgba(42, 26, 44, .16);
+  background: var(--paper); color: var(--p-ink);
+}
+.content::before { top: -140px; height: 140px; background: linear-gradient(to bottom, rgba(142, 90, 124, 0), #8e5a7c); }
+.hills { height: 160px; margin-bottom: -16px; }
+.hills svg { display: block; width: 100%; height: 100%; }
+.band--sand { background: var(--sand); }
+.content .section { max-width: 1296px; gap: 0; padding: clamp(64px, 6.7vw, 96px) clamp(16px, 4vw, 48px) clamp(80px, 7.5vw, 112px); }
+.content .kicker { color: var(--p-label); font: 400 13px/1.3 var(--mono); letter-spacing: .02em; text-transform: none; margin-bottom: 14px; }
+.content .section h2, .content .cta h2 { font: 500 clamp(2.4rem, 3.9vw, 3.5rem)/1.07 var(--display); letter-spacing: -.02em; max-width: 720px; color: var(--p-ink); }
+.content .intro { color: var(--p-body); font-size: 18px; line-height: 1.67; max-width: 640px; margin-top: 28px; }
+.content .mono { text-transform: none; letter-spacing: .02em; }
+.content .source { color: var(--p-faint); font: 400 13px/1.5 var(--sans); }
+
+/* 01 · numbers: the to-scale drawing sits straight on the paper */
+.content .instrument { background: none; padding: 0; margin: 56px 0 0; gap: 24px; }
+.content .ruler svg { max-width: 880px; margin-left: clamp(-20px, -1.4vw, 0px); }
+.content .photos { margin-top: 72px; gap: 40px 32px; }
+.content .photo { padding: 0; gap: 12px; background: none; border: 0; }
+.content .photo img { border-radius: 0; }
+.content .photo figcaption, .content .tl-photo figcaption { color: var(--p-faint); font: 400 12px/1.5 var(--mono); letter-spacing: .02em; }
+
+/* statement · the one dusk band */
+.content .statement { position: relative; overflow: hidden; background: var(--dusk); text-align: left; align-items: stretch; padding: 120px clamp(16px, 4vw, 48px) 130px; }
+.statement__in { position: relative; z-index: 1; width: 100%; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 34px; }
+.content .statement__head { font: 500 clamp(3.2rem, 5.8vw, 5.25rem)/1.05 var(--display); letter-spacing: -.025em; max-width: 980px; color: #f6c9b0; text-wrap: balance; }
+.content .statement__sub { color: #c9a3b5; font: 400 16px/1.5 var(--sans); }
+.statement__sun { position: absolute; width: 260px; height: 260px; border-radius: 50%; background: var(--p-sun); right: max(100px, calc(50% - 620px)); bottom: -130px; }
+
+/* 02 · measured retreat */
+.content .century-wrap { margin-top: 56px; }
+.content .century { border-radius: 0; border: 0; box-shadow: none; }
+.content .century::before { display: none; }
+.content .spec-table th, .content .spec-table td { border-bottom-color: var(--p-hair); }
+.content .spec-table thead th, .content .spec-table tbody th { color: var(--p-faint); text-transform: none; letter-spacing: .02em; }
+.content .spec-table td { color: var(--p-ink); }
+.content .spec-table tr.hot td:first-of-type { color: var(--p-hot); font-weight: 500; }
+.content .spec-table tr.total td:first-of-type { color: var(--p-plum); font-weight: 500; }
+.content .spec-table tr.total th, .content .spec-table tr.total td { border-bottom-color: var(--p-rule); }
+.content .note { margin-top: 28px; }
+
+/* 03 · survey by survey: ruled rows, the big 1993 in solid plum */
+.tl-grid { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 600px); justify-content: space-between; gap: 64px; }
+.tl-side .intro { max-width: 440px; }
+.tl-big { margin: 56px 0 0 -.06em; font: 500 clamp(8rem, 13.9vw, 12.5rem)/1 var(--display); letter-spacing: -.04em; color: var(--p-plum); }
+.tl-big-cap { color: var(--p-body); font-size: 16px; margin-top: 4px; }
+.tl-rows { border-top: 1px solid var(--p-rule); align-self: start; margin-top: 30px; }
+.tl-rows li { display: grid; grid-template-columns: 160px 1fr; padding: 24px 0 26px; border-bottom: 1px solid var(--p-rule); }
+.tl-y { font: 500 32px/1.1 var(--display); letter-spacing: -.01em; color: var(--p-ink); }
+.tl-hot .tl-y { color: var(--p-hot); }
+.tl-rows h3 { font: 500 17px/1.3 var(--sans); color: var(--p-ink); }
+.tl-sub { color: var(--p-body); font-size: 15px; margin-top: 4px; }
+.tl-more { color: var(--p-faint); font-size: 15px; line-height: 1.55; margin-top: 10px; max-width: 46ch; }
+.tl-photo { margin-top: 18px; display: grid; gap: 8px; max-width: 360px; }
+.tl-photo img { width: 100%; aspect-ratio: 900 / 662; object-fit: cover; }
+
+/* 04 · the HAER plans, same sand band, no card */
+#surveys { padding-top: 0; }
+.content .plans { background: none; padding: 0; border-radius: 0; margin-top: 48px; }
+.content .st-tabs { gap: 4px 28px; border-bottom: 1px solid var(--p-hair); }
+.content .st-tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px; padding: 10px 0 12px; min-height: 44px; color: var(--p-faint); font: 500 20px/1.1 var(--display); }
+.content .st-tab[aria-selected="true"] { background: none; color: var(--p-ink); border-bottom-color: var(--p-hot); }
+@media (hover: hover) and (pointer: fine) { .content .st-tab:not([aria-selected="true"]):hover { background: none; color: var(--p-plum); } }
+.content .st-plan { border: 1px solid var(--p-rule); background: var(--paper); }
+.content .st-label { color: var(--p-label); font: 400 13px/1.3 var(--mono); letter-spacing: .02em; text-transform: none; }
+.content .st-year { font-weight: 500; color: var(--p-plum); }
+.content .st-desc, .content .st-key p:last-child { color: var(--p-body); font-family: var(--sans); }
+.content .st-desc { font-size: 18px; }
+.content .st-note { color: var(--p-faint); font-family: var(--sans); }
+.content .st-link { color: var(--p-ink); font: 500 15px/1.3 var(--sans); letter-spacing: 0; text-transform: none; text-decoration: underline; }
+
+/* 05 · later studies, two columns split by a rule */
+.content .studies { margin-top: 52px; gap: 0; grid-template-columns: 1fr 1px 1fr; column-gap: 0; align-items: stretch; }
+.content .studies > .study { align-self: start; }
+.content .studies::before { content: ""; grid-column: 2; grid-row: 1; background: var(--p-rule); }
+.content .study { background: none; border: 0; border-radius: 0; padding: 0 clamp(24px, 4.2vw, 60px) 0 0; gap: 14px; transform: none !important; }
+.content .study:first-child { grid-column: 1; grid-row: 1; }
+.content .study + .study { grid-column: 3; grid-row: 1; padding: 0 0 0 clamp(24px, 4.2vw, 60px); }
+.study__k { color: var(--p-label); font-size: 12px; }
+.content .study h3 { font: 500 28px/1.2 var(--display); color: var(--p-ink); margin-bottom: 6px; }
+.content .study p { color: var(--p-body); font-size: 16px; max-width: 520px; }
+.content .study .study__k { color: var(--p-label); }
+.content .study .study__src { color: var(--p-faint) !important; font: 400 13px/1.5 var(--sans); margin-top: 6px; }
+.content .sources { margin-top: 72px; padding-top: 28px; border-top: 1px solid var(--p-hair); gap: 12px; }
+.content .sources .kicker { margin-bottom: 0; }
+.content .sources ul { color: var(--p-body); font: 400 15px/1.55 var(--sans); }
+
+/* next chapter + footer, on sand */
+.content .cta { background: none; border-radius: 0; text-align: left; align-items: flex-start; max-width: 1296px; margin: 0 auto; padding: clamp(64px, 6.7vw, 96px) clamp(16px, 4vw, 48px) clamp(56px, 6vw, 88px); gap: 0; }
+.content .cta .kicker { color: var(--p-label); }
+.content .cta h2 { max-width: none; }
+.content .cta .btns { justify-content: flex-start; margin-top: 36px; }
+.content .btn--line { border: 1px solid var(--p-ink); color: var(--p-ink); }
+.content .btn--ink { background: var(--p-plum); color: #fff; }
+@media (hover: hover) and (pointer: fine) { .content .btn--line:hover { background: rgba(42, 26, 44, .06); } .content .btn--ink:hover { background: var(--p-ink); } }
+.content .foot { border-top: 1px solid var(--p-hair); color: var(--p-faint); max-width: 1200px; font: 400 13px/1.5 var(--sans); padding: 32px 0 40px; margin: 0 clamp(16px, 4vw, 48px); }
+@media (min-width: 1296px) { .content .foot { margin: 0 auto; } }
+
+@media (max-width: 960px) {
+  .tl-grid { grid-template-columns: 1fr; }
+  .content .studies { grid-template-columns: 1fr; row-gap: 48px; }
+  .content .studies::before { display: none; }
+  .content .study, .content .study + .study { grid-column: 1; grid-row: auto; padding: 0; }
+}
+.nav.solid.on-paper { background: rgba(248, 238, 228, .88); color: #2a1a2c; border-bottom-color: rgba(42, 26, 44, .12); }

@@ -133,6 +133,10 @@
 
       const nav = $("#nav");
       ScrollTrigger.create({ start: 140, end: "max", onToggle: (self) => nav.classList.toggle("solid", self.isActive) });
+      // Over the paper chapter the bar turns paper too, instead of a near-black strip
+      const content = $("main.content");
+      const onPaper = () => nav.classList.toggle("on-paper", content.getBoundingClientRect().top <= nav.offsetHeight);
+      addEventListener("scroll", onPaper, { passive: true }); onPaper();
 
       if (!reduce) $$(".reveal").forEach((el) => {
         gsap.from(el, { y: 36, opacity: 0, duration: .9, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 88%", once: true } });
@@ -178,7 +182,31 @@
   <text class="r-sub" x="0" y="${H - 6}">Drawn to scale</text>
 </svg>`;
   }
-  $$("[data-ruler]").forEach((el) => { el.innerHTML = ruler(el.dataset.ruler === "mobile"); });
+  // Desktop: drawn straight on the paper (Var1 paper mockup, Dec 2026). 2.6 px per foot; the pink line marks only the 1990s edge.
+  function rulerPaper() {
+    const hatch = [];
+    for (let x = 315; x <= 945; x += 9) hatch.push(`M${x + 14} 122L${x} 150`);
+    const D = 'font-family="Space Grotesk, Inter, sans-serif" font-weight="500"', I = 'font-family="Inter, system-ui, sans-serif"', M = 'font-family="JetBrains Mono, ui-monospace, monospace"';
+    return `<svg viewBox="90 -14 880 224" xmlns="${NS}" aria-hidden="true" focusable="false">
+  <defs><clipPath id="lost-p"><rect x="323" y="120" width="637" height="32"/></clipPath></defs>
+  <rect x="100" y="120" width="223" height="32" fill="#8e5a7c"/>
+  <rect x="323" y="120" width="637" height="32" fill="#f3d3c4"/>
+  <g clip-path="url(#lost-p)"><path d="${hatch.join("")}" stroke="#c97b8c" stroke-width="1" fill="none"/></g>
+  <rect x="173" y="74" width="14" height="46" fill="#2a1a2c"/><path d="M171 74H189L180 62Z" fill="#2a1a2c"/><rect x="175" y="80" width="10" height="8" fill="#f2c14e"/>
+  <path d="M323 50V164" stroke="#d9507a" stroke-width="3"/>
+  <path d="M382.8 80V164" stroke="#4a2a4e" stroke-dasharray="3 3"/>
+  <path d="M960 50V164" stroke="#2a1a2c" stroke-dasharray="3 3"/>
+  <path d="M180 182H440M180 176V188M440 176V188" stroke="#8a7480"/>
+  <text x="333" y="20" ${D} font-size="28" fill="#d9507a">55 ft</text>
+  <text x="333" y="42" ${I} font-size="14" fill="#5a4654">the 1990s</text>
+  <text x="391" y="82" ${I} font-size="14" font-weight="500" fill="#4a2a4e">75–80 ft · 1983</text>
+  <text x="842" y="20" ${D} font-size="28" fill="#2a1a2c">300+ ft</text>
+  <text x="842" y="42" ${I} font-size="14" fill="#5a4654">1875, as built</text>
+  <text x="503" y="178" ${M} font-size="12" fill="#4a2a4e">nearly 250 ft lost to erosion</text>
+  <text x="180" y="202" ${M} font-size="11" fill="#8a7480">100 ft</text>
+</svg>`;
+  }
+  $$("[data-ruler]").forEach((el) => { el.innerHTML = el.dataset.ruler === "mobile" ? ruler(true) : rulerPaper(); });
 
   /* =========================================================
      3. RUN THE CENTURY (canvas)
