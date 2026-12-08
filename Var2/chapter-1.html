@@ -11,11 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@600..900&family=Instrument+Sans:ital,wght@0,400..600;1,400..600&display=swap">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('no-phone');</script>
 <style>
 html{scrollbar-gutter:auto!important}
-.site-head,.cmenu{display:none!important}
-main>section:first-child{padding-top:clamp(80px,9vw,140px)}
-.c-item.is-open .c-row{border-radius:52px 52px 0 0}
+.c-item.is-open .c-row{border-radius:24px 24px 0 0}
 .c-row{cursor:default}
 .c-num{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pink);color:var(--ink);font:900 24px/1 var(--display);margin-right:18px;vertical-align:middle}
 .c-body .c-facts{grid-column:7/13;grid-template-columns:1fr 1fr;gap:6px 24px}
@@ -78,18 +77,36 @@ main>section:first-child{padding-top:clamp(80px,9vw,140px)}
     <span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>
     <span>the moving bluff</span>
   </a>
-  <nav class="nav" aria-label="Chapter">
-    <a class="lnk" href="#numbers">Numbers</a>
-    <a class="lnk" href="#retreat">Retreat</a>
-    <a class="lnk" href="#surveys">Surveys</a>
-    <a class="lnk" href="#studies">Studies</a>
+  <nav class="nav" aria-label="Site">
+    <a class="lnk" href="index.html#chapters">Chapters</a>
+    <a class="lnk" href="index.html#record">The survey record</a>
+    <a class="lnk" href="index.html#about">About the lighthouse</a>
   </nav>
-  <span class="btn btn-sm head-cta" aria-label="Chapter 3 of 6">Chapter 3 of 6</span>
+  <span class="btn btn-sm head-cta" aria-label="Chapter 1 of 6">Chapter 1 of 6</span>
   <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
     <span class="cm-tiles" aria-hidden="true"><i class="t" style="--tb:var(--ink);--tf:var(--ink)"><b></b></i><i class="t h" style="--tb:var(--paper);--tf:var(--amber);--r:0"><b></b></i><i class="t q" style="--tb:var(--paper);--tf:var(--sky);--r:1"><b></b></i><i class="t q cm-fall" style="--tb:var(--paper);--tf:var(--pink);--r:0"><b></b></i></span>
   </button>
 </header>
 <main>
+<section id="hero" class="hero">
+  <div class="hero-grid">
+    <div class="fig fig-b" aria-hidden="true"><svg class="art" viewBox="0 0 770 462" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="770" height="462" fill="#fdfefd"/><circle cx="160" cy="118" r="92" fill="none" stroke="#ffa802" stroke-width="3" data-m="pop" data-d="0.15"/><circle cx="160" cy="118" r="70" fill="#ffa802" data-m="pop" data-d="0.1"/><g data-m="slide" data-d="0.1"><rect x="0" y="300" width="602" height="162" fill="#212445"/><rect x="0" y="300" width="602" height="24" fill="#ff73a5"/><rect x="0" y="332" width="602" height="47" fill="#ffa802"/><rect x="0" y="386" width="602" height="58" fill="#ff73a5"/><rect x="0" y="452" width="602" height="4" fill="#00a9ff"/></g><path d="M602,300 L602,462" stroke="#212445" stroke-width="3"/><path d="M560,260 L700,260" stroke="#212445" stroke-width="3" stroke-linecap="round" pathLength="1" data-m="draw" data-d="0.4"/><circle cx="704" cy="260" r="6" fill="#212445" data-m="pop" data-d="0.6"/><g stroke="#212445" stroke-width="3" stroke-linecap="round" data-m="fade" data-d="0.5"><path d="M650,325 L741,325"/><path d="M665,351 L741,351"/><path d="M681,377 L741,377"/><path d="M697,403 L741,403"/></g><g data-m="rise" data-d="0.3"><path d="M319.3,300 L326.1,192.0 L351.6,192.0 L358.3,300Z" fill="#212445"/><rect x="321.6" y="232.5" width="34.5" height="15.0" fill="#ff73a5"/><rect x="323.8" y="171.0" width="30.0" height="21.0" fill="#212445"/><circle cx="338.8" cy="181.5" r="8.2" fill="#ffa802"/><path d="M319.3,171.0 L338.8,150.0 L358.3,171.0Z" fill="#212445"/></g></svg></div>
+    <div class="side" style="background:var(--amber)">
+      <p class="eyebrow">Chapter 1 of 6</p>
+      <p class="side-h">What is this cliff made of, and why is it so easy to wear away?</p>
+      <div class="actions">
+        <a class="btn" href="#s1">Start reading</a>
+        <a class="lnk" href="index.html#chapters">All chapters →</a>
+      </div>
+    </div>
+    <div class="band">
+      <i class="t q corner" data-turn="1" aria-hidden="true" style="--tb:var(--ink);--tf:var(--pink);--r:0"><b></b></i>
+      <h1 class="h1"><span class="h1-top">How the bluff</span><span class="h1-big" data-echo="2" style="--len:7">Formed.</span></h1>
+    </div>
+    <i class="shade" aria-hidden="true"></i>
+  </div>
+</section>
+
 <section id="s1" class="about"><div class="wrap about-grid">
   <h2 class="say">Block Island, along with Nantucket and Martha’s Vineyard, formed at the outer edge of the Laurentide ice sheet, 26,000–28,000 years before present.</h2>
   <figure class="about-photo plain"><img src="../images/ch1-1882-bluffs.jpg" width="511" height="736" alt="Engraving: the Mohegan Bluffs with the new light-house on top, sailboats offshore and visitors on the rocks below."><figcaption class="src">1882 · Mohegan Bluffs and the new light-house, from a tourist guide (Livermore 1881) · HAER, Library of Congress</figcaption></figure>

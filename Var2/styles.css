@@ -520,3 +520,5 @@ html:not(.still) .fig-b:not(.in) [data-m] { opacity:0; }
 .sheetfig figcaption { font-size: 14px; }
 .nu-fig small { font-size: .32em; font-weight: 800; letter-spacing: 0; }
 .tag, figcaption, .w-grid2 figcaption, .sheetfig figcaption, .about-photo figcaption { font-size: 14px !important; }
+/* pages without phone screens yet (home, chapters 1-2) show the desktop layout on phones */
+@media (max-width: 760px) { html.no-phone, html.no-phone body { height: auto; overflow: visible; } html.no-phone .desk { display: block; } }
