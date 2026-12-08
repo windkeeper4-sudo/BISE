@@ -575,3 +575,19 @@ html { scrollbar-gutter: stable; }
   .content .study, .content .study + .study { grid-column: 1; grid-row: auto; padding: 0; }
 }
 .nav.solid.on-paper { background: rgba(248, 238, 228, .88); color: #2a1a2c; border-bottom-color: rgba(42, 26, 44, .12); }
+
+/* Measured retreat animation on paper: flat paper readouts instead of dark glass (phone keeps the night look) */
+.content .century { background: #f6dccb; }
+.content .cv-hud { color: var(--p-body); }
+.content .cv-hud .c { border-color: rgba(42, 26, 44, .3); }
+.content .cv-live { color: var(--p-ink); text-transform: none; letter-spacing: .02em; }
+.content .cv-live i { background: var(--p-hot); box-shadow: none; animation: none; }
+.content .cv-phase { color: var(--p-label); text-transform: none; letter-spacing: .02em; }
+.content .cv-tele, .content .cv-trace-wrap { background: rgba(248, 238, 228, .9); border: 1px solid rgba(42, 26, 44, .16); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.content .cv-tele dt { color: var(--p-faint); }
+.content .cv-tele dd, .content .cv-trace-head span:last-child { color: var(--p-ink); }
+.content .cv-tele .q { border-top-color: rgba(42, 26, 44, .16); }
+.content .cv-tele .q dd { color: var(--p-plum); }
+.content .cv-trace-head { color: var(--p-faint); }
+.content .cv-restart { color: var(--p-ink); background: rgba(248, 238, 228, .9); border-color: var(--p-ink); text-transform: none; letter-spacing: .02em; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.content .cv-restart:hover { border-color: var(--p-ink); background: var(--paper); }
