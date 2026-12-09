@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Home · The Moving Bluff (paper)</title>
+<meta name="description" content="Chapter 3 of The Moving Bluff: a scroll story from sunset to night over the Mohegan Bluffs, then how far and how fast the edge moved toward the Block Island Southeast Lighthouse.">
+<meta name="theme-color" content="#08070f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+html{scrollbar-gutter:auto!important}
+.reveal{opacity:1!important;transform:none!important}
+.nav,.cmenu,.cm-scrim,.skip{display:none!important}
+body{background:#f8eee4}
+.content::before{display:none}
+.hills{background:#f8eee4}
+.content .section h3.sx-h3{font:500 28px/1.2 var(--display);letter-spacing:-.01em;color:var(--p-ink)}
+.content .section p.body{color:var(--p-body);font:400 18px/1.67 var(--sans);max-width:640px}
+.sx-split{display:grid;grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:space-between;gap:64px;margin-top:40px;align-items:start}
+.sx-split .col{display:flex;flex-direction:column;gap:20px}
+.sx-split .col p{color:var(--p-body);font:400 18px/1.67 var(--sans)}
+.sx-split .col p.source{font:400 13px/1.5 var(--sans);color:var(--p-faint);margin-top:8px}
+.sx-two{display:grid;grid-template-columns:1fr 1px 1fr;margin-top:48px}
+.sx-two::before{content:"";grid-column:2;grid-row:1 / span 9;background:var(--p-rule)}
+.sx-two > p{color:var(--p-body);font:400 17px/1.65 var(--sans);padding-right:clamp(24px,4.2vw,60px)}
+.sx-two > p:nth-child(even){grid-column:3;padding:0 0 0 clamp(24px,4.2vw,60px)}
+.sx-two > p:nth-child(odd){grid-column:1}
+.sx-two > p + p{margin-top:0}
+.sx-two > p:nth-child(n+3){margin-top:20px}
+.content .photo{display:grid;gap:12px;margin:0}
+.content .photo img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:fill}
+.content .photo figcaption{color:var(--p-faint);font:400 12px/1.5 var(--mono);letter-spacing:.02em}
+.content .sx-band img{aspect-ratio:16/6.4;object-fit:cover;object-position:50% 52%}
+.sx-photos{display:grid;grid-template-columns:2fr 1fr;gap:40px 32px;margin-top:72px;align-items:start}
+.sx-photos.even{grid-template-columns:1fr 1fr}
+.sx-quote{margin:48px 0 0;max-width:880px;display:grid;gap:14px}
+.sx-quote p{font:500 clamp(1.9rem,2.8vw,2.5rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--p-plum);text-wrap:balance}
+.sx-quote figcaption{color:var(--p-faint);font:400 13px/1.5 var(--sans)}
+.sx-fig{margin:56px 0 0;display:grid;gap:14px}
+.sx-fig__k{display:flex;gap:16px;align-items:baseline;color:var(--p-label);font:400 13px/1.3 var(--mono);letter-spacing:.02em}
+.sx-fig__k span{color:var(--p-faint)}
+.sx-fig svg{display:block;width:100%;height:auto}
+.sx-rows{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--p-rule);margin-top:72px}
+.sx-rows.two{grid-template-columns:repeat(2,1fr)}
+.sx-rows > *{padding:24px 28px 28px 0;display:flex;flex-direction:column;gap:8px}
+.sx-rows > * + *{border-left:1px solid var(--p-hair);padding-left:28px}
+.sx-rows.two > :nth-child(3){border-left:0;padding-left:0}
+.sx-rows.two > :nth-child(n+3){border-top:1px solid var(--p-hair)}
+.sx-k{color:var(--p-label);font:400 12px/1.3 var(--mono);letter-spacing:.02em}
+.sx-rows h3{font:500 22px/1.2 var(--display);letter-spacing:-.01em;color:var(--p-ink)}
+.sx-rows p{color:var(--p-body);font:400 15px/1.55 var(--sans)}
+.sx-rows p.sx-k,.sx-studies p.sx-k{color:var(--p-label);font:400 12px/1.3 var(--mono);letter-spacing:.02em}
+.sx-force .sx-n{font:500 32px/1 var(--display);color:var(--p-hot)}
+.sx-force h3{font-size:26px}
+.sx-force dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--p-hair)}
+.sx-force dt{color:var(--p-faint);font:400 12px/1.5 var(--mono);letter-spacing:.02em}
+.sx-force dd{color:var(--p-ink);font:500 15px/1.45 var(--sans)}
+.sx-note{margin-top:48px;max-width:760px;font:500 26px/1.3 var(--display);letter-spacing:-.01em;color:var(--p-plum)}
+.sx-figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--p-rule);margin-top:48px}
+.sx-figs > div{padding:24px 24px 0 0;display:flex;flex-direction:column;gap:10px}
+.sx-figs > div + div{border-left:1px solid var(--p-hair);padding-left:24px}
+.sx-figs b{font:500 56px/1 var(--display);letter-spacing:-.03em;color:var(--p-plum)}
+.sx-figs > div:first-child b{color:var(--p-hot)}
+.sx-figs span{color:var(--p-body);font:400 15px/1.5 var(--sans)}
+.sx-studies{display:grid;border-top:1px solid var(--p-rule)}
+.sx-studies article{padding:22px 0 24px;border-bottom:1px solid var(--p-hair);display:grid;gap:6px}
+.sx-studies h3{font:500 26px/1.2 var(--display);color:var(--p-ink)}
+.sx-studies p{color:var(--p-body);font:400 16px/1.6 var(--sans)}
+.sx-table{width:100%;border-collapse:collapse;margin-top:40px;font-family:var(--sans)}
+.sx-table th,.sx-table td{padding:16px 0;border-bottom:1px solid var(--p-hair);text-align:right;color:var(--p-ink);font-size:18px}
+.sx-table thead th{color:var(--p-faint);font:400 13px/1.3 var(--mono);letter-spacing:.02em;border-bottom:1px solid var(--p-rule)}
+.sx-table th:first-child{text-align:left}
+.sx-table tbody th{font:400 17px/1.4 var(--sans);color:var(--p-body)}
+.sx-table tbody tr:last-child th,.sx-table tbody tr:last-child td{border-bottom-color:var(--p-rule)}
+.content .source{margin-top:28px}
+.content .sources{margin-top:72px}
+</style><style>
+.sx-lede{color:var(--p-body);font:400 20px/1.6 var(--sans);max-width:640px;margin-top:28px}
+.sx-meta{margin-top:24px;color:var(--p-faint);font:400 13px/1.3 var(--mono);letter-spacing:.02em}
+.sx-map{margin:56px 0 0;display:grid;gap:14px}
+.sx-map svg{display:block;width:100%;height:auto}
+.sx-map figcaption{display:flex;justify-content:space-between;gap:24px;color:var(--p-faint);font:400 12px/1.5 var(--mono);letter-spacing:.02em}
+.sx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:72px 40px;margin-top:56px}
+.sx-card{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--p-rule);padding-top:20px}
+.sx-card .art{position:relative;aspect-ratio:4/3;overflow:hidden;margin-bottom:10px}
+.sx-card .art img,.sx-card .art svg{display:block;width:100%;height:100%;object-fit:cover}
+.sx-card .tag{position:absolute;left:12px;bottom:12px;background:var(--paper);color:var(--p-ink);font:400 11px/1 var(--mono);letter-spacing:.04em;padding:6px 8px}
+.sx-card .meta{display:flex;justify-content:space-between;color:var(--p-faint);font:400 12px/1.3 var(--mono);letter-spacing:.02em}
+.sx-card .meta b{color:var(--p-label);font-weight:400}
+.sx-card h3{font:500 28px/1.15 var(--display);letter-spacing:-.015em;color:var(--p-ink)}
+.sx-card p{color:var(--p-body);font:400 16px/1.55 var(--sans)}
+.sx-card a{margin-top:6px;color:var(--p-ink);font:500 15px/1.3 var(--sans);text-decoration:underline;text-underline-offset:3px}
+.sx-card .off{margin-top:6px;color:var(--p-faint);font:400 15px/1.3 var(--sans)}
+.content .statement .kicker{color:#f2a0b8}
+.sx-start .btns{display:flex;gap:12px;margin-top:8px}
+.sx-start .btn--sun{background:#f6c9b0;color:#2e1f38}
+.sx-start .btn--ghost{border:1px solid #c9a3b5;color:#f6c9b0}
+.foot--home{display:flex;justify-content:space-between}
+.foot--home nav{display:flex;gap:28px}
+.foot--home a{color:var(--p-ink)}
+</style></head>
+<body class="paper"><main class="content">
+<div class="hills" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#e8a28c" d="M0 150C240 128 480 172 720 150C960 128 1200 128 1440 154V0H0Z"/><path fill="#c97b8c" d="M0 104C240 86 480 122 720 104C960 86 1200 86 1440 108V0H0Z"/><path fill="#8e5a7c" d="M0 56C240 42 480 70 720 56C960 42 1200 42 1440 60V0H0Z"/></svg></div>
+<section class="section" id="chapters-intro">
+  <p class="kicker mono reveal">Six chapters</p>
+  <h2 class="reveal">One bluff. Six chapters.</h2>
+  <p class="sx-lede reveal">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+  <p class="sx-meta">About 10 minutes</p>
+</section>
+<div class="band band--sand">
+<section class="section" id="record">
+  <p class="kicker mono reveal">The survey record</p>
+  <h2 class="reveal">Every line is further inland.</h2>
+  <p class="intro reveal">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+  <figure class="sx-map reveal"><p class="sx-fig__k">Bluff edge · survey by survey <span>Illustrative</span></p><svg viewBox="0 0 1200 440" role="img" aria-label="Illustrative map: dashed lines mark surveyed bluff edges, each one further out to sea than the next; the pink line is today’s edge, with the lighthouse inland of it." xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="440" fill="#2e1f38"/><path d="M0,0 L570.0,0 L570.0,24.0 L577.3,33.8 L580.2,43.6 L577.9,53.4 L571.0,63.2 L561.3,73.0 L551.3,82.8 L543.8,92.6 L540.6,102.4 L542.5,112.2 L548.8,122.0 L557.7,131.8 L566.8,141.6 L573.6,151.4 L576.4,161.2 L574.7,171.0 L569.3,180.8 L561.8,190.6 L554.5,200.4 L549.4,210.2 L547.9,220.0 L550.0,229.8 L554.8,239.6 L560.7,249.4 L565.7,259.2 L568.3,269.0 L567.7,278.8 L564.5,288.6 L559.6,298.4 L555.0,308.2 L552.3,318.0 L552.4,327.8 L555.5,337.6 L560.6,347.4 L566.2,357.2 L570.2,367.0 L571.2,376.8 L568.7,386.6 L563.1,396.4 L555.8,406.2 L549.1,416.0 L549.1,440 L0,440 Z" fill="#e8a28c"/><path d="M570.0,0 L570.0,24.0 L577.3,33.8 L580.2,43.6 L577.9,53.4 L571.0,63.2 L561.3,73.0 L551.3,82.8 L543.8,92.6 L540.6,102.4 L542.5,112.2 L548.8,122.0 L557.7,131.8 L566.8,141.6 L573.6,151.4 L576.4,161.2 L574.7,171.0 L569.3,180.8 L561.8,190.6 L554.5,200.4 L549.4,210.2 L547.9,220.0 L550.0,229.8 L554.8,239.6 L560.7,249.4 L565.7,259.2 L568.3,269.0 L567.7,278.8 L564.5,288.6 L559.6,298.4 L555.0,308.2 L552.3,318.0 L552.4,327.8 L555.5,337.6 L560.6,347.4 L566.2,357.2 L570.2,367.0 L571.2,376.8 L568.7,386.6 L563.1,396.4 L555.8,406.2 L549.1,416.0 L549.1,440 L1000,440 L1000,0 Z" fill="#f8eee4" opacity=".12"/><polyline points="714.7,24.0 716.2,33.8 713.5,43.6 707.1,53.4 698.6,63.2 690.4,73.0 684.5,82.8 682.6,92.6 685.2,102.4 691.6,112.2 700.1,122.0 708.4,131.8 714.4,141.6 716.4,151.4 714.2,161.2 708.4,171.0 700.7,180.8 693.3,190.6 688.1,200.4 686.4,210.2 688.4,220.0 693.3,229.8 699.7,239.6 705.4,249.4 709.1,259.2 709.7,269.0 707.4,278.8 703.1,288.6 698.3,298.4 694.5,308.2 693.0,318.0 694.2,327.8 697.4,337.6 701.7,347.4 705.3,357.2 707.1,367.0 706.2,376.8 702.9,386.6 698.2,396.4 693.4,406.2 690.3,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="726" y="40" transform="rotate(90 726 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">MID-1900S</text><polyline points="830.5,24.0 825.9,33.8 819.2,43.6 812.1,53.4 806.8,63.2 804.7,73.0 806.7,82.8 812.5,92.6 820.5,102.4 828.6,112.2 834.8,122.0 837.2,131.8 835.2,141.6 829.1,151.4 820.7,161.2 812.2,171.0 805.7,180.8 803.0,190.6 804.7,200.4 810.3,210.2 818.2,220.0 826.2,229.8 832.3,239.6 834.8,249.4 833.4,259.2 828.5,269.0 821.7,278.8 815.1,288.6 810.3,298.4 808.7,308.2 810.4,318.0 814.6,327.8 820.0,337.6 824.7,347.4 827.5,357.2 827.5,367.0 824.9,376.8 820.9,386.6 816.7,396.4 813.9,406.2 813.5,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="846" y="40" transform="rotate(90 846 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">EARLY 1900S</text><polyline points="941.4,24.0 936.6,33.8 932.4,43.6 930.3,53.4 931.2,63.2 935.0,73.0 940.9,82.8 947.1,92.6 951.8,102.4 953.5,112.2 951.5,122.0 946.1,131.8 938.6,141.6 931.0,151.4 925.5,161.2 923.6,171.0 926.1,180.8 932.3,190.6 940.7,200.4 949.0,210.2 955.2,220.0 957.4,229.8 955.1,239.6 949.0,249.4 940.6,259.2 932.2,269.0 926.1,278.8 923.7,288.6 925.6,298.4 931.1,308.2 938.7,318.0 946.1,327.8 951.4,337.6 953.4,347.4 951.6,357.2 946.9,367.0 940.7,376.8 935.0,386.6 931.3,396.4 930.5,406.2 932.7,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="966" y="40" transform="rotate(90 966 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">1875</text><polyline points="570.0,0 570.0,24.0 577.3,33.8 580.2,43.6 577.9,53.4 571.0,63.2 561.3,73.0 551.3,82.8 543.8,92.6 540.6,102.4 542.5,112.2 548.8,122.0 557.7,131.8 566.8,141.6 573.6,151.4 576.4,161.2 574.7,171.0 569.3,180.8 561.8,190.6 554.5,200.4 549.4,210.2 547.9,220.0 550.0,229.8 554.8,239.6 560.7,249.4 565.7,259.2 568.3,269.0 567.7,278.8 564.5,288.6 559.6,298.4 555.0,308.2 552.3,318.0 552.4,327.8 555.5,337.6 560.6,347.4 566.2,357.2 570.2,367.0 571.2,376.8 568.7,386.6 563.1,396.4 555.8,406.2 549.1,416.0 549.1,440" fill="none" stroke="#d9507a" stroke-width="4"/><text x="598" y="40" transform="rotate(90 598 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#d9507a" font-weight="500">TODAY</text><circle cx="300" cy="220" r="11" fill="#f2c14e" stroke="#2a1a2c" stroke-width="2"/><text x="300" y="262" text-anchor="middle" font-family="Space Grotesk" font-size="20" font-weight="500" fill="#2a1a2c">Lighthouse</text><text x="24" y="418" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#4a2a4e">ISLAND</text><text x="1176" y="418" text-anchor="end" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#c9a3b5">OCEAN</text></svg>
+    <figcaption><span>Edge positions illustrative</span><span>Final art: NPS bluff-edge map and aerial surveys</span></figcaption></figure>
+</section>
+</div>
+<section class="section" id="chapters">
+  <p class="kicker mono reveal">The chapters</p>
+  <h2 class="reveal">The story in six chapters.</h2>
+  <p class="intro reveal">Each chapter answers the question the last one raises.</p>
+  <div class="sx-cards"><article class="sx-card"><div class="art"><img src="../images/ch1-lantern-2015.jpg" alt="Looking out through the lantern’s glass over the Mohegan Bluffs and the Atlantic, 2015."></div><p class="meta"><b>01</b><span>Chapter 1 of 6</span></p><h3>How the bluff formed</h3><p>Loose leftovers from an ice sheet: layers of sand, clay and stone. That layering is why it fails.</p><a href="#chapter-1">Read chapter 1 <span aria-hidden="true">→</span></a></article><article class="sx-card"><div class="art"><img src="../images/ch2-station-58.jpg" alt="The lighthouse and keeper’s house beside a wide lawn running out to the Atlantic, 2015."></div><p class="meta"><b>02</b><span>Chapter 2 of 6</span></p><h3>What wears it down</h3><p>Rain, runoff, seeping springs and waves. Waves work slowly; big storms strike all at once.</p><a href="#chapter-2">Read chapter 2 <span aria-hidden="true">→</span></a></article><article class="sx-card"><div class="art"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial view of the light station and the bluff, 1962."></div><p class="meta"><b>03</b><span>Chapter 3 of 6</span></p><h3>A century of retreat</h3><p>Hundreds of feet of cliff lost in about 100 years, in bursts rather than a steady drip.</p><a href="#chapter-3">Read chapter 3 <span aria-hidden="true">→</span></a></article><article class="sx-card"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#4a2a4e"/><path d="M0,120 L190,120 L232,250 L0,250 Z" fill="#e8a28c"/><path d="M196,132 L262,150 L300,262 L224,262 Z" fill="#c97b8c"/><path d="M0,120 L190,120" stroke="#7c9a62" stroke-width="5"/><rect y="250" width="400" height="50" fill="#2e1f38"/><path d="M300,40 l-22,46 h18 l-14,40" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linejoin="round"/></svg><span class="tag">Photo to come</span></div><p class="meta"><b>04</b><span>Chapter 4 of 6</span></p><h3>When the cliff lets go</h3><p>Whole sections slump off, and a few big storms took a huge share of the cliff in a few years.</p><p class="off">Not in this prototype</p></article><article class="sx-card"><div class="art"><img src="../images/aerial-1951.jpg" alt="U.S. Coast Guard aerial photograph of the light station, 1951."></div><p class="meta"><b>05</b><span>Chapter 5 of 6</span></p><h3>Moving the lighthouse</h3><p>The bluff came so close the lighthouse had to be moved. How do you move a lighthouse?</p><a href="#chapter-5">Read chapter 5 <span aria-hidden="true">→</span></a></article><article class="sx-card"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#f2e0d1"/><circle cx="300" cy="96" r="44" fill="#f2c14e"/><path d="M0,170 L250,170 C276,176 290,206 300,250 L0,250 Z" fill="#e8a28c"/><path d="M0,170 L250,170" stroke="#7c9a62" stroke-width="5"/><path d="M180,170 C200,200 208,226 214,250" stroke="#d9507a" stroke-width="3" stroke-dasharray="8 7" fill="none"/><path d="M86,170 L92,118 L108,118 L114,170 Z" fill="#2a1a2c"/><rect x="90" y="104" width="20" height="14" fill="#f2c14e"/><path d="M88,104 L100,92 L112,104 Z" fill="#2a1a2c"/><rect y="250" width="400" height="50" fill="#2e1f38"/></svg><span class="tag">Photo to come</span></div><p class="meta"><b>06</b><span>Chapter 6 of 6</span></p><h3>What happens next</h3><p>The edge could reach the lighthouse again in a generation or two, sooner if erosion speeds up.</p><p class="off">Not in this prototype</p></article></div>
+</section>
+<section class="statement sx-start" aria-label="Start here"><div class="statement__in reveal">
+  <p class="kicker mono">Start here · Chapter 01</p>
+  <p class="statement__head">How the bluff formed.</p>
+  <p class="statement__sub">What is this cliff made of, and why is it so easy to wear away?</p>
+  <div class="btns"><a class="btn btn--sun" href="#chapter-1">Chapter 01 <span aria-hidden="true">→</span></a><a class="btn btn--ghost" href="#record">See the survey lines</a></div>
+</div><span class="statement__sun" aria-hidden="true"></span></section>
+<div class="band band--sand band--end">
+<footer class="foot foot--home"><span>The Moving Bluff · Block Island Southeast Lighthouse</span><nav><a href="#chapters">Chapters</a><a href="#about">About the lighthouse</a><a href="#accessibility">Accessibility</a></nav></footer>
+</div></main>
+</body>
+</html>
