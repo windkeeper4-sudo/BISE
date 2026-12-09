@@ -4,10 +4,10 @@ Interpretive website prototype for the Block Island Southeast Lighthouse (BISE),
 This build is Chapter 3 in design Variant A2, taken from the Figma "Redo" file (frames **Variant A2d** for desktop and **Variant A2m** for phone).
 
 ## What's here
-- `Var1/index.html` (with `Var1/styles.css`, `Var1/app.js`, `Var1/vendor/`): the chapter. On desktop a pinned scene (sunset to dusk to night over the bluff, the ocean and the lighthouse) plays as you scroll, then the chapter slides up over it. Phones (760 px wide and under) get 15 screens, one per swipe, and the first five swipes bring on the night.
+- `Var1/index.html` is the Var1 home page (paper-and-sunset look); its chapters are `chapter-1.html`, `chapter-2.html` and `chapter-3.html`. `Var1/chapter-3.html` (with `Var1/styles.css`, `Var1/app.js`, `Var1/vendor/`): Chapter 3. On desktop a pinned scene (sunset to dusk to night over the bluff, the ocean and the lighthouse) plays as you scroll, then the chapter slides up over it. Phones (760 px wide and under) get 15 screens, one per swipe, and the first five swipes bring on the night.
 - `styles.css`, `app.js`: the page and its behaviour.
 - `vendor/`: GSAP 3.12.5 and ScrollTrigger (GreenSock standard no-charge license), bundled so the page doesn't depend on a CDN.
-- `tools/build_scene.py`: generates the scene artwork (original) and writes it into `Var1/index.html` between the `<!--SCENE-->` markers. Edit the art there, then run `python3 tools/build_scene.py`.
+- `tools/build_scene.py`: generates the scene artwork (original) and writes it into `Var1/chapter-3.html` between the `<!--SCENE-->` markers. Edit the art there, then run `python3 tools/build_scene.py`.
 - `images/`: hero and phone-cover backgrounds (sunset-tinted c.1890 photo), HAER photos 24 and 25, and five crops of HAER sheet 3 for the survey stepper.
 
 ## How it behaves
@@ -21,7 +21,7 @@ This build is Chapter 3 in design Variant A2, taken from the Figma "Redo" file (
 - **Reduced motion:** section rise-ins, the beam sweep, star twinkle and the gulls' flapping are off, and Run the century shows its finished frame. The scene still follows the scroll, because the reader is driving it. Crossfades and press feedback stay.
 
 ## Run it
-Open `Var1/index.html` through any static server, for example `python3 -m http.server`, or publish with GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+Open `Var1/index.html` (home) through any static server, for example `python3 -m http.server`, or publish with GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
 Fonts (Space Grotesk, Inter, JetBrains Mono, Atkinson Hyperlegible) load from Google Fonts.
 
 ## Known gaps
@@ -30,7 +30,7 @@ Fonts (Space Grotesk, Inter, JetBrains Mono, Atkinson Hyperlegible) load from Go
 - The HAER sheet 3 crops are soft. They need the high-resolution LOC scan (record ri0392, sheet 00003a).
 - Check the rights notes for HAER photos 24 and 25 (Mansfield Collection copies) before public use.
 - "Continue to chapter 04" and "← Chapter 02" point to placeholders until those chapters exist.
-- The phone screens repeat the desktop copy in shorter form, so copy edits need to be made in both places in `Var1/index.html`.
+- The phone screens repeat the desktop copy in shorter form, so copy edits need to be made in both places in `Var1/chapter-3.html`.
 
 ## Layout of the site
 

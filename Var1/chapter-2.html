@@ -13,123 +13,152 @@
 <style>
 html{scrollbar-gutter:auto!important}
 .reveal{opacity:1!important;transform:none!important}
+body{background:#f8eee4}
 .content::before{display:none}
-.stat .num{white-space:nowrap;font-size:2.7rem}
-.nav,.cmenu,.cm-scrim{display:none!important}
-.photos.p3{grid-template-columns:2fr 1fr;align-items:start}
-.photo--band img{aspect-ratio:16/6.4;object-position:50% 52%}
-.split--img{grid-template-columns:1.25fr .75fr}
-.split{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-top:8px}
-.split .col{display:flex;flex-direction:column;gap:18px}
-.split .col p{color:var(--muted);font-size:1.08rem;line-height:1.65}
-.split .col p.source{font-size:12px;line-height:1.6}
-.split .col p strong{color:#fff;font-weight:600}
-.photo--tall img{aspect-ratio:auto;object-fit:contain;background:#0c0b15}
-.photo--plain img{aspect-ratio:auto}
-.quote{padding:40px 44px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(135deg,rgba(253,117,168,.16),rgba(143,116,224,.08)),var(--ink-2)}
-.quote p{font:600 clamp(1.6rem,2.6vw,2.2rem)/1.2 var(--display);letter-spacing:-.02em;max-width:30ch;text-wrap:balance}
-.diagram{padding:22px;display:flex;flex-direction:column;gap:16px}
-.diagram svg{display:block;border-radius:12px}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.fact{padding:24px;display:flex;flex-direction:column;gap:10px}
-.fact h3{font:700 1.3rem/1.15 var(--display);letter-spacing:-.01em}
-.fact p{color:var(--muted);font-size:.95rem;line-height:1.55}
-.forces{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.force .num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font:700 1rem var(--display);letter-spacing:0}
-.force .ms-head{color:var(--pink)}
-.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.figs .fig{padding:26px 24px;display:flex;flex-direction:column;gap:8px}
-.figs .fig b{font:600 2.6rem/1 var(--display);letter-spacing:-.03em;background:linear-gradient(120deg,var(--sun),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
-.figs .fig span{color:var(--muted);font-size:.95rem;line-height:1.45}
-.ctable{padding:12px 32px 20px}
-.ctable td{text-align:right}.ctable thead th{text-align:right}.ctable thead th:first-child{text-align:left}
-.ctable tbody th{color:var(--text)!important;font-family:var(--sans)!important;font-size:1rem!important;letter-spacing:0!important}
-.ctable td{font-size:1.15rem}
-.note{color:#fff;font:600 1.25rem/1.4 var(--display);max-width:44ch;border-left:3px solid var(--pink);padding-left:20px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.photos.three{grid-template-columns:1fr 1fr}
+.hills{background:#f8eee4}
+.content .section h3.sx-h3{font:500 28px/1.2 var(--display);letter-spacing:-.01em;color:var(--p-ink)}
+.content .section p.body{color:var(--p-body);font:400 18px/1.67 var(--sans);max-width:640px}
+.sx-split{display:grid;grid-template-columns:minmax(0,560px) minmax(0,600px);justify-content:space-between;gap:64px;margin-top:40px;align-items:start}
+.sx-split .col{display:flex;flex-direction:column;gap:20px}
+.sx-split .col p{color:var(--p-body);font:400 18px/1.67 var(--sans)}
+.sx-split .col p.source{font:400 13px/1.5 var(--sans);color:var(--p-faint);margin-top:8px}
+.sx-two{display:grid;grid-template-columns:1fr 1px 1fr;margin-top:48px}
+.sx-two::before{content:"";grid-column:2;grid-row:1 / span 9;background:var(--p-rule)}
+.sx-two > p{color:var(--p-body);font:400 17px/1.65 var(--sans);padding-right:clamp(24px,4.2vw,60px)}
+.sx-two > p:nth-child(even){grid-column:3;padding:0 0 0 clamp(24px,4.2vw,60px)}
+.sx-two > p:nth-child(odd){grid-column:1}
+.sx-two > p + p{margin-top:0}
+.sx-two > p:nth-child(n+3){margin-top:20px}
+.content .photo{display:grid;gap:12px;margin:0}
+.content .photo img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:fill}
+.content .photo figcaption{color:var(--p-faint);font:400 12px/1.5 var(--mono);letter-spacing:.02em}
+.content .sx-band img{aspect-ratio:16/6.4;object-fit:cover;object-position:50% 52%}
+.sx-photos{display:grid;grid-template-columns:2fr 1fr;gap:40px 32px;margin-top:72px;align-items:start}
+.sx-photos.even{grid-template-columns:1fr 1fr}
+.sx-quote{margin:48px 0 0;max-width:880px;display:grid;gap:14px}
+.sx-quote p{font:500 clamp(1.9rem,2.8vw,2.5rem)/1.2 var(--display);letter-spacing:-.02em;color:var(--p-plum);text-wrap:balance}
+.sx-quote figcaption{color:var(--p-faint);font:400 13px/1.5 var(--sans)}
+.sx-fig{margin:56px 0 0;display:grid;gap:14px}
+.sx-fig__k{display:flex;gap:16px;align-items:baseline;color:var(--p-label);font:400 13px/1.3 var(--mono);letter-spacing:.02em}
+.sx-fig__k span{color:var(--p-faint)}
+.sx-fig svg{display:block;width:100%;height:auto}
+.sx-rows{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--p-rule);margin-top:72px}
+.sx-rows.two{grid-template-columns:repeat(2,1fr)}
+.sx-rows > *{padding:24px 28px 28px 0;display:flex;flex-direction:column;gap:8px}
+.sx-rows > * + *{border-left:1px solid var(--p-hair);padding-left:28px}
+.sx-rows.two > :nth-child(3){border-left:0;padding-left:0}
+.sx-rows.two > :nth-child(n+3){border-top:1px solid var(--p-hair)}
+.sx-k{color:var(--p-label);font:400 12px/1.3 var(--mono);letter-spacing:.02em}
+.sx-rows h3{font:500 22px/1.2 var(--display);letter-spacing:-.01em;color:var(--p-ink)}
+.sx-rows p{color:var(--p-body);font:400 15px/1.55 var(--sans)}
+.sx-rows p.sx-k,.sx-studies p.sx-k{color:var(--p-label);font:400 12px/1.3 var(--mono);letter-spacing:.02em}
+.sx-force .sx-n{font:500 32px/1 var(--display);color:var(--p-hot)}
+.sx-force h3{font-size:26px}
+.sx-force dl{display:grid;grid-template-columns:96px 1fr;gap:6px 12px;margin-top:10px;padding-top:12px;border-top:1px solid var(--p-hair)}
+.sx-force dt{color:var(--p-faint);font:400 12px/1.5 var(--mono);letter-spacing:.02em}
+.sx-force dd{color:var(--p-ink);font:500 15px/1.45 var(--sans)}
+.sx-note{margin-top:48px;max-width:760px;font:500 26px/1.3 var(--display);letter-spacing:-.01em;color:var(--p-plum)}
+.sx-figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--p-rule);margin-top:48px}
+.sx-figs > div{padding:24px 24px 0 0;display:flex;flex-direction:column;gap:10px}
+.sx-figs > div + div{border-left:1px solid var(--p-hair);padding-left:24px}
+.sx-figs b{font:500 56px/1 var(--display);letter-spacing:-.03em;color:var(--p-plum)}
+.sx-figs > div:first-child b{color:var(--p-hot)}
+.sx-figs span{color:var(--p-body);font:400 15px/1.5 var(--sans)}
+.sx-studies{display:grid;border-top:1px solid var(--p-rule)}
+.sx-studies article{padding:22px 0 24px;border-bottom:1px solid var(--p-hair);display:grid;gap:6px}
+.sx-studies h3{font:500 26px/1.2 var(--display);color:var(--p-ink)}
+.sx-studies p{color:var(--p-body);font:400 16px/1.6 var(--sans)}
+.sx-table{width:100%;border-collapse:collapse;margin-top:40px;font-family:var(--sans)}
+.sx-table th,.sx-table td{padding:16px 0;border-bottom:1px solid var(--p-hair);text-align:right;color:var(--p-ink);font-size:18px}
+.sx-table thead th{color:var(--p-faint);font:400 13px/1.3 var(--mono);letter-spacing:.02em;border-bottom:1px solid var(--p-rule)}
+.sx-table th:first-child{text-align:left}
+.sx-table tbody th{font:400 17px/1.4 var(--sans);color:var(--p-body)}
+.sx-table tbody tr:last-child th,.sx-table tbody tr:last-child td{border-bottom-color:var(--p-rule)}
+.content .source{margin-top:28px}
+.content .sources{margin-top:72px}
+.nav,.nav.solid{background:rgba(248,238,228,.92)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#4a2a4e!important;border-bottom:1px solid rgba(74,42,78,.14)!important;padding-top:12px!important;padding-bottom:12px!important}
+.sx-hero{position:relative;background:#2e1f38;color:#f8eee4;padding:clamp(120px,16vw,190px) clamp(20px,6vw,96px) clamp(56px,8vw,96px);overflow:hidden}
+.sx-hero::after{content:"";position:absolute;right:clamp(24px,10vw,160px);bottom:-70px;width:200px;height:200px;border-radius:50%;background:#f2c14e;opacity:.9}
+.sx-hero__k{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f2c14e;margin:0 0 20px}
+.sx-hero h1{font:500 clamp(2.6rem,6vw,5rem)/1.05 var(--display);letter-spacing:-.02em;margin:0;max-width:16ch;position:relative;z-index:1}
 </style></head>
-<body>
-
-
-<!-- ============ DESKTOP chrome over the scene ============ -->
+<body class="paper">
 <nav class="nav" id="nav" aria-label="Chapter">
-  <a class="brand" href="#top">The Moving Bluff</a>
-  <ul class="nav-links"><li><a href="#s1">Four forces</a></li><li><a href="#s2">Slow vs sudden</a></li><li><a href="#s3">Rain</a></li><li><a href="#s4">The sea</a></li><li><a href="#s5">Projections</a></li></ul>
+  <a class="brand" href="index.html">The Moving Bluff</a>
+  <ul class="nav-links"><li><a href="#s1">Forces</a></li><li><a href="#s2">Waves</a></li><li><a href="#s3">Rain</a></li><li><a href="#s4">Seas</a></li></ul>
   <span class="nav-cta">Chapter 2 of 6</span>
   <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
     <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><clipPath id="v1-hz"><rect x="0" y="0" width="32" height="19"/></clipPath><circle class="ic-sun" cx="16" cy="19" r="8" clip-path="url(#v1-hz)"/><path d="M3 19.5h26" stroke-width="2.2" stroke-linecap="round"/><path class="ic-w1" d="M8 24.5h16" stroke-width="2" stroke-linecap="round"/><path class="ic-w2" d="M12 29h8" stroke-width="2" stroke-linecap="round"/></g></svg>
   </button>
 </nav>
-
 <div class="cm-scrim" data-cm-close hidden></div>
 <aside class="cmenu" id="cmenu" aria-label="Chapters" inert>
   <div class="cm-glow" aria-hidden="true"></div>
   <div class="cm-top"><p class="cm-kicker">The Moving Bluff</p><button class="cm-close" type="button" data-cm-close aria-label="Close menu"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9l14 14M23 9L9 23" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
   <nav aria-label="Chapters"><ol class="cm-list">
-      <li><a href="#chapter-1"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
-      <li><a href="#top" aria-current="page"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span><span class="cm-here">You are here</span></a></li>
-      <li><a href="#chapter-3"><span class="cm-n">03</span><span class="cm-t">Chapter 3</span></a></li>
+      <li><a href="chapter-1.html"><span class="cm-n">01</span><span class="cm-t">Chapter 1</span></a></li>
+      <li><a href="chapter-2.html" aria-current="page"><span class="cm-n">02</span><span class="cm-t">Chapter 2</span><span class="cm-here">You are here</span></a></li>
+      <li><a href="chapter-3.html"><span class="cm-n">03</span><span class="cm-t">Chapter 3</span></a></li>
       <li><a href="#chapter-4"><span class="cm-n">04</span><span class="cm-t">Chapter 4</span></a></li>
       <li><a href="#chapter-5"><span class="cm-n">05</span><span class="cm-t">Chapter 5</span></a></li>
       <li><a href="#chapter-6"><span class="cm-n">06</span><span class="cm-t">Chapter 6</span></a></li>
       <li class="cm-src"><a href="#sources"><span class="cm-n">§</span><span class="cm-t">Sources</span></a></li>
   </ol></nav>
-  <p class="cm-foot">Chapter 2 of 6 · What wears it down</p>
+  <p class="cm-foot">Chapter 2 of 6<br>What wears it down</p>
 </aside>
-
-
+<header class="sx-hero" id="top"><p class="sx-hero__k">Chapter 2 of 6</p><h1>What wears it down</h1></header>
 <main class="content">
-<dl class="stats reveal"><div class="stat"><dd class="num">4</dd><dt class="label">Erosion forces, named<br>in a 1985 report</dt></div><div class="stat"><dd class="num">39–42 in</dd><dt class="label">Of rain and snow<br>a year on the island</dt></div><div class="stat"><dd class="num">+60%</dd><dt class="label">Extreme rain events in<br>the Northeast since 1958</dt></div><div class="stat"><dd class="num">10+ in</dd><dt class="label">Of sea-level rise<br>since 1930</dt></div></dl>
+<div class="hills" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#e8a28c" d="M0 150C240 128 480 172 720 150C960 128 1200 128 1440 154V0H0Z"/><path fill="#c97b8c" d="M0 104C240 86 480 122 720 104C960 86 1200 86 1440 108V0H0Z"/><path fill="#8e5a7c" d="M0 56C240 42 480 70 720 56C960 42 1200 42 1440 60V0H0Z"/></svg></div>
 <section class="section" id="s1">
-  <p class="kicker mono reveal">// 01 — The four erosion forces</p>
+  <p class="kicker mono reveal">The four erosion forces</p>
   <h2 class="reveal">Four forces, top to bottom.</h2>
   <p class="intro reveal">A geological report by LeMessurier Associates of Cambridge, Massachusetts (1985) names four forces at work on the bluff. The resilience plan works through them in order, from the top of the bluff down to the sea.</p>
-  <figure class="card diagram reveal"><div class="card__head"><p class="mono label-light">Where each force works</p><span class="pill pill--light mono">Illustrative</span></div><svg viewBox="0 0 1100 440" width="100%" role="img" aria-label="Illustrative cross-section showing where the four erosion forces work: rain on the bare face, runoff spilling over the top edge, seepage breaking out where the layers meet the face, and waves at the base." xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fc"><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z"/></clipPath></defs><rect width="1100" height="440" fill="#110f1d"/><rect x="690" y="384" width="410" height="56" fill="#2b2850"/><g clip-path="url(#fc)"><rect width="1100" height="248" fill="#f2b48a"/><rect y="248" width="1100" height="440" fill="#8c5a86"/></g><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z" fill="none" stroke="#2a1631" stroke-width="2"/><path d="M0,110 L560,110" stroke="#7c9a62" stroke-width="6"/><path d="M610,20 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M632,34 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M654,48 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M676,20 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M698,34 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M720,48 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M742,20 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M764,34 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M786,48 l-12,40" stroke="#8fd0ff" stroke-width="2.4" stroke-linecap="round"/><path d="M300,104 C420,100 520,102 566,112 C592,118 606,140 612,168" stroke="#8fd0ff" stroke-width="3.4" fill="none" stroke-dasharray="16 8" stroke-linecap="round"/><path d="M120,236 L652,236" stroke="#8fd0ff" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/><path d="M662,238 q14,6 16,24" stroke="#8fd0ff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1060,392 C1000,384 940,400 880,392 C840,386 800,398 770,390" stroke="#110f1d" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9"/><path d="M1040,406 C1000,398 940,414 880,406 C840,400 800,412 770,404" stroke="#110f1d" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M1020,420 C1000,412 940,428 880,420 C840,414 800,426 770,418" stroke="#110f1d" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.5"/><circle cx="700" cy="150" r="17" fill="#fd75a8"/><text x="700" y="156" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">1</text><text x="730" y="146" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#ece8f5" text-anchor="start">Rain</text><text x="730" y="166" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#ece8f5" text-anchor="start">hits the bare face</text><circle cx="500" cy="76" r="17" fill="#fd75a8"/><text x="500" y="82" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">2</text><text x="300" y="50" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#ece8f5" text-anchor="start">Runoff</text><text x="300" y="70" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#ece8f5" text-anchor="start">pours over the edge</text><circle cx="360" cy="236" r="17" fill="#fd75a8"/><text x="360" y="242" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">3</text><text x="120" y="288" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#ece8f5" text-anchor="start">Seepage</text><text x="120" y="308" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#ece8f5" text-anchor="start">springs burst from the cliff</text><circle cx="860" cy="362" r="17" fill="#fd75a8"/><text x="860" y="368" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">4</text><text x="890" y="330" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#ece8f5" text-anchor="start">Waves</text><text x="890" y="350" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#ece8f5" text-anchor="start">eat the base</text><text x="24" y="70" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#a39cbc" text-anchor="start" letter-spacing="1.2">TOP OF THE BLUFF</text></svg></figure>
-  <div class="forces"><article class="ms-card force reveal"><div class="ms-head mono"><span class="num">1</span><span class="ms-tag">Rain</span></div>
-      <h3>Rain hits the face</h3><p>Raindrops strike the bare face of the bluff, knocking loose sand and gravel and washing it downhill.</p><dl class="ms-metrics"><div><dt>How fast</dt><dd>A little at a time, every storm</dd></div><div><dt>On site</dt><dd>Fresh grooves and loose sand at the foot of the face</dd></div></dl></article><article class="ms-card force reveal"><div class="ms-head mono"><span class="num">2</span><span class="ms-tag">Runoff</span></div>
-      <h3>Runoff pours over the edge</h3><p>Water that lands on the ground above sheets toward the cliff and spills over the top, cutting gullies into the face.</p><dl class="ms-metrics"><div><dt>How fast</dt><dd>Worst when heavy rain falls fast</dd></div><div><dt>On site</dt><dd>Gullies cut down from the top edge</dd></div></dl></article><article class="ms-card force reveal"><div class="ms-head mono"><span class="num">3</span><span class="ms-tag">Seepage</span></div>
-      <h3>Springs burst from the cliff</h3><p>Groundwater soaks down through the loose upper layers and breaks out of the cliff face as springs, washing material out from inside.</p><dl class="ms-metrics"><div><dt>How fast</dt><dd>Worse after wet winters and springs</dd></div><div><dt>On site</dt><dd>Dark, wet patches where the layers meet</dd></div></dl></article><article class="ms-card force reveal"><div class="ms-head mono"><span class="num">4</span><span class="ms-tag">Waves</span></div>
-      <h3>Waves eat the base</h3><p>Waves pound the base of the bluff and carry away what falls. Undercut from below, the cliff above eventually comes down.</p><dl class="ms-metrics"><div><dt>How fast</dt><dd>Slow and steady, until a big storm does it all at once</dd></div><div><dt>On site</dt><dd>A steep, freshly cut toe at the base of the bluff</dd></div></dl></article></div>
-  <p class="note reveal">Stopping one force is not enough. A measure that controls surface runoff still leaves waves eroding the bluff from below.</p>
-  <p class="source mono">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 22, 31, citing LeMessurier Associates 1985 and CRMC 2001; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
+  <figure class="sx-fig reveal"><p class="sx-fig__k">Where each force works <span>Illustrative</span></p><svg viewBox="0 0 1100 440" width="100%" role="img" aria-label="Illustrative cross-section showing where the four erosion forces work: rain on the bare face, runoff spilling over the top edge, seepage breaking out where the layers meet the face, and waves at the base." xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="fc"><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z"/></clipPath></defs><rect width="1100" height="440" fill="#f8eee4"/><rect x="690" y="384" width="410" height="56" fill="#2e1f38"/><g clip-path="url(#fc)"><rect width="1100" height="248" fill="#e8a28c"/><rect y="248" width="1100" height="440" fill="#8e5a7c"/></g><path d="M0,110 L560,110 C600,112 624,150 640,200 L676,290 C690,330 716,356 760,368 L800,372 L800,440 L0,440 Z" fill="none" stroke="#2a1a2c" stroke-width="2"/><path d="M0,110 L560,110" stroke="#7c9a62" stroke-width="6"/><path d="M610,20 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M632,34 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M654,48 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M676,20 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M698,34 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M720,48 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M742,20 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M764,34 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M786,48 l-12,40" stroke="#3a78a8" stroke-width="2.4" stroke-linecap="round"/><path d="M300,104 C420,100 520,102 566,112 C592,118 606,140 612,168" stroke="#3a78a8" stroke-width="3.4" fill="none" stroke-dasharray="16 8" stroke-linecap="round"/><path d="M120,236 L652,236" stroke="#3a78a8" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/><path d="M662,238 q14,6 16,24" stroke="#3a78a8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M1060,392 C1000,384 940,400 880,392 C840,386 800,398 770,390" stroke="#f8eee4" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.9"/><path d="M1040,406 C1000,398 940,414 880,406 C840,400 800,412 770,404" stroke="#f8eee4" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7"/><path d="M1020,420 C1000,412 940,428 880,420 C840,414 800,426 770,418" stroke="#f8eee4" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.5"/><circle cx="700" cy="150" r="17" fill="#d9507a"/><text x="700" y="156" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">1</text><text x="730" y="146" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#2a1a2c" text-anchor="start">Rain</text><text x="730" y="166" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#2a1a2c" text-anchor="start">hits the bare face</text><circle cx="500" cy="76" r="17" fill="#d9507a"/><text x="500" y="82" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">2</text><text x="300" y="50" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#2a1a2c" text-anchor="start">Runoff</text><text x="300" y="70" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#2a1a2c" text-anchor="start">pours over the edge</text><circle cx="360" cy="236" r="17" fill="#d9507a"/><text x="360" y="242" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">3</text><text x="120" y="288" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">Seepage</text><text x="120" y="308" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#ffffff" text-anchor="start">springs burst from the cliff</text><circle cx="860" cy="362" r="17" fill="#d9507a"/><text x="860" y="368" font-family="Space Grotesk" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">4</text><text x="890" y="330" font-family="Space Grotesk" font-size="18" font-weight="700" fill="#2a1a2c" text-anchor="start">Waves</text><text x="890" y="350" font-family="Space Grotesk" font-size="14" font-weight="400" fill="#2a1a2c" text-anchor="start">eat the base</text><text x="24" y="70" font-family="JetBrains Mono" font-size="12" font-weight="500" fill="#8a7480" text-anchor="start" letter-spacing="1.2">TOP OF THE BLUFF</text></svg></figure>
+  <div class="sx-rows two reveal"><article class="sx-force"><p class="sx-n">1</p><p class="sx-k">Rain</p><h3>Rain hits the face</h3><p>Raindrops strike the bare face of the bluff, knocking loose sand and gravel and washing it downhill.</p>
+      <dl><dt>How fast</dt><dd>A little at a time, every storm</dd><dt>On site</dt><dd>Fresh grooves and loose sand at the foot of the face</dd></dl></article><article class="sx-force"><p class="sx-n">2</p><p class="sx-k">Runoff</p><h3>Runoff pours over the edge</h3><p>Water that lands on the ground above sheets toward the cliff and spills over the top, cutting gullies into the face.</p>
+      <dl><dt>How fast</dt><dd>Worst when heavy rain falls fast</dd><dt>On site</dt><dd>Gullies cut down from the top edge</dd></dl></article><article class="sx-force"><p class="sx-n">3</p><p class="sx-k">Seepage</p><h3>Springs burst from the cliff</h3><p>Groundwater soaks down through the loose upper layers and breaks out of the cliff face as springs, washing material out from inside.</p>
+      <dl><dt>How fast</dt><dd>Worse after wet winters and springs</dd><dt>On site</dt><dd>Dark, wet patches where the layers meet</dd></dl></article><article class="sx-force"><p class="sx-n">4</p><p class="sx-k">Waves</p><h3>Waves eat the base</h3><p>Waves pound the base of the bluff and carry away what falls. Undercut from below, the cliff above eventually comes down.</p>
+      <dl><dt>How fast</dt><dd>Slow and steady, until a big storm does it all at once</dd><dt>On site</dt><dd>A steep, freshly cut toe at the base of the bluff</dd></dl></article></div>
+  <p class="sx-note reveal">Stopping one force is not enough. A measure that controls surface runoff still leaves waves eroding the bluff from below.</p>
+  <p class="source">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 22, 31, citing LeMessurier Associates 1985 and CRMC 2001; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
 </section>
-<section class="statement reveal" aria-label="Statement"><p class="statement__head">Slow and steady, then all at&nbsp;once.</p><p class="mono statement__sub">Waves wear the base every day · storm surge strikes in bursts</p></section>
+<section class="statement" aria-label="Statement"><div class="statement__in reveal"><p class="statement__head">Slow and steady, then all at&nbsp;once.</p><p class="statement__sub">Waves wear the base every day · storm surge strikes in bursts</p></div><span class="statement__sun" aria-hidden="true"></span></section>
+<div class="band band--sand">
 <section class="section" id="s2">
-  <p class="kicker mono reveal">// 02 — Slow versus sudden</p>
+  <p class="kicker mono reveal">Slow versus sudden</p>
   <h2 class="reveal">Waves wear. Storms strike.</h2>
-  <div class="split">
-    <div class="col">
-      <div class="studies" style="grid-template-columns:1fr;margin:0"><article class="card study reveal"><p class="mono violet">Slow</p><h3>Wave action</h3><p>Wave action gradually erodes and reshapes the coastline at a relatively constant rate. It plays the most direct and frequent role in coastal erosion, and changes in tidal range and rising sea levels let waves reach farther.</p></article><article class="card study reveal"><p class="mono violet">Sudden</p><h3>Storm surge</h3><p>Storm surge is episodic and intense, causing sudden and potentially large-scale erosion during extreme weather.</p></article></div>
-      <p>Research has also found that wave height matters significantly more than sea level rise when determining future rates of coastal bluff erosion.</p><p>Coastal erosion is the gradual movement of the coastline inland due to ocean waves and currents. Wind, waves, and longshore currents carry sediment along the coast or out to sea.</p><p>The lighthouse stands approximately 157 feet above sea level, beyond the direct reach of storm surge. Instead, surge and rising sea levels damage the bluff by attacking its base.</p>
-      <p class="source mono">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 3, 14, 22, 24, citing Jacobs 2025, Hackney et al. 2015 and Pang et al. 2023.</p>
-    </div>
-    <figure class="card photo photo--plain reveal"><img src="../images/ch2-sheet2-1988.jpg" width="682" height="1024" alt="HAER drawing sheet: a map of Block Island with Southeast Light marked, a regional location map, and the 1988 site plan of the light station along the Mohegan Bluffs."><figcaption class="mono">Site and cliff edge, showing erosion (includes a 10–12 × 50–100 ft section lost since 1982) · HAER sheet 2 of 12, 1988 · Library of Congress</figcaption></figure>
+  <div class="sx-split">
+    <div class="col"><div class="sx-studies"><article><p class="sx-k">Slow</p><h3>Wave action</h3><p>Wave action gradually erodes and reshapes the coastline at a relatively constant rate. It plays the most direct and frequent role in coastal erosion, and changes in tidal range and rising sea levels let waves reach farther.</p></article><article><p class="sx-k">Sudden</p><h3>Storm surge</h3><p>Storm surge is episodic and intense, causing sudden and potentially large-scale erosion during extreme weather.</p></article></div><p>Research has also found that wave height matters significantly more than sea level rise when determining future rates of coastal bluff erosion.</p><p>Coastal erosion is the gradual movement of the coastline inland due to ocean waves and currents. Wind, waves, and longshore currents carry sediment along the coast or out to sea.</p><p>The lighthouse stands approximately 157 feet above sea level, beyond the direct reach of storm surge. Instead, surge and rising sea levels damage the bluff by attacking its base.</p><p class="source">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 3, 14, 22, 24, citing Jacobs 2025, Hackney et al. 2015 and Pang et al. 2023.</p></div>
+    <figure class="photo  reveal"><img src="../images/ch2-sheet2-1988.jpg" width="682" height="1024" alt="HAER drawing sheet: a map of Block Island with Southeast Light marked, a regional location map, and the 1988 site plan of the light station along the Mohegan Bluffs."><figcaption>Site and cliff edge, showing erosion (includes a 10–12 × 50–100 ft section lost since 1982) · HAER sheet 2 of 12, 1988 · Library of Congress</figcaption></figure>
   </div>
 </section>
+</div>
 <section class="section" id="s3">
-  <p class="kicker mono reveal">// 03 — Rain and groundwater: the trends</p>
+  <p class="kicker mono reveal">Rain and groundwater: the trends</p>
   <h2 class="reveal">Wetter, and in bigger bursts.</h2>
-  <div class="figs"><div class="card fig reveal"><b>16%</b><span>more rain and snow a year in Rhode Island since 1950</span></div><div class="card fig reveal"><b>2×</b><span>as many 2-inch, 24-hour rainstorms since the mid-20th century</span></div><div class="card fig reveal"><b>60%</b><span>more extreme precipitation events in the Northeast since 1958</span></div><div class="card fig reveal"><b>4–6 in</b><span>more precipitation a year projected by mid-century</span></div></div>
-  <div class="two"><p class="intro">Block Island receives approximately 39–42 inches of precipitation annually, slightly below Rhode Island’s statewide average of 45 inches. July is the driest month at about 2.6 inches; March and December are the wettest at 4.5–5.5 inches. Autumn and winter bring more storms, including nor’easters.</p><p class="intro">The greatest increases are expected in winter and spring. Under high emissions, winter precipitation could rise by 10–15%. Storms producing more than 3 inches of rain in 24 hours are also expected to become more frequent, raising the risk of accelerated bluff erosion when heavy rain comes with storm surge.</p><p class="intro">Wetter winters and springs allow more groundwater to soak into the bluff, destabilizing slopes and increasing the likelihood of block slump events. Summer droughts followed by intense thunderstorms can also produce rapid surface runoff.</p><p class="intro">Drainage around the lighthouse matters too. Water should flow away from the structure without creating concentrated runoff that could affect foundations, surrounding ground levels, or the bluff itself.</p></div>
-  <p class="source mono">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 20, 21, 23, citing USGCRP 2023; Cyclical Maintenance Plan (AECOM, 2026), p. 23.</p>
-  <div class="photos"><figure class="card photo reveal"><img src="../images/ch2-station-55.jpg" width="966" height="774" alt="The brick keeper’s house and lantern beside a gravel lot and utility pole, with the ocean on the horizon."><figcaption class="mono">2015 · the land above the bluff, where runoff starts, looking southeast · HAER, Library of Congress</figcaption></figure><figure class="card photo reveal"><img src="../images/ch2-station-58.jpg" width="964" height="766" alt="The lighthouse and keeper’s house at the left of a wide, level lawn that runs out to the Atlantic."><figcaption class="mono">2015 · the lighthouse, the Mohegan Bluffs and the Atlantic, looking east · HAER, Library of Congress</figcaption></figure></div>
+  <div class="sx-figs reveal"><div><b>16%</b><span>more rain and snow a year in Rhode Island since 1950</span></div><div><b>2×</b><span>as many 2-inch, 24-hour rainstorms since the mid-20th century</span></div><div><b>60%</b><span>more extreme precipitation events in the Northeast since 1958</span></div><div><b>4–6 in</b><span>more precipitation a year projected by mid-century</span></div></div>
+  <div class="sx-two reveal"><p>Block Island receives approximately 39–42 inches of precipitation annually, slightly below Rhode Island’s statewide average of 45 inches. July is the driest month at about 2.6 inches; March and December are the wettest at 4.5–5.5 inches. Autumn and winter bring more storms, including nor’easters.</p><p>The greatest increases are expected in winter and spring. Under high emissions, winter precipitation could rise by 10–15%. Storms producing more than 3 inches of rain in 24 hours are also expected to become more frequent, raising the risk of accelerated bluff erosion when heavy rain comes with storm surge.</p><p>Wetter winters and springs allow more groundwater to soak into the bluff, destabilizing slopes and increasing the likelihood of block slump events. Summer droughts followed by intense thunderstorms can also produce rapid surface runoff.</p><p>Drainage around the lighthouse matters too. Water should flow away from the structure without creating concentrated runoff that could affect foundations, surrounding ground levels, or the bluff itself.</p></div>
+  <p class="source">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 20, 21, 23, citing USGCRP 2023; Cyclical Maintenance Plan (AECOM, 2026), p. 23.</p>
+  <div class="sx-photos even"><figure class="photo  reveal"><img src="../images/ch2-station-55.jpg" width="966" height="774" alt="The brick keeper’s house and lantern beside a gravel lot and utility pole, with the ocean on the horizon."><figcaption>2015 · the land above the bluff, where runoff starts, looking southeast · HAER, Library of Congress</figcaption></figure><figure class="photo  reveal"><img src="../images/ch2-station-58.jpg" width="964" height="766" alt="The lighthouse and keeper’s house at the left of a wide, level lawn that runs out to the Atlantic."><figcaption>2015 · the lighthouse, the Mohegan Bluffs and the Atlantic, looking east · HAER, Library of Congress</figcaption></figure></div>
 </section>
+<div class="band band--sand">
 <section class="section" id="s4">
-  <p class="kicker mono reveal">// 04 — Waves and the sea: the trends</p>
+  <p class="kicker mono reveal">Waves and the sea: the trends</p>
   <h2 class="reveal">Higher seas, stronger storms.</h2>
-  <div class="figs"><div class="card fig reveal"><b>10+ in</b><span>of sea-level rise along coastal Rhode Island since 1930</span></div><div class="card fig reveal"><b>10–12 in</b><span>more projected by 2050</span></div><div class="card fig reveal"><b>1–4 ft</b><span>more by 2100 under higher emissions</span></div><div class="card fig reveal"><b>6–8 ft</b><span>storm surge possible as hurricanes intensify</span></div></div>
-  <div class="two"><p class="intro">Sea level along coastal Rhode Island has risen faster than the global average, with Block Island experiencing similar trends. Rising seas will accelerate bluff erosion and increase the frequency of block slump events along the Mohegan Bluffs, where loose glacial sediments are especially vulnerable to wave action and groundwater saturation.</p><p class="intro">Hurricanes are projected to become more intense, with Category 3+ storms becoming more frequent. Nor’easters and winter storms regularly bring sustained winds of 20–30 mph with gusts over 50 mph to Block Island.</p><p class="intro">Repeated freeze–thaw cycles also contribute to erosion. Future winters are expected to bring less snow, but freezing rain and ice storms may become more common as temperatures hover around freezing.</p></div>
-  <p class="source mono">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 21, 24, 25; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
+  <div class="sx-figs reveal"><div><b>10+ in</b><span>of sea-level rise along coastal Rhode Island since 1930</span></div><div><b>10–12 in</b><span>more projected by 2050</span></div><div><b>1–4 ft</b><span>more by 2100 under higher emissions</span></div><div><b>6–8 ft</b><span>storm surge possible as hurricanes intensify</span></div></div>
+  <div class="sx-two reveal"><p>Sea level along coastal Rhode Island has risen faster than the global average, with Block Island experiencing similar trends. Rising seas will accelerate bluff erosion and increase the frequency of block slump events along the Mohegan Bluffs, where loose glacial sediments are especially vulnerable to wave action and groundwater saturation.</p><p>Hurricanes are projected to become more intense, with Category 3+ storms becoming more frequent. Nor’easters and winter storms regularly bring sustained winds of 20–30 mph with gusts over 50 mph to Block Island.</p><p>Repeated freeze–thaw cycles also contribute to erosion. Future winters are expected to bring less snow, but freezing rain and ice storms may become more common as temperatures hover around freezing.</p></div>
+  <p class="source">Sources: Long-term Resilience Plan (AECOM, 2026), pp. 21, 24, 25; Cyclical Maintenance Plan (AECOM, 2026), p. 26.</p>
 </section>
+</div>
 <section class="section" id="s5">
-  <p class="kicker mono reveal">// 05 — Projected climate changes</p>
+  <p class="kicker mono reveal">Projected climate changes</p>
   <h2 class="reveal">Projected climate changes for Washington County.</h2>
   <p class="intro reveal">How precipitation and temperature could change across Washington County, which includes Block Island, at different levels of global warming.</p>
-  <div class="card ctable reveal"><table class="spec-table"><thead><tr><th scope="col">Indicator</th><th scope="col">1.5 °C</th><th scope="col">2 °C</th><th scope="col">3 °C</th><th scope="col">5 °C</th></tr></thead><tbody><tr><th scope="row">Change in annual precipitation (in)</th><td>4.8</td><td>5.9</td><td>9.1</td><td>14</td></tr><tr><th scope="row">Change in days with extreme precipitation</th><td>14</td><td>16</td><td>48</td><td>71</td></tr><tr><th scope="row">Change in precipitation on wettest day (in)</th><td>5.4</td><td>6.4</td><td>13</td><td>21</td></tr><tr><th scope="row">Change in average annual temperature (°F)</th><td>2.1</td><td>3.4</td><td>5.8</td><td>7.4</td></tr><tr><th scope="row">Change in days below 32 °F</th><td>−16</td><td>−25</td><td>−42</td><td>−54</td></tr></tbody></table></div>
-  <p class="source mono">Selected rows from Long-term Resilience Plan (AECOM, 2026), Table 4, p. 24; source USGCRP 2023 (NCA5). Columns are global warming levels.</p>
-  <div class="sources reveal" id="sources"><h3 class="kicker mono">// Sources</h3><ul class="mono"><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li>LeMessurier Associates, 1985; CRMC 2001; Jacobs 2025; Hackney et al. 2015; Pang et al. 2023; USGCRP 2023 (NCA5), as cited in the <i>LTR</i>.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li></ul></div>
+  <table class="sx-table reveal"><thead><tr><th scope="col">Indicator</th><th scope="col">1.5 °C</th><th scope="col">2 °C</th><th scope="col">3 °C</th><th scope="col">5 °C</th></tr></thead><tbody><tr><th scope="row">Change in annual precipitation (in)</th><td>4.8</td><td>5.9</td><td>9.1</td><td>14</td></tr><tr><th scope="row">Change in days with extreme precipitation</th><td>14</td><td>16</td><td>48</td><td>71</td></tr><tr><th scope="row">Change in precipitation on wettest day (in)</th><td>5.4</td><td>6.4</td><td>13</td><td>21</td></tr><tr><th scope="row">Change in average annual temperature (°F)</th><td>2.1</td><td>3.4</td><td>5.8</td><td>7.4</td></tr><tr><th scope="row">Change in days below 32 °F</th><td>−16</td><td>−25</td><td>−42</td><td>−54</td></tr></tbody></table>
+  <p class="source">Selected rows from Long-term Resilience Plan (AECOM, 2026), Table 4, p. 24; source USGCRP 2023 (NCA5). Columns are global warming levels.</p>
+  <div class="sources reveal"><h3 class="kicker mono">Sources</h3><ul><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li>LeMessurier Associates, 1985; CRMC 2001; Jacobs 2025; Hackney et al. 2015; Pang et al. 2023; USGCRP 2023 (NCA5), as cited in the <i>LTR</i>.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li></ul></div>
 </section>
-<section class="cta reveal" aria-labelledby="h-next"><p class="kicker mono">// Next — Chapter 03</p><h2 id="h-next">A century of retreat.</h2><div class="btns"><a class="btn btn--line" href="#prev">← Chapter 01</a><a class="btn btn--light" href="#chapter-3">Chapter 03 <span aria-hidden="true">→</span></a></div></section><footer class="foot mono"><span>The Moving Bluff · Block Island Southeast Lighthouse · Chapter 2 of 6</span></footer></main>
+<div class="band band--sand band--end"><section class="cta reveal" aria-labelledby="h-next"><p class="kicker mono">Next · Chapter 03</p><h2 id="h-next">A century of retreat.</h2><div class="btns"><a class="btn btn--line" href="chapter-1.html">← Chapter 01</a><a class="btn btn--ink" href="chapter-3.html">Chapter 03 <span aria-hidden="true">→</span></a></div></section><footer class="foot"><span>The Moving Bluff · Block Island Southeast Lighthouse · Chapter 2 of 6</span></footer></div></main>
+<script src="app.js"></script>
 </body>
 </html>
