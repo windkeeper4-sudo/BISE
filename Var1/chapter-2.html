@@ -76,16 +76,45 @@ body{background:#f8eee4}
 .sx-table tbody tr:last-child th,.sx-table tbody tr:last-child td{border-bottom-color:var(--p-rule)}
 .content .source{margin-top:28px}
 .content .sources{margin-top:72px}
-.nav,.nav.solid{background:rgba(248,238,228,.92)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#4a2a4e!important;border-bottom:1px solid rgba(74,42,78,.14)!important;padding-top:12px!important;padding-bottom:12px!important}
-.sx-hero{position:relative;background:#2e1f38;color:#f8eee4;padding:clamp(120px,16vw,190px) clamp(20px,6vw,96px) clamp(56px,8vw,96px);overflow:hidden}
-.sx-hero::after{content:"";position:absolute;right:clamp(24px,10vw,160px);bottom:-70px;width:200px;height:200px;border-radius:50%;background:#f2c14e;opacity:.9}
-.sx-hero__k{font:500 13px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#f2c14e;margin:0 0 20px}
-.sx-hero h1{font:500 clamp(2.6rem,6vw,5rem)/1.05 var(--display);letter-spacing:-.02em;margin:0;max-width:16ch;position:relative;z-index:1}
-</style></head>
+</style>
+
+
+<style id="hero-v1">
+/* Var1 heroes (tools/ch12/hero_v1.py) */
+.hv{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:#fff}
+.hv .hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hv .hero{position:relative;z-index:2;inset:auto;padding-top:clamp(120px,17vh,156px);pointer-events:auto}
+.hv .hero h1{max-width:13ch}
+.hv #s1-w1,.hv #s1-w2,.hv #s1-w3,.hv #s1-shore{display:none}
+.hv-home .hero h1{max-width:none}
+.hv::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14%;z-index:1;pointer-events:none;background:linear-gradient(rgba(142,90,124,0),#8e5a7c)}
+.hv-home::after{background:linear-gradient(rgba(16,13,22,0),#8e5a7c)}
+.hv + main.content{margin-top:0}
+.nav{background:transparent;color:var(--plum);border-bottom:1px solid transparent}
+.nav.solid{background:rgba(248,238,228,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#2a1a2c;border-bottom-color:rgba(42,26,44,.12)}
+.hv-ch2 .hero::before{background:radial-gradient(closest-side,rgba(236,228,220,.78),rgba(236,228,220,.45) 58%,rgba(236,228,220,0))}
+.hv-home .hero::before{background:radial-gradient(closest-side,rgba(240,222,226,.75),rgba(240,222,226,.42) 58%,rgba(240,222,226,0))}
+/* phones: styles.css hides these for Chapter 3's swipe screens; these pages scroll normally */
+@media (max-width:760px){
+  html,body{height:auto;overflow:visible}
+  .nav,.content{display:block}.nav{display:flex}
+  .hv .hero{display:block;padding-top:110px}
+  .nav .nav-links,.nav .nav-cta{display:none!important}.nav .cm-btn{display:inline-grid!important;margin-left:auto}
+  .sx-split,.sx-photos,.sx-photos.even,.sx-cards,.sx-rows,.sx-rows.two,.sx-figs{grid-template-columns:1fr!important;gap:32px!important}
+  .sx-two{grid-template-columns:1fr!important}.sx-two::before{display:none}
+  .sx-two>p,.sx-two>p:nth-child(even){grid-column:1!important;padding:0!important}.sx-two>p+p{margin-top:16px!important}
+  .sx-table,.content table{display:block;overflow-x:auto}
+  .content svg,.content img{max-width:100%;height:auto}
+  .hv{min-height:600px;max-height:760px}
+  .hv .hero-art{height:100%}
+}
+.hv-ch2 .hero-art image:not(.wc-paper):not(.wc-lh){filter:saturate(.3) sepia(.15) brightness(.95)}.hv-ch2 #glint{opacity:1}.hv-ch2 #clouds{filter:brightness(.45) saturate(.4);opacity:.95}.hv-ch2 #lh1{transform:translateX(36px)}
+</style>
+</head>
 <body class="paper">
 <nav class="nav" id="nav" aria-label="Chapter">
   <a class="brand" href="index.html">The Moving Bluff</a>
-  <ul class="nav-links"><li><a href="#s1">Forces</a></li><li><a href="#s2">Waves</a></li><li><a href="#s3">Rain</a></li><li><a href="#s4">Seas</a></li></ul>
+  <ul class="nav-links"><li><a href="index.html#chapters">Chapters</a></li><li><a href="index.html#record">The survey record</a></li><li><a href="chapter-1.html#s3">About the lighthouse</a></li></ul>
   <span class="nav-cta">Chapter 2 of 6</span>
   <button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu">
     <svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><clipPath id="v1-hz"><rect x="0" y="0" width="32" height="19"/></clipPath><circle class="ic-sun" cx="16" cy="19" r="8" clip-path="url(#v1-hz)"/><path d="M3 19.5h26" stroke-width="2.2" stroke-linecap="round"/><path class="ic-w1" d="M8 24.5h16" stroke-width="2" stroke-linecap="round"/><path class="ic-w2" d="M12 29h8" stroke-width="2" stroke-linecap="round"/></g></svg>
@@ -106,7 +135,61 @@ body{background:#f8eee4}
   </ol></nav>
   <p class="cm-foot">Chapter 2 of 6<br>What wears it down</p>
 </aside>
-<header class="sx-hero" id="top"><p class="sx-hero__k">Chapter 2 of 6</p><h1>What wears it down</h1></header>
+
+
+
+<!--HERO--><section class="hv hv-ch2" id="top" aria-label="Introduction"><svg class="hero-art" aria-hidden="true" focusable="false" viewBox="0 0 750 500" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg_grad" cx="470" cy="200" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ece4dc"/><stop offset="0.12" stop-color="#d9d4d0"/><stop offset="0.35" stop-color="#b2bcc6"/><stop offset="1" stop-color="#8696a6"/></radialGradient>
+  <linearGradient id="sea" x1="0" y1="300" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#92a8b8" id="sea1"/><stop offset="1" stop-color="#47637a" id="sea2"/>
+  </linearGradient>
+  <linearGradient id="clay" x1="0" y1="180" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#d98981"/><stop offset="1" stop-color="#9c536b"/>
+  </linearGradient>
+  <linearGradient id="clay2" x1="0" y1="200" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#b86f80"/><stop offset="1" stop-color="#70375a"/>
+  </linearGradient>
+  <linearGradient id="clay3" x1="0" y1="260" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#6a4672"/><stop offset="1" stop-color="#2b2850"/>
+  </linearGradient>
+  <linearGradient id="dusk" x1="0" y1="300" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#2c2c50" id="dusk1"/><stop offset="1" stop-color="#434375" id="dusk2"/>
+  </linearGradient>
+  <radialGradient id="bg2-grad" cx="365" cy="500" r="632" gradientTransform="translate(750 552.6) rotate(180) scale(1 1.11)" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="hsla(349,94%,75%,1)"/><stop offset="0.12" stop-color="hsla(342,49%,62%,1)"/>
+    <stop offset="0.18" stop-color="hsla(328,37%,56%,1)"/><stop offset="0.33" stop-color="hsla(281,33%,48%,1)"/>
+    <stop offset="0.45" stop-color="hsla(266,38%,43%,1)"/><stop offset="0.55" stop-color="hsla(261,37%,32%,1)"/>
+    <stop offset="0.64" stop-color="hsla(253,36%,24%,1)"/><stop offset="0.72" stop-color="hsla(244,33%,19%,1)"/>
+    <stop offset="0.78" stop-color="hsla(240,33%,17%,1)"/>
+  </radialGradient>
+  <linearGradient id="nsea" x1="0" y1="300" x2="0" y2="500" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#3a2f63"/><stop offset="1" stop-color="#120e22"/>
+  </linearGradient>
+  <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+  </linearGradient>
+  <radialGradient id="lamp"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#f5c54e" stop-opacity=".7"/><stop offset="1" stop-color="#f5c54e" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fstar-tail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs><rect id="bg" width="750" height="500" fill="url(#bg_grad)"/>
+<g id="scene1">
+  <g id="clouds"><g id="cloud1" opacity="0.75"><path d="M60,120 h230" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M101,111 h127" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M140,129 h115" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g><g id="cloud2" opacity="0.75"><path d="M420,80 h180" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M452,71 h99" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M483,89 h90" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g><g id="cloud3" opacity="0.75"><path d="M250,190 h260" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M297,181 h143" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M341,199 h130" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g><g id="cloud4" opacity="0.75"><path d="M560,160 h200" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/><path d="M596,151 h110" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M630,169 h100" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".35"/></g></g>
+  <path id="s1-shore" d="M560,300 C600,288 640,284 690,290 C720,293 740,292 760,294 L760,300 Z" fill="#c98a9a"/>
+  <rect id="s1-sea" x="-60" y="300" width="870" height="500" fill="url(#sea)"/>
+  <g id="glint"><rect x="497.6" y="306" width="60" height="1.6" rx=".8" fill="#fff" opacity="0.55"/><rect x="448.7" y="313" width="44" height="1.6" rx=".8" fill="#fff" opacity="0.51"/><rect x="501.5" y="320" width="70" height="1.6" rx=".8" fill="#fff" opacity="0.47"/><rect x="460.0" y="327" width="38" height="1.6" rx=".8" fill="#fff" opacity="0.43"/><rect x="452.9" y="334" width="52" height="1.6" rx=".8" fill="#fff" opacity="0.39"/><rect x="494.8" y="341" width="30" height="1.6" rx=".8" fill="#fff" opacity="0.35"/><rect x="500.5" y="348" width="46" height="1.6" rx=".8" fill="#fff" opacity="0.31"/><rect x="473.9" y="355" width="24" height="1.6" rx=".8" fill="#fff" opacity="0.27"/></g>
+  <g id="s1-w1"><path d="M-60.0,800.0 L-60.0,336.9 L-50.0,337.2 L-40.0,338.2 L-30.0,337.8 L-20.0,338.5 L-10.0,339.4 L0.0,339.4 L10.0,340.8 L20.0,341.7 L30.0,342.7 L40.0,341.9 L50.0,342.5 L60.0,342.3 L70.0,343.4 L80.0,342.9 L90.0,341.3 L100.0,342.3 L110.0,341.6 L120.0,340.2 L130.0,339.4 L140.0,337.8 L150.0,337.0 L160.0,337.4 L170.0,336.3 L180.0,336.4 L190.0,336.7 L200.0,336.6 L210.0,337.9 L220.0,338.5 L230.0,339.9 L240.0,340.1 L250.0,341.1 L260.0,341.6 L270.0,342.5 L280.0,342.6 L290.0,342.5 L300.0,343.9 L310.0,343.8 L320.0,343.1 L330.0,342.4 L340.0,341.0 L350.0,340.2 L360.0,339.5 L370.0,338.3 L380.0,338.8 L390.0,337.6 L400.0,337.9 L410.0,336.9 L420.0,337.8 L430.0,337.8 L440.0,336.6 L450.0,337.5 L460.0,339.4 L470.0,339.4 L480.0,341.1 L490.0,340.8 L500.0,340.9 L510.0,342.5 L520.0,343.2 L530.0,342.5 L540.0,342.2 L550.0,342.5 L560.0,343.3 L570.0,342.4 L580.0,340.6 L590.0,340.1 L600.0,339.0 L610.0,338.2 L620.0,338.8 L630.0,337.1 L640.0,337.4 L650.0,337.0 L660.0,336.5 L670.0,337.6 L680.0,336.9 L690.0,338.3 L700.0,338.1 L710.0,339.4 L720.0,339.8 L730.0,340.6 L740.0,342.6 L750.0,342.9 L760.0,342.4 L770.0,343.7 L780.0,342.5 L790.0,342.6 L800.0,343.1 L810.0,342.1 L810.0,800.0 Z" fill="#cf8890"/></g>
+  <g id="s1-b3" opacity=".9"><image href="art/s1-b3.webp" x="-106.0" y="220.5" width="612.7" height="325.5" preserveAspectRatio="none"/></g>
+  <g id="s1-b2">
+    <image href="art/s1-b2.webp" x="-106.0" y="244.4" width="539.9" height="301.6" preserveAspectRatio="none"/>
+    <g id="lh1"><image class="wc-lh" href="art/lh-dusk.webp" x="89.8" y="186.0" width="60.5" height="71.0" preserveAspectRatio="none"/><rect id="lamp1" x="136.2" y="195.2" width="7.6" height="7.4" fill="#f2c28a"/></g>
+  </g>
+  <path d="M318,300 q-3,32 1,55 t-1,37" stroke="#f4efe9" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".85"/><path d="M342,318 q-3,35 1,60 t-1,40" stroke="#f4efe9" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".85"/><path d="M366,334 q-3,29 1,50 t-1,34" stroke="#f4efe9" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".85"/><g id="s1-w2"><path d="M-60.0,800.0 L-60.0,386.7 L-50.0,387.6 L-40.0,387.7 L-30.0,388.8 L-20.0,388.0 L-10.0,389.6 L0.0,390.9 L10.0,392.8 L20.0,395.8 L30.0,395.1 L40.0,397.0 L50.0,396.1 L60.0,395.9 L70.0,395.4 L80.0,395.3 L90.0,393.0 L100.0,389.6 L110.0,388.8 L120.0,387.2 L130.0,388.5 L140.0,387.9 L150.0,388.1 L160.0,388.9 L170.0,389.8 L180.0,392.0 L190.0,393.1 L200.0,393.1 L210.0,396.3 L220.0,396.3 L230.0,397.7 L240.0,397.1 L250.0,396.2 L260.0,395.0 L270.0,393.9 L280.0,391.9 L290.0,389.7 L300.0,390.2 L310.0,389.0 L320.0,388.7 L330.0,387.6 L340.0,387.4 L350.0,388.8 L360.0,388.2 L370.0,391.4 L380.0,392.3 L390.0,393.1 L400.0,394.6 L410.0,396.5 L420.0,396.2 L430.0,396.8 L440.0,396.6 L450.0,394.9 L460.0,392.7 L470.0,392.2 L480.0,389.8 L490.0,388.3 L500.0,387.0 L510.0,386.8 L520.0,385.7 L530.0,387.8 L540.0,389.6 L550.0,389.2 L560.0,391.7 L570.0,394.0 L580.0,393.0 L590.0,394.6 L600.0,397.5 L610.0,398.0 L620.0,397.3 L630.0,395.2 L640.0,394.8 L650.0,394.7 L660.0,393.1 L670.0,391.2 L680.0,388.0 L690.0,388.8 L700.0,386.8 L710.0,387.7 L720.0,386.4 L730.0,389.8 L740.0,390.1 L750.0,392.0 L760.0,392.1 L770.0,394.9 L780.0,396.1 L790.0,396.9 L800.0,396.6 L810.0,397.5 L810.0,800.0 Z" fill="#a85f7c"/></g>
+  <g id="s1-b1"><image href="art/s1-b1.webp" x="-126.0" y="314.4" width="411.5" height="231.6" preserveAspectRatio="none"/></g>
+  <g id="s1-w3"><path d="M-60.0,800.0 L-60.0,441.6 L-50.0,441.5 L-40.0,441.7 L-30.0,439.8 L-20.0,442.8 L-10.0,444.5 L0.0,446.6 L10.0,446.8 L20.0,448.5 L30.0,451.1 L40.0,452.9 L50.0,450.7 L60.0,450.4 L70.0,447.9 L80.0,447.6 L90.0,445.7 L100.0,441.8 L110.0,442.5 L120.0,438.5 L130.0,441.4 L140.0,442.7 L150.0,441.8 L160.0,446.0 L170.0,447.7 L180.0,451.2 L190.0,450.1 L200.0,452.1 L210.0,453.2 L220.0,451.4 L230.0,448.6 L240.0,445.7 L250.0,446.4 L260.0,442.6 L270.0,442.9 L280.0,438.9 L290.0,441.2 L300.0,442.0 L310.0,443.9 L320.0,442.7 L330.0,446.3 L340.0,447.3 L350.0,451.6 L360.0,451.2 L370.0,453.6 L380.0,450.9 L390.0,450.9 L400.0,449.2 L410.0,444.7 L420.0,443.6 L430.0,443.2 L440.0,440.5 L450.0,439.5 L460.0,439.7 L470.0,442.8 L480.0,442.6 L490.0,446.4 L500.0,448.4 L510.0,450.4 L520.0,450.1 L530.0,452.6 L540.0,453.1 L550.0,449.8 L560.0,448.0 L570.0,447.9 L580.0,444.4 L590.0,441.3 L600.0,438.9 L610.0,440.9 L620.0,439.7 L630.0,441.2 L640.0,442.2 L650.0,445.7 L660.0,448.3 L670.0,448.9 L680.0,449.6 L690.0,453.7 L700.0,453.3 L710.0,449.2 L720.0,449.5 L730.0,447.8 L740.0,444.5 L750.0,443.6 L760.0,442.8 L770.0,440.5 L780.0,439.7 L790.0,439.8 L800.0,441.5 L810.0,443.2 L810.0,800.0 Z" fill="#5e3a62"/></g>
+  <g id="gulls1" opacity="1"><path d="M320.5,230.6 Q323.4,228.7 326.4,232.6 Q329.3,228.7 332.3,230.6" fill="none" stroke="#2a1631" stroke-width="1.3" stroke-linecap="round"/><path d="M370.2,211.5 Q373.4,209.3 376.7,213.6 Q379.9,209.3 383.1,211.5" fill="none" stroke="#2a1631" stroke-width="1.4" stroke-linecap="round"/><path d="M423.8,223.7 Q426.5,221.9 429.3,225.5 Q432.0,221.9 434.7,223.7" fill="none" stroke="#2a1631" stroke-width="1.2" stroke-linecap="round"/><path d="M332.8,203.5 Q335.3,201.8 337.8,205.1 Q340.2,201.8 342.7,203.5" fill="none" stroke="#2a1631" stroke-width="1.1" stroke-linecap="round"/><path d="M387.2,205.6 Q390.4,203.5 393.7,207.8 Q396.9,203.5 400.1,205.6" fill="none" stroke="#2a1631" stroke-width="1.4" stroke-linecap="round"/><path d="M333.4,213.1 Q335.3,211.8 337.2,214.3 Q339.0,211.8 340.9,213.1" fill="none" stroke="#2a1631" stroke-width="0.8" stroke-linecap="round"/><path d="M452.9,232.3 Q456.2,230.0 459.6,234.5 Q463.0,230.0 466.4,232.3" fill="none" stroke="#2a1631" stroke-width="1.5" stroke-linecap="round"/></g>
+</g>
+<path class="rain" d="M229,58l-4.3,14.2 M20,259l-3.6,11.9 M8,244l-2.8,9.3 M320,16l-2.9,9.7 M312,410l-3.0,10.0 M145,306l-5.0,16.6 M439,186l-5.0,16.8 M-1,426l-3.4,11.3 M80,41l-3.4,11.5 M637,74l-4.1,13.7 M490,174l-4.0,13.4 M12,11l-3.2,10.6 M525,202l-3.5,11.5 M446,216l-3.4,11.4 M619,343l-3.3,11.0 M437,253l-4.8,16.0 M565,130l-5.1,16.8 M58,197l-4.5,15.1 M86,234l-2.8,9.3 M515,378l-4.1,13.6 M687,143l-4.4,14.6 M453,282l-3.8,12.6 M657,471l-3.8,12.8 M511,12l-4.4,14.6 M497,496l-4.7,15.6 M196,181l-4.3,14.3 M-21,220l-3.1,10.3 M57,11l-4.5,15.1 M67,109l-3.6,12.1 M683,22l-3.8,12.6 M416,439l-4.7,15.6 M677,125l-3.7,12.3 M258,440l-5.0,16.7 M85,72l-3.3,10.9 M154,232l-4.1,13.7 M178,-18l-3.7,12.4 M266,274l-5.0,16.6 M533,248l-4.2,13.9 M521,8l-4.9,16.2 M607,435l-4.6,15.4 M286,187l-2.9,9.8 M486,12l-2.9,9.5 M133,64l-3.5,11.7 M4,-20l-3.1,10.2 M44,169l-2.8,9.2 M686,299l-3.1,10.2 M169,161l-3.6,11.9 M62,421l-5.1,16.9 M347,232l-2.9,9.7 M45,158l-3.3,11.1 M648,64l-2.8,9.2 M749,255l-3.1,10.2 M411,-6l-4.0,13.2 M772,429l-4.4,14.6 M177,171l-3.1,10.3 M601,257l-4.6,15.2 M234,96l-4.6,15.5 M777,423l-4.6,15.4 M639,365l-3.2,10.8 M390,165l-2.8,9.2 M-17,125l-3.3,11.1 M535,477l-3.8,12.6 M738,494l-5.0,16.6 M263,95l-3.2,10.8 M123,86l-4.2,14.0 M707,417l-3.9,12.8 M502,396l-2.9,9.7 M508,453l-4.6,15.3 M583,229l-3.1,10.4 M615,153l-4.6,15.4 M766,186l-3.7,12.2 M746,357l-3.1,10.4 M65,59l-4.9,16.2 M629,56l-4.7,15.6 M774,322l-3.5,11.8 M415,48l-2.7,9.1 M766,318l-4.0,13.2 M735,206l-4.8,16.0 M646,90l-3.3,11.0 M203,105l-4.1,13.7 M175,198l-3.0,10.0 M715,164l-3.8,12.7 M444,450l-3.7,12.4 M722,241l-4.0,13.3 M395,-10l-3.8,12.5 M112,-18l-4.6,15.4 M103,226l-4.4,14.8 M422,150l-3.9,13.1 M421,388l-3.0,9.8 M425,109l-3.4,11.2 M601,244l-4.0,13.5 M591,454l-3.8,12.5 M468,243l-3.9,13.1 M535,215l-4.0,13.3 M357,470l-4.4,14.6 M688,470l-3.3,11.1 M424,470l-4.7,15.7 M74,43l-3.8,12.5 M20,105l-2.9,9.6 M516,388l-4.9,16.2 M88,352l-4.3,14.3 M79,439l-5.0,16.7 M142,475l-3.7,12.2 M364,495l-4.7,15.7 M94,204l-3.9,13.1 M241,82l-3.5,11.5 M559,-10l-4.0,13.4 M326,-11l-3.5,11.7 M478,246l-2.9,9.5 M778,390l-5.0,16.8 M47,118l-2.8,9.3 M607,121l-3.0,10.0 M310,454l-4.7,15.6 M175,58l-4.9,16.4 M434,344l-2.9,9.7 M8,338l-3.7,12.4 M20,468l-4.2,14.1 M625,24l-4.8,15.8 M15,429l-3.8,12.6 M241,268l-4.9,16.4 M182,47l-4.0,13.2 M158,37l-3.1,10.3 M2,85l-3.4,11.5 M213,375l-3.4,11.3 M375,73l-3.5,11.8 M-25,110l-2.7,9.1 M568,267l-3.2,10.5 M354,466l-3.0,9.9 M640,205l-3.9,13.0 M653,184l-3.9,13.1 M531,491l-3.5,11.7 M651,347l-4.2,14.1 M296,161l-2.8,9.4 M68,17l-4.5,14.9 M172,65l-2.9,9.7 M658,433l-4.3,14.4 M194,106l-3.4,11.3 M341,62l-3.8,12.6 M178,480l-5.0,16.8 M414,107l-5.0,16.7 M217,165l-2.7,9.0 M277,227l-3.9,13.0 M127,242l-2.7,9.0 M179,27l-3.7,12.2 M-5,-8l-3.4,11.4 M153,285l-4.0,13.2 M583,322l-4.4,14.7 M690,183l-3.5,11.6 M777,58l-4.4,14.8 M494,3l-4.7,15.7 M700,306l-4.5,14.9 M634,52l-4.0,13.2 M379,414l-4.6,15.4 M646,284l-4.8,16.1 M527,341l-3.3,10.8 M-14,49l-3.6,11.9 M47,415l-4.0,13.5 M481,306l-4.3,14.4 M366,-18l-4.6,15.4 M581,242l-4.0,13.3 M507,14l-4.5,14.9 M169,19l-3.3,11.1 M565,87l-4.5,14.9 M770,237l-3.6,12.1 M358,336l-4.5,15.1 M472,314l-2.9,9.6 M82,112l-4.5,14.9 M213,275l-2.7,9.1 M10,120l-4.3,14.4 M535,331l-3.4,11.3 M389,222l-3.8,12.7 M58,445l-3.2,10.6 M772,467l-2.7,9.1 M341,406l-5.0,16.7 M333,120l-3.2,10.7 M745,90l-4.1,13.7 M78,253l-5.0,16.6 M70,407l-3.9,13.1 M696,346l-3.3,10.9 M705,233l-2.8,9.2 M-37,236l-3.8,12.6 M211,53l-3.5,11.8 M222,417l-2.7,9.0 M583,416l-3.0,10.0 M729,351l-4.9,16.2 M201,174l-3.6,12.1 M789,286l-3.6,11.9 M315,123l-2.8,9.4 M44,414l-3.4,11.3 M737,110l-3.3,11.1 M384,79l-3.6,12.0 M754,440l-4.6,15.5 M484,455l-5.0,16.5 M416,354l-2.8,9.4 M568,214l-4.5,15.0 M495,129l-2.8,9.4 M729,46l-3.8,12.8 M245,135l-4.5,14.9 M770,115l-4.3,14.2 M210,270l-3.6,12.2 M99,64l-3.2,10.7 M712,238l-3.2,10.8 M712,498l-3.8,12.6 M76,80l-2.9,9.7 M244,27l-3.3,10.9 M174,276l-4.8,16.1 M582,195l-3.7,12.3 M395,176l-3.5,11.7 M12,124l-5.0,16.7 M64,242l-4.2,14.0 M676,92l-3.4,11.2 M166,188l-3.8,12.6 M752,421l-4.8,16.0 M-22,-3l-4.4,14.7 M703,226l-4.1,13.7 M-40,184l-4.9,16.4 M645,425l-5.0,16.8 M166,37l-3.1,10.2 M394,335l-5.0,16.5 M559,317l-4.5,15.1 M340,267l-2.8,9.3 M609,101l-4.9,16.4 M496,138l-3.0,10.0 M169,311l-4.4,14.6 M53,17l-4.0,13.2 M444,182l-3.2,10.8 M459,-15l-3.4,11.4 M342,479l-4.2,14.2 M694,227l-3.3,10.9 M165,480l-4.4,14.6 M215,-9l-3.9,13.0 M520,198l-3.3,11.1 M514,461l-3.2,10.8 M-12,156l-3.7,12.4 M527,83l-4.6,15.4 M573,243l-3.2,10.6 M765,142l-4.7,15.6 M152,95l-4.5,15.1 M205,475l-3.9,13.0 M115,96l-3.7,12.3 M512,473l-3.1,10.2 M287,91l-5.0,16.8 M78,7l-2.8,9.5 M286,447l-4.8,16.1 M568,499l-4.9,16.5 M233,76l-4.9,16.5 M579,-3l-4.3,14.3 M274,174l-3.5,11.7 M100,-19l-3.4,11.2 M252,477l-3.0,10.0 M760,88l-3.6,11.9 M642,407l-3.7,12.5 M1,226l-3.6,12.0 M723,80l-3.6,11.9 M705,-4l-3.7,12.3 M634,379l-2.8,9.3 M-11,13l-4.9,16.4 M173,369l-4.9,16.2 M241,122l-5.0,16.7 M472,116l-4.4,14.7 M223,123l-2.7,9.0 M587,457l-4.2,14.1 M743,-7l-3.3,10.9 M354,478l-5.0,16.6 M281,111l-3.7,12.4 M370,463l-3.1,10.5 M626,364l-4.7,15.6 M601,296l-3.5,11.6 M225,168l-4.6,15.3 M26,83l-4.5,15.0 M165,14l-2.8,9.3 M419,149l-5.1,16.8 M693,494l-3.3,11.1 M30,30l-3.9,13.0 M549,212l-3.3,10.9 M306,303l-4.3,14.4 M581,420l-4.3,14.3 M61,417l-3.4,11.4 M431,174l-4.5,14.9 M125,109l-3.3,11.0 M87,440l-4.1,13.6 M231,186l-5.1,16.9 M381,100l-4.6,15.5 M502,495l-2.9,9.8 M354,406l-4.7,15.7 M719,1l-3.4,11.3 M59,79l-5.0,16.8 M444,464l-3.6,12.0 M679,214l-3.3,11.1 M606,472l-3.0,9.8 M455,302l-3.2,10.7 M266,54l-3.2,10.6 M172,292l-4.3,14.2 M129,-14l-3.5,11.6 M523,76l-3.4,11.5 M129,394l-4.0,13.4 M13,33l-3.6,12.2 M417,312l-2.9,9.7 M96,342l-3.7,12.3 M195,140l-5.0,16.6 M219,275l-3.6,11.9 M306,429l-5.1,17.0 M262,83l-4.4,14.8 M129,-17l-4.9,16.2 M312,407l-3.7,12.2 M693,220l-3.1,10.3 M-28,267l-4.2,14.1 M715,26l-4.2,14.0 M268,242l-3.1,10.2 M195,251l-4.9,16.4 M50,235l-4.6,15.4 M763,83l-3.0,10.0 M743,487l-3.9,12.9 M4,462l-3.6,12.1 M711,303l-4.7,15.6 M93,389l-3.2,10.8 M296,420l-4.7,15.6 M112,93l-3.7,12.2 M390,179l-3.0,10.0 M165,357l-4.9,16.2 M-6,272l-4.5,15.1 M-8,416l-3.0,9.9 M458,266l-4.2,14.0 M214,198l-4.1,13.7 M313,323l-3.8,12.6 M324,-8l-4.2,14.0 M366,102l-4.5,15.1 M607,218l-3.1,10.4 M353,36l-3.0,10.0 M317,28l-3.8,12.5 M383,1l-4.2,14.1 M28,361l-4.6,15.2 M385,8l-3.9,13.0 M274,474l-3.0,10.1 M671,498l-4.5,14.9 M636,81l-5.1,16.9 M368,477l-4.9,16.3 M97,390l-4.9,16.4 M14,162l-4.5,15.0 M92,446l-3.4,11.2 M637,55l-3.9,13.0 M724,88l-3.3,11.1 M380,146l-2.8,9.3 M111,64l-4.9,16.5 M524,446l-3.1,10.3 M611,40l-4.0,13.2 M488,167l-4.8,16.0 M421,282l-4.8,16.1 M47,496l-4.2,14.0 M287,395l-3.3,11.1 M782,280l-3.6,11.9 M595,210l-3.1,10.4 M577,5l-4.7,15.6 M171,312l-5.1,16.9 M446,325l-3.5,11.5 M-39,-2l-3.1,10.2 M471,205l-3.9,13.1 M703,49l-3.2,10.8 M502,-8l-2.7,9.0 M255,35l-3.6,11.9" stroke="hsl(215 12% 34% / .55)" stroke-width=".7" stroke-linecap="round" fill="none"/><image class="wc-paper" href="art/paper.webp" x="-125" y="-80" width="1000" height="667" preserveAspectRatio="xMidYMid slice" style="mix-blend-mode:multiply;pointer-events:none" opacity="0.9"/>
+</svg><header class="hero"><p class="eyebrow mono"><span class="dot"></span>Chapter 2 of 6</p><h1>What wears it&nbsp;down.</h1><p class="lede">What forces are taking the bluff apart, and how?</p><div class="hero-ctas"><a class="btn btn--ink" href="#s1">Start reading</a><a class="btn btn--glass" href="index.html#chapters">All chapters</a></div></header></section><!--/HERO-->
 <main class="content">
 <div class="hills" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#e8a28c" d="M0 150C240 128 480 172 720 150C960 128 1200 128 1440 154V0H0Z"/><path fill="#c97b8c" d="M0 104C240 86 480 122 720 104C960 86 1200 86 1440 108V0H0Z"/><path fill="#8e5a7c" d="M0 56C240 42 480 70 720 56C960 42 1200 42 1440 60V0H0Z"/></svg></div>
 <section class="section" id="s1">
@@ -159,6 +242,9 @@ body{background:#f8eee4}
   <div class="sources reveal"><h3 class="kicker mono">Sources</h3><ul><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li>LeMessurier Associates, 1985; CRMC 2001; Jacobs 2025; Hackney et al. 2015; Pang et al. 2023; USGCRP 2023 (NCA5), as cited in the <i>LTR</i>.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li></ul></div>
 </section>
 <div class="band band--sand band--end"><section class="cta reveal" aria-labelledby="h-next"><p class="kicker mono">Next · Chapter 03</p><h2 id="h-next">A century of retreat.</h2><div class="btns"><a class="btn btn--line" href="chapter-1.html">← Chapter 01</a><a class="btn btn--ink" href="chapter-3.html">Chapter 03 <span aria-hidden="true">→</span></a></div></section><footer class="foot"><span>The Moving Bluff · Block Island Southeast Lighthouse · Chapter 2 of 6</span></footer></div></main>
+<script id="hero-v1-js">
+(()=>{const n=document.getElementById('nav');if(!n)return;const f=()=>n.classList.toggle('solid',scrollY>40);const a=document.querySelector('.hv .hero-art'),q=matchMedia('(max-width:760px)'),fr=()=>a&&a.setAttribute('preserveAspectRatio',q.matches?'xMinYMax slice':'xMidYMax slice');fr();q.addEventListener('change',fr);addEventListener('scroll',f,{passive:true});f();})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>
