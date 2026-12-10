@@ -134,6 +134,107 @@ body{background:#f8eee4}
 }
 .hv-home .hero-art image:not(.wc-paper):not(.wc-lh){filter:saturate(.55) hue-rotate(-8deg) brightness(.92)}.hv-home #s1-b1 image{filter:saturate(.25) brightness(.82) hue-rotate(40deg)!important}.hv-home #lh1{transform:translateX(62px)}
 </style>
+<style id="phone-v1">
+/* phones: one screen per swipe (tools/ch12/phone_v1.py) — overrides the scrolling phone layout above */
+@media (max-width: 760px) {
+  html, body { height: 100% !important; overflow: hidden !important; }
+  .nav, .content, .hv, .cm-scrim:not(.is-open) { display: none !important; }
+  .phone { background: #f8eee4; color: #2a1a2c; }
+  .phone .ph-head { background: rgba(248, 238, 228, .92); border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .ph-head .brand { color: #2a1a2c; text-decoration: none; }
+  .phone .ph-head .pill--outline-light { border-color: rgba(42, 26, 44, .25); color: #2a1a2c; }
+  .phone .ph-head .cm-btn { color: #2a1a2c; }
+  .phone .ph-progress { background: rgba(42, 26, 44, .1); }
+  .phone .ph-progress span { background: linear-gradient(90deg, #f2c14e, #d9507a); }
+  .phone .ph-bar { background: rgba(248, 238, 228, .94); border-top: 1px solid rgba(42, 26, 44, .12); }
+  .phone .ph-arrow { background: #2a1a2c; color: #f8eee4; border-color: #2a1a2c; }
+  .phone .ph-arrow:disabled { background: transparent; color: #2a1a2c; }
+  .phone .ph-name { color: #2a1a2c; } .phone .ph-count { color: #8a7480; }
+  .phone .ph-where:active, .phone .ph-where[aria-expanded="true"] { background: rgba(42, 26, 44, .06); }
+  .phone .ph-menu { background: #f8eee4; color: #2a1a2c; border: 1px solid rgba(42, 26, 44, .14); box-shadow: 0 24px 50px -20px rgba(42, 26, 44, .45); }
+  .phone .ph-menu-list button { color: #2a1a2c; border-top-color: rgba(42, 26, 44, .14); }
+  .phone .ph-menu-list button[aria-current="true"] .pm-t { color: #b8365f; }
+  .phone .pm-src .pm-t { color: #4a2a4e; }
+
+  .phone .screen { background: #f8eee4; color: #2a1a2c; padding: 26px 20px 28px; gap: 14px; }
+  .phone .screen.p-sand { background: #f2e0d1; }
+  .phone .screen.p-dusk { background: #2e1f38; color: #f8eee4; overflow: hidden; }
+  .phone .more-below { background: linear-gradient(180deg, rgba(248, 238, 228, 0), #f8eee4 55%); color: #b8365f; }
+  .phone .p-sand .more-below { background: linear-gradient(180deg, rgba(242, 224, 209, 0), #f2e0d1 55%); }
+  .phone .screen h2 { font: 500 32px/1.08 var(--display); letter-spacing: -.02em; color: #2a1a2c; text-wrap: balance; }
+  .phone .screen .k { font: 400 12px/1.3 var(--mono); letter-spacing: .02em; color: #b8365f; }
+  .phone .screen p.t { font: 400 16px/1.6 var(--sans); color: #5a4654; }
+  .phone .screen p.t.lg { font-size: 17.5px; }
+  .phone .screen .src { font: 400 12px/1.5 var(--sans); color: #8a7480; }
+  .phone .screen .quote { font: 500 24px/1.25 var(--display); letter-spacing: -.015em; color: #4a2a4e; text-wrap: pretty; }
+  .phone .pv-photo { margin: 0; display: grid; gap: 8px; }
+  .phone .pv-photo img { display: block; width: 100%; height: auto; }
+  .phone .pv-photo.crop img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .phone .pv-photo.tall img { max-height: 440px; width: auto; max-width: 100%; }
+  .phone .pv-photo figcaption { font: 400 11.5px/1.5 var(--mono); color: #8a7480; }
+  .phone .pv-rows { border-top: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-rows > div { padding: 14px 0 15px; border-bottom: 1px solid rgba(42, 26, 44, .12); display: grid; gap: 5px; }
+  .phone .pv-rows h3 { font: 500 21px/1.2 var(--display); letter-spacing: -.01em; color: #2a1a2c; }
+  .phone .pv-rows p { font: 400 15px/1.55 var(--sans); color: #5a4654; }
+  .phone .pv-rows .n { font: 500 26px/1 var(--display); color: #d9507a; }
+  .phone .pv-rows dl { display: grid; grid-template-columns: 74px 1fr; gap: 3px 10px; margin-top: 4px; font-size: 13.5px; line-height: 1.4; }
+  .phone .pv-rows dt { font: 400 11.5px/1.5 var(--mono); color: #8a7480; } .phone .pv-rows dd { color: #2a1a2c; font-weight: 500; }
+  .phone .pv-figs { border-top: 1px solid rgba(42, 26, 44, .3); display: grid; grid-template-columns: 1fr 1fr; }
+  .phone .pv-figs > div { padding: 14px 12px 16px 0; display: grid; gap: 6px; align-content: start; border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-figs > div:nth-child(even) { padding-left: 14px; border-left: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-figs b { font: 500 38px/1 var(--display); letter-spacing: -.03em; color: #4a2a4e; }
+  .phone .pv-figs > div:first-child b { color: #d9507a; }
+  .phone .pv-figs span { font: 400 13.5px/1.45 var(--sans); color: #5a4654; }
+  .phone .pv-dia { margin: 0; display: grid; gap: 10px; }
+  .phone .pv-dia svg { display: block; width: 100%; height: auto; }
+  .phone .pv-key { display: grid; gap: 7px; font: 400 13.5px/1.4 var(--sans); color: #5a4654; }
+  .phone .pv-key li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+  .phone .pv-key .sw { width: 24px; height: 14px; margin-top: 2px; border-radius: 2px; }
+  .phone .pv-key .sw.line { height: 0; margin-top: 9px; border-top: 3px dashed var(--sw); border-radius: 0; }
+  .phone .pv-key .n { width: 24px; height: 24px; border-radius: 50%; background: #d9507a; color: #fff; display: grid; place-items: center; font: 500 12px/1 var(--mono); }
+  .phone .pv-key b { color: #2a1a2c; font-weight: 600; }
+  .phone .pv-tbl { border-top: 1px solid rgba(42, 26, 44, .3); font-size: 13.5px; }
+  .phone .pv-tbl .hd, .phone .pv-tbl .vals { display: grid; grid-template-columns: repeat(4, 1fr); text-align: right; }
+  .phone .pv-tbl .hd { font: 400 11.5px/1 var(--mono); color: #8a7480; padding: 10px 0 8px; border-bottom: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-tbl .row { padding: 8px 0 7px; border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-tbl .ind { color: #5a4654; line-height: 1.3; }
+  .phone .pv-tbl .vals { font: 500 17px/1.2 var(--display); color: #2a1a2c; margin-top: 3px; }
+  .phone .pv-src-list { display: grid; gap: 12px; border-top: 1px solid rgba(42, 26, 44, .3); padding-top: 12px; font: 400 14px/1.5 var(--sans); color: #5a4654; }
+  .phone .pv-src-list li + li { padding-top: 12px; border-top: 1px solid rgba(42, 26, 44, .12); }
+  .phone .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .phone .p-dusk h2, .phone .p-dusk .pv-big { color: #f8eee4; }
+  .phone .p-dusk .k { color: #f2a3bd; }
+  .phone .p-dusk p.t, .phone .p-dusk .src { color: #d9c7d4; }
+  .phone .pv-big { font: 500 40px/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+  .phone .pv-sun { position: absolute; left: 50%; bottom: 0; width: 220px; height: 110px; margin-left: -110px; border-radius: 110px 110px 0 0; background: #f2c14e; pointer-events: none; }
+  .phone .btn--sun { background: #f2c14e; color: #2a1a2c; border: 1px solid #f2c14e; }
+  .phone .pv-photo.crop2 img { aspect-ratio: 16 / 9.5; object-fit: cover; object-position: 50% 40%; }
+  .phone .p-dusk > :not(.pv-sun):not(.more-below) { position: relative; z-index: 1; }
+  .phone .p-dusk.center { justify-content: center; padding-bottom: 140px; }
+  .phone .p-dusk .btn--line { background: transparent; color: #f8eee4; border: 1px solid rgba(248, 238, 228, .5); }
+  .phone .pv-ch { display: grid; gap: 6px; padding: 12px 0 14px; border-top: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-ch .art { aspect-ratio: 16 / 6.5; overflow: hidden; background: #e8a28c; position: relative; }
+  .phone .pv-ch .art img, .phone .pv-ch .art svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone .pv-ch .art .tag { position: absolute; left: 10px; bottom: 10px; font: 400 11px/1 var(--mono); padding: 5px 8px; background: #f8eee4; color: #2a1a2c; }
+  .phone .pv-ch .meta { font: 400 12px/1.3 var(--mono); color: #b8365f; margin-top: 4px; }
+  .phone .pv-ch h3 { font: 500 22px/1.15 var(--display); letter-spacing: -.01em; }
+  .phone .pv-ch p { font: 400 14.5px/1.5 var(--sans); color: #5a4654; }
+  .phone .pv-ch a { font: 500 14.5px/1 var(--sans); color: #2a1a2c; text-underline-offset: 3px; }
+  .phone .pv-ch .off { font: 400 12px/1.3 var(--mono); color: #8a7480; }
+  .phone .pv-map { margin: 0; display: grid; gap: 8px; } .phone .pv-map svg { display: block; width: 100%; height: auto; }
+
+  /* cover: the page's own watercolour hero, moved in by the script below */
+  .phone .s-pcover { padding: 0; background: #fff; }
+  .phone .pv-art { position: absolute; inset: 0; }
+  .phone .pv-art .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(rgba(142, 90, 124, 0), #8e5a7c); }
+  .phone .pv-cover-top { position: relative; z-index: 1; margin: 22px 14px 0; padding: 20px 18px 22px; display: grid; gap: 12px; justify-items: center; text-align: center;
+    background: radial-gradient(closest-side, rgba(250, 236, 226, .82), rgba(250, 236, 226, .5) 62%, rgba(250, 236, 226, 0)); }
+  .phone .pv-cover-top .eyebrow { margin: 0; font-size: 10.5px; }
+  .phone .pv-cover-top h1 { font: 500 40px/1.04 var(--display); letter-spacing: -.03em; color: #2a1a2c; text-wrap: balance; }
+  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #4a2a4e; max-width: 320px; }
+}
+</style>
 </head>
 <body class="paper">
 <nav class="nav" id="nav" aria-label="Chapter">
@@ -246,6 +347,70 @@ body{background:#f8eee4}
 <div class="band band--sand band--end">
 <footer class="foot foot--home"><span>The Moving Bluff · Block Island Southeast Lighthouse</span><nav><a href="#chapters">Chapters</a><a href="#about">About the lighthouse</a><a href="#accessibility">Accessibility</a></nav></footer>
 </div></main>
+<!-- PHONE-V1 -->
+<div class="phone" aria-label="Home, phone version">
+  <header class="ph-head">
+    <a class="brand" href="index.html" aria-label="The Moving Bluff, home">The Moving Bluff</a>
+    <span class="ph-tools"><span class="pill pill--outline-light">Home</span><button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="ic-open"><clipPath id="v1-hz-ph2"><rect x="0" y="0" width="32" height="19"/></clipPath><circle class="ic-sun" cx="16" cy="19" r="8" clip-path="url(#v1-hz-ph2)"/><path d="M3 19.5h26" stroke-width="2.2" stroke-linecap="round"/><path class="ic-w1" d="M8 24.5h16" stroke-width="2" stroke-linecap="round"/><path class="ic-w2" d="M12 29h8" stroke-width="2" stroke-linecap="round"/></g></svg></button></span>
+  </header>
+  <div class="ph-menu" id="ph-menu" hidden><p class="ph-menu-k">Sections</p><nav class="ph-menu-list" aria-label="Sections"></nav></div>
+  <div class="ph-progress" aria-hidden="true"><span></span></div>
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Home sections" data-chapter="Home" data-groups='[["0", "Cover", "Cover"], ["—", "Six Chapters", "Six chapters"], ["—", "The Survey Record", "The survey record"], ["—", "The Chapters", "Chapters 1–2"], ["→", "Start Here", "Start here"]]'>
+    <section class="screen s-pcover" data-name="Cover">
+      <div class="pv-art" aria-hidden="true"></div>
+      <div class="pv-cover-top"><p class="eyebrow mono"><span class="dot"></span>Block Island · Southeast Lighthouse</p><h1>Hundreds of feet. About a century.</h1><p class="lede">The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.</p>
+        <button type="button" class="btn btn--ink" data-goto="1">Swipe to begin →</button></div>
+    </section>
+
+    <section class="screen" data-name="Six chapters">
+      <p class="k">Six chapters</p>
+      <h2>One bluff. Six chapters.</h2>
+      <p class="t lg">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+      <p class="k">About 10 minutes</p>
+    </section>
+
+    <section class="screen p-sand" data-name="The survey record">
+      <p class="k">The survey record</p>
+      <h2>Every line is further inland.</h2>
+      <p class="t">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+      <figure class="pv-map"><svg viewBox="0 0 1200 440" role="img" aria-label="Illustrative map: dashed lines mark surveyed bluff edges, each one further out to sea than the next; the pink line is today’s edge, with the lighthouse inland of it." xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="440" fill="#2e1f38"/><path d="M0,0 L570.0,0 L570.0,24.0 L577.3,33.8 L580.2,43.6 L577.9,53.4 L571.0,63.2 L561.3,73.0 L551.3,82.8 L543.8,92.6 L540.6,102.4 L542.5,112.2 L548.8,122.0 L557.7,131.8 L566.8,141.6 L573.6,151.4 L576.4,161.2 L574.7,171.0 L569.3,180.8 L561.8,190.6 L554.5,200.4 L549.4,210.2 L547.9,220.0 L550.0,229.8 L554.8,239.6 L560.7,249.4 L565.7,259.2 L568.3,269.0 L567.7,278.8 L564.5,288.6 L559.6,298.4 L555.0,308.2 L552.3,318.0 L552.4,327.8 L555.5,337.6 L560.6,347.4 L566.2,357.2 L570.2,367.0 L571.2,376.8 L568.7,386.6 L563.1,396.4 L555.8,406.2 L549.1,416.0 L549.1,440 L0,440 Z" fill="#e8a28c"/><path d="M570.0,0 L570.0,24.0 L577.3,33.8 L580.2,43.6 L577.9,53.4 L571.0,63.2 L561.3,73.0 L551.3,82.8 L543.8,92.6 L540.6,102.4 L542.5,112.2 L548.8,122.0 L557.7,131.8 L566.8,141.6 L573.6,151.4 L576.4,161.2 L574.7,171.0 L569.3,180.8 L561.8,190.6 L554.5,200.4 L549.4,210.2 L547.9,220.0 L550.0,229.8 L554.8,239.6 L560.7,249.4 L565.7,259.2 L568.3,269.0 L567.7,278.8 L564.5,288.6 L559.6,298.4 L555.0,308.2 L552.3,318.0 L552.4,327.8 L555.5,337.6 L560.6,347.4 L566.2,357.2 L570.2,367.0 L571.2,376.8 L568.7,386.6 L563.1,396.4 L555.8,406.2 L549.1,416.0 L549.1,440 L1000,440 L1000,0 Z" fill="#f8eee4" opacity=".12"/><polyline points="714.7,24.0 716.2,33.8 713.5,43.6 707.1,53.4 698.6,63.2 690.4,73.0 684.5,82.8 682.6,92.6 685.2,102.4 691.6,112.2 700.1,122.0 708.4,131.8 714.4,141.6 716.4,151.4 714.2,161.2 708.4,171.0 700.7,180.8 693.3,190.6 688.1,200.4 686.4,210.2 688.4,220.0 693.3,229.8 699.7,239.6 705.4,249.4 709.1,259.2 709.7,269.0 707.4,278.8 703.1,288.6 698.3,298.4 694.5,308.2 693.0,318.0 694.2,327.8 697.4,337.6 701.7,347.4 705.3,357.2 707.1,367.0 706.2,376.8 702.9,386.6 698.2,396.4 693.4,406.2 690.3,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="726" y="40" transform="rotate(90 726 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">MID-1900S</text><polyline points="830.5,24.0 825.9,33.8 819.2,43.6 812.1,53.4 806.8,63.2 804.7,73.0 806.7,82.8 812.5,92.6 820.5,102.4 828.6,112.2 834.8,122.0 837.2,131.8 835.2,141.6 829.1,151.4 820.7,161.2 812.2,171.0 805.7,180.8 803.0,190.6 804.7,200.4 810.3,210.2 818.2,220.0 826.2,229.8 832.3,239.6 834.8,249.4 833.4,259.2 828.5,269.0 821.7,278.8 815.1,288.6 810.3,298.4 808.7,308.2 810.4,318.0 814.6,327.8 820.0,337.6 824.7,347.4 827.5,357.2 827.5,367.0 824.9,376.8 820.9,386.6 816.7,396.4 813.9,406.2 813.5,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="846" y="40" transform="rotate(90 846 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">EARLY 1900S</text><polyline points="941.4,24.0 936.6,33.8 932.4,43.6 930.3,53.4 931.2,63.2 935.0,73.0 940.9,82.8 947.1,92.6 951.8,102.4 953.5,112.2 951.5,122.0 946.1,131.8 938.6,141.6 931.0,151.4 925.5,161.2 923.6,171.0 926.1,180.8 932.3,190.6 940.7,200.4 949.0,210.2 955.2,220.0 957.4,229.8 955.1,239.6 949.0,249.4 940.6,259.2 932.2,269.0 926.1,278.8 923.7,288.6 925.6,298.4 931.1,308.2 938.7,318.0 946.1,327.8 951.4,337.6 953.4,347.4 951.6,357.2 946.9,367.0 940.7,376.8 935.0,386.6 931.3,396.4 930.5,406.2 932.7,416.0" fill="none" stroke="#f6c9b0" stroke-width="2" stroke-dasharray="7 7" opacity=".85"/><text x="966" y="40" transform="rotate(90 966 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#f6c9b0">1875</text><polyline points="570.0,0 570.0,24.0 577.3,33.8 580.2,43.6 577.9,53.4 571.0,63.2 561.3,73.0 551.3,82.8 543.8,92.6 540.6,102.4 542.5,112.2 548.8,122.0 557.7,131.8 566.8,141.6 573.6,151.4 576.4,161.2 574.7,171.0 569.3,180.8 561.8,190.6 554.5,200.4 549.4,210.2 547.9,220.0 550.0,229.8 554.8,239.6 560.7,249.4 565.7,259.2 568.3,269.0 567.7,278.8 564.5,288.6 559.6,298.4 555.0,308.2 552.3,318.0 552.4,327.8 555.5,337.6 560.6,347.4 566.2,357.2 570.2,367.0 571.2,376.8 568.7,386.6 563.1,396.4 555.8,406.2 549.1,416.0 549.1,440" fill="none" stroke="#d9507a" stroke-width="4"/><text x="598" y="40" transform="rotate(90 598 40)" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#d9507a" font-weight="500">TODAY</text><circle cx="300" cy="220" r="11" fill="#f2c14e" stroke="#2a1a2c" stroke-width="2"/><text x="300" y="262" text-anchor="middle" font-family="Space Grotesk" font-size="20" font-weight="500" fill="#2a1a2c">Lighthouse</text><text x="24" y="418" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#4a2a4e">ISLAND</text><text x="1176" y="418" text-anchor="end" font-family="JetBrains Mono" font-size="12" letter-spacing="1.2" fill="#c9a3b5">OCEAN</text></svg><figcaption class="src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</figcaption></figure>
+    </section>
+
+    <section class="screen" data-name="Chapters 1–2">
+      <p class="k">The story in six chapters</p>
+      <article class="pv-ch"><div class="art"><img src="../images/ch1-lantern-2015.jpg" alt="Looking out through the lantern’s glass over the Mohegan Bluffs and the Atlantic, 2015."></div><p class="meta">01 · Chapter 1 of 6</p><h3>How the bluff formed</h3><p>Loose leftovers from an ice sheet: layers of sand, clay and stone. That layering is why it fails.</p><a href="chapter-1.html">Read chapter 1 <span aria-hidden="true">→</span></a></article><article class="pv-ch"><div class="art"><img src="../images/ch2-station-58.jpg" alt="The lighthouse and keeper’s house beside a wide lawn running out to the Atlantic, 2015."></div><p class="meta">02 · Chapter 2 of 6</p><h3>What wears it down</h3><p>Rain, runoff, seeping springs and waves. Waves work slowly; big storms strike all at once.</p><a href="chapter-2.html">Read chapter 2 <span aria-hidden="true">→</span></a></article>
+    </section>
+
+    <section class="screen" data-name="Chapters 3–4">
+      <p class="k">The story in six chapters</p>
+      <article class="pv-ch"><div class="art"><img src="../images/aerial-1962.jpg" alt="U.S. Coast Guard aerial view of the light station and the bluff, 1962."></div><p class="meta">03 · Chapter 3 of 6</p><h3>A century of retreat</h3><p>Hundreds of feet of cliff lost in about 100 years, in bursts rather than a steady drip.</p><a href="chapter-3.html">Read chapter 3 <span aria-hidden="true">→</span></a></article><article class="pv-ch"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#4a2a4e"/><path d="M0,120 L190,120 L232,250 L0,250 Z" fill="#e8a28c"/><path d="M196,132 L262,150 L300,262 L224,262 Z" fill="#c97b8c"/><path d="M0,120 L190,120" stroke="#7c9a62" stroke-width="5"/><rect y="250" width="400" height="50" fill="#2e1f38"/><path d="M300,40 l-22,46 h18 l-14,40" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linejoin="round"/></svg><span class="tag">Photo to come</span></div><p class="meta">04 · Chapter 4 of 6</p><h3>When the cliff lets go</h3><p>Whole sections slump off, and a few big storms took a huge share of the cliff in a few years.</p><p class="off">Not in this prototype</p></article>
+    </section>
+
+    <section class="screen" data-name="Chapters 5–6">
+      <p class="k">The story in six chapters</p>
+      <article class="pv-ch"><div class="art"><img src="../images/aerial-1951.jpg" alt="U.S. Coast Guard aerial photograph of the light station, 1951."></div><p class="meta">05 · Chapter 5 of 6</p><h3>Moving the lighthouse</h3><p>The bluff came so close the lighthouse had to be moved. How do you move a lighthouse?</p><a href="#chapter-5">Read chapter 5 <span aria-hidden="true">→</span></a></article><article class="pv-ch"><div class="art"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#f2e0d1"/><circle cx="300" cy="96" r="44" fill="#f2c14e"/><path d="M0,170 L250,170 C276,176 290,206 300,250 L0,250 Z" fill="#e8a28c"/><path d="M0,170 L250,170" stroke="#7c9a62" stroke-width="5"/><path d="M180,170 C200,200 208,226 214,250" stroke="#d9507a" stroke-width="3" stroke-dasharray="8 7" fill="none"/><path d="M86,170 L92,118 L108,118 L114,170 Z" fill="#2a1a2c"/><rect x="90" y="104" width="20" height="14" fill="#f2c14e"/><path d="M88,104 L100,92 L112,104 Z" fill="#2a1a2c"/><rect y="250" width="400" height="50" fill="#2e1f38"/></svg><span class="tag">Photo to come</span></div><p class="meta">06 · Chapter 6 of 6</p><h3>What happens next</h3><p>The edge could reach the lighthouse again in a generation or two, sooner if erosion speeds up.</p><p class="off">Not in this prototype</p></article>
+    </section>
+
+    <section class="screen p-dusk center" data-name="Start here">
+      <p class="k">Start here · Chapter 01</p>
+      <p class="pv-big">How the bluff formed.</p>
+      <p class="t">What is this cliff made of, and why is it so easy to wear away?</p>
+      <div class="btns"><a class="btn btn--sun" href="chapter-1.html">Chapter 01 <span aria-hidden="true">→</span></a><button type="button" class="btn btn--line" data-goto="2">See the survey lines</button></div>
+      <span class="pv-sun" aria-hidden="true"></span>
+    </section>
+  </div>
+  <nav class="ph-bar" aria-label="Sections">
+    <button type="button" class="ph-arrow" data-dir="-1" aria-label="Previous section">←</button>
+    <button type="button" class="ph-where" aria-expanded="false" aria-controls="ph-menu" aria-haspopup="true"><span class="ph-name" aria-live="polite">Home · Cover</span><span class="ph-count mono">Section 1 of 7</span></button>
+    <button type="button" class="ph-arrow" data-dir="1" aria-label="Next section">→</button>
+  </nav>
+</div>
+<script id="phone-v1-js">
+/* phones: the hero's watercolour scene sits in the cover screen; it goes back to the hero on wider screens */
+(()=>{const q=matchMedia('(max-width:760px)'),a=document.querySelector('.hv .hero-art'),slot=document.querySelector('.pv-art');if(!a||!slot)return;
+const home=document.querySelector('.hv'),f=()=>{if(q.matches){a.setAttribute('preserveAspectRatio','xMinYMax slice');slot.append(a);}else{a.setAttribute('preserveAspectRatio','xMidYMax slice');home.prepend(a);}};f();q.addEventListener('change',f);})();
+</script>
+<!-- /PHONE-V1 -->
 <script id="hero-v1-js">
 (()=>{const n=document.getElementById('nav');if(!n)return;const f=()=>n.classList.toggle('solid',scrollY>40);const a=document.querySelector('.hv .hero-art'),q=matchMedia('(max-width:760px)'),fr=()=>a&&a.setAttribute('preserveAspectRatio',q.matches?'xMinYMax slice':'xMidYMax slice');fr();q.addEventListener('change',fr);addEventListener('scroll',f,{passive:true});f();})();
 </script>
