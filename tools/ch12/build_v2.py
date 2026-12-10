@@ -156,7 +156,7 @@ def ch2(c):
     nu = lambda L: ''.join(f'<li class="nu-card" style="--tb:var(--{inks[i]}){";--tx:var(--light)" if inks[i] == "ink" else ""}"><span class="nu-fig" style="--len:{max(3, len(a))}">{a}</span><p>{b}</p></li>' for i, (a, b) in enumerate(L))
     sea_steps = [('Since 1930', '10+ inches', c['sea'][0].split('. ')[0] + '.'),
                  ('By 2050', '+10–12 inches', 'Projected rise along coastal Rhode Island.'),
-                 ('By 2100', '+1–4 feet', 'Under higher emissions. Rising seas will accelerate bluff erosion and bring more block slump events along the Mohegan Bluffs.'),
+                 ('By 2100', '+1–4 feet', 'If emissions stay high. Rising seas will speed up erosion along the Mohegan Bluffs and make big slumps happen more often.'),
                  ('Storms', '6–8 ft surge', c['sea'][1]),
                  ('Winters', 'Freeze and thaw', c['sea'][2])]
     steps = ''.join(f'<li class="pr-step"><span class="pr-when">{a}</span><h3 class="h3">{b}</h3><p>{t}</p></li>' for a, b, t in sea_steps)

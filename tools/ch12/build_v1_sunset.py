@@ -303,12 +303,12 @@ def art(kind):
 
 
 HOME_CARDS = [
-    (1, 'How the bluff formed', 'Loose leftovers from an ice sheet: layers of sand, clay and stone. That layering is why it fails.', ('img', '../images/ch1-lantern-2015.jpg', 'Looking out through the lantern’s glass over the Mohegan Bluffs and the Atlantic, 2015.'), 'Read chapter 1'),
-    (2, 'What wears it down', 'Rain, runoff, seeping springs and waves. Waves work slowly; big storms strike all at once.', ('img', '../images/ch2-station-58.jpg', 'The lighthouse and keeper’s house beside a wide lawn running out to the Atlantic, 2015.'), 'Read chapter 2'),
-    (3, 'A century of retreat', 'Hundreds of feet of cliff lost in about 100 years, in bursts rather than a steady drip.', ('img', '../images/aerial-1962.jpg', 'U.S. Coast Guard aerial view of the light station and the bluff, 1962.'), 'Read chapter 3'),
-    (4, 'When the cliff lets go', 'Whole sections slump off, and a few big storms took a huge share of the cliff in a few years.', ('art', 'slump'), None),
-    (5, 'Moving the lighthouse', 'The bluff came so close the lighthouse had to be moved. How do you move a lighthouse?', ('img', '../images/aerial-1951.jpg', 'U.S. Coast Guard aerial photograph of the light station, 1951.'), 'Read chapter 5'),
-    (6, 'What happens next', 'The edge could reach the lighthouse again in a generation or two, sooner if erosion speeds up.', ('art', 'future'), None),
+    (1, 'How the bluff formed', 'Block Island is made of loose leftovers from an ice sheet: sand, gravel, clay and stone, piled up in layers. Those layers are the reason the cliff wears away so easily.', ('img', '../images/ch1-lantern-2015.jpg', 'Looking out through the lantern’s glass over the Mohegan Bluffs and the Atlantic, 2015.'), 'Read chapter 1'),
+    (2, 'What wears it down', 'Rain, runoff, underground springs and waves all chip away at the bluff. Waves work a little every day, while big storms can take a lot at once.', ('img', '../images/ch2-station-58.jpg', 'The lighthouse and keeper’s house beside a wide lawn running out to the Atlantic, 2015.'), 'Read chapter 2'),
+    (3, 'A century of retreat', 'Between 1875 and 1988, the edge moved back about 260 feet, and it moved in bursts rather than at a steady pace.', ('img', '../images/aerial-1962.jpg', 'U.S. Coast Guard aerial view of the light station and the bluff, 1962.'), 'Read chapter 3'),
+    (4, 'When the cliff lets go', 'Sometimes whole sections of the cliff slump off at once. A few big storms have taken a large share of the cliff in just a few years.', ('art', 'slump'), None),
+    (5, 'Moving the lighthouse', 'By the 1990s the edge was so close that the lighthouse had to be moved. How do you move a brick lighthouse that weighs nearly 2,000 tons?', ('img', '../images/aerial-1951.jpg', 'U.S. Coast Guard aerial photograph of the light station, 1951.'), 'Read chapter 5'),
+    (6, 'What happens next', 'At the rates measured so far, the edge could reach the lighthouse again in a generation or two, and sooner if erosion speeds up.', ('art', 'future'), None),
 ]
 
 
@@ -324,14 +324,14 @@ def home():
 <section class="section" id="chapters-intro">
   {kicker('Six chapters')}
   <h2 class="reveal">One bluff. Six chapters.</h2>
-  <p class="sx-lede reveal">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+  <p class="sx-lede reveal">This is the story of one cliff and the lighthouse on top of it. It starts with how the cliff was made, then looks at what wears it away, how far it has moved, and what that means for the lighthouse. You can read the chapters in order or jump to the one that interests you most.</p>
   <p class="sx-meta">About 10 minutes</p>
 </section>
 <div class="band band--sand">
 <section class="section" id="record">
   {kicker('The survey record')}
   <h2 class="reveal">Every line is further inland.</h2>
-  <p class="intro reveal">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+  <p class="intro reveal">Each dashed line on the map marks a place where surveyors once found the edge of the bluff. The pink line is where the edge is today. By 1993, the edge had come so close that the lighthouse itself was lifted and rolled inland to stay ahead of it.</p>
   <figure class="sx-map reveal"><p class="sx-fig__k">Bluff edge · survey by survey <span>Illustrative</span></p>{survey_map()}
     <figcaption><span>Edge positions illustrative</span><span>Final art: NPS bluff-edge map and aerial surveys</span></figcaption></figure>
 </section>

@@ -161,7 +161,7 @@ def ch1(c):
       <div class="sheet paper ph-sheet" style="--r:-.4deg">
         <p class="label sm">Block Island · the last ice age</p>
         <p class="ph-body">Block Island, along with Nantucket and Martha’s Vineyard, formed at the outer edge of the Laurentide ice sheet, {mk('26,000–28,000 years')} before present.</p>
-        <div class="note"><span class="who">Note · two dates</span><q>26,000–28,000 years marks the ice sheet’s outer edge; ~20,000 years, the last ice age.</q><cite>Long-term Resilience Plan (AECOM, 2026), pp. 6, 14, citing Oakley 2023</cite></div>
+        <div class="note"><span class="who">Note · two dates</span><q>You may see two dates for the island. 26,000 to 28,000 years ago is when the edge of the ice sheet reached this spot. About 20,000 years ago is the date the resilience plan gives for the last ice age, when the ice was melting back.</q><cite>Long-term Resilience Plan (AECOM, 2026), pp. 6, 14, citing Oakley 2023</cite></div>
       </div>"""),
          scr('the numbers', f"""      <p class="label">The island in numbers</p>
       <div class="figures figures--ph">{figs}</div>
@@ -170,9 +170,9 @@ def ch1(c):
          scr('what it is made of', head_block('Section II', 'What the Bluff Is Made Of', '') + f"""
       <p class="ph-body sm">The bluffs are unconsolidated glacial sediments, “making them {mk('highly susceptible to erosion and slump events', 'orange')}.”</p>
       <figure class="sheet paper vitrine vitrine--ph" style="--r:-.3deg">{strata_ph()}
-        {key([(f'<span class="sw" style="background:{P["sand"]}"></span>', '<b>Upper layer</b> · coarser sand and gravel, more permeable'),
-              (f'<span class="sw" style="background:{P["till"]}"></span>', '<b>Lower layer</b> · compacted basal till or fine-grained deposits'),
-              (f'<span class="sw line" style="--sw:{P["water"]}"></span>', '<b>Water</b> seeps sideways along the layers and breaks out of the face as springs')])}
+        {key([(f'<span class="sw" style="background:{P["sand"]}"></span>', '<b>Upper layer</b> · loose sand and gravel, water passes through'),
+              (f'<span class="sw" style="background:{P["till"]}"></span>', '<b>Lower layer</b> · packed glacial till'),
+              (f'<span class="sw line" style="--sw:{P["water"]}"></span>', '<b>Water</b> runs sideways along the layers and out of the face as springs')])}
         <figcaption class="label sm">Figure 1 · inside the bluff, an illustrative cross-section</figcaption></figure>"""),
          scr('inside the bluff', f"""      <p class="label">Inside the bluff</p>
       <p class="ph-body sm">{m[0].replace('a lower layer of compacted basal till', mk('a lower layer of compacted basal till', 'cyan'))} {m[3]}</p>
@@ -210,9 +210,9 @@ def ch2(c):
     sm, r, sea = c['slow_more'], c['rain'], c['sea']
     figs = ''.join(f'<div class="fig"><b>{mk(a, "cyan")}</b><span>{b}</span></div>' for a, b in c['rain_figs'])
     sea_steps = [('10+ in', 'of sea-level rise along coastal Rhode Island since 1930, faster than the global average.'),
-                 ('+10–12 in', 'projected by 2050.'), ('+1–4 ft', 'by 2100 under higher emissions, with more block slump events along the bluffs.'),
-                 ('6–8 ft', 'of storm surge possible as hurricanes intensify. Nor’easters bring 20–30 mph winds, gusts over 50.'),
-                 ('Ice', 'Less snow, but more freezing rain and ice storms as winters hover near freezing.')]
+                 ('+10–12 in', 'projected by 2050.'), ('+1–4 ft', 'expected by 2100 if emissions stay high, with more slumps along the bluffs.'),
+                 ('6–8 ft', 'of storm surge possible as hurricanes get stronger. Nor’easters regularly bring winds of 20–30 mph, with gusts over 50.'),
+                 ('Ice', 'Less snow but more freezing rain and ice storms, as winters hover around freezing. Water that freezes in cracks pushes the soil apart, and when it thaws the loosened soil can fall away.')]
     rr = ('-.5deg', '.4deg', '-.3deg', '.5deg', '-.4deg')
     sc = lambda a, b: ''.join(f'<li class="paper" style="--r:{rr[k]}"><h3>{x}</h3><p>{t}</p></li>' for k, (x, t) in enumerate(sea_steps[a:b], a))
     rows = ''.join(f'<div class="row"><p class="ind">{a}</p><div class="vals">' + ''.join(f'<span>{mk(v, "orange") if k == 3 else v}</span>' for k, v in enumerate(vals)) + '</div></div>' for a, vals in c['table'])

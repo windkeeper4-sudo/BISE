@@ -158,9 +158,9 @@ def ch1(c, page):
       <p class="ph-src">{c['made_quote_src']}</p>""", 's-amber'),
          scr('Inside the bluff', f"""      <p class="ph-k">Inside the bluff</p>
       <figure class="ph-dia"><span class="tag">Illustrative cross-section</span>{strata_ph(P, 'v2p')}</figure>
-      {key([(f'<span class="sw" style="background:{P["sand"]}"></span>', '<b>Upper layer</b> · coarser sand and gravel, more permeable'),
-            (f'<span class="sw" style="background:{P["till"]}"></span>', '<b>Lower layer</b> · compacted basal till or fine-grained deposits'),
-            (f'<span class="sw line" style="--sw:{P["water"]}"></span>', '<b>Water</b> seeps sideways along the layers and breaks out of the face as springs')])}"""),
+      {key([(f'<span class="sw" style="background:{P["sand"]}"></span>', '<b>Upper layer</b> · loose sand and gravel, water passes through'),
+            (f'<span class="sw" style="background:{P["till"]}"></span>', '<b>Lower layer</b> · packed glacial till'),
+            (f'<span class="sw line" style="--sw:{P["water"]}"></span>', '<b>Water</b> runs sideways along the layers and out of the face as springs')])}"""),
          scr('Layers', '      <p class="ph-k">The layers</p>\n      <div class="ph-cards two">' + card('Upper layer', m[0], 'light') + card('Clay and storms', m[1], 'pink') + '</div>', 's-ink'),
          scr('Layers, cont.', '      <p class="ph-k">The layers</p>\n      <div class="ph-cards two">' + card('Where they meet', m[2], 'sky') + card('Already weakened', m[3], 'amber') + f'</div>\n      <p class="ph-src" style="color:var(--light)">{c["made_src"]}</p>', 's-ink'),
          statement('Layers', 'The layers themselves drive the erosion.', c['statement_sub'] + '.'),
@@ -204,7 +204,7 @@ def ch2(c, page):
          scr('Four forces', f"""      <p class="ph-k">The four erosion forces</p>
       <h2 class="ph-say">Four forces, top to bottom.</h2>
       <p class="ph-body sm">{c['four_intro']}</p>
-      <div class="ph-cards"><div class="ph-card" style="--tb:var(--ink);--tx:var(--light)"><strong>Stopping one is not enough</strong><p>A measure that controls surface runoff still leaves waves eroding the bluff from below.</p></div></div>"""),
+      <div class="ph-cards"><div class="ph-card" style="--tb:var(--ink);--tx:var(--light)"><strong>Stopping one is not enough</strong><p>Even if the runoff at the top is controlled, waves keep eating away at the bottom, so the resilience plan looks at combinations of solutions.</p></div></div>"""),
          scr('Where each force works', f"""      <p class="ph-k">Where each force works</p>
       <figure class="ph-dia"><span class="tag">Illustrative cross-section</span>{forces_ph(P)}</figure>
       {key([(f'<span class="n" style="background:{x}">{i}</span>', t) for i, (x, t) in enumerate([(P['accent'], '<b>Rain</b> hits the face'), (P['accent'], '<b>Runoff</b> pours over the edge'), (P['accent'], '<b>Seepage</b> · springs burst from the cliff'), (P['accent'], '<b>Waves</b> eat the base')], 1)])}"""),
@@ -219,11 +219,11 @@ def ch2(c, page):
       <p class="ph-body sm">{sm[1]}</p>
       <p class="ph-body sm">{sm[2]}</p>""", 's-amber'),
          scr('The cliff edge', f"""      <p class="ph-k">From the archive</p>
-      <figure class="ph-photo tall"><img src="{sh[0]}" width="{sh[1]}" height="{sh[2]}" alt="{sh[3]}" loading="lazy"><figcaption>HAER sheet 2 of 12, 1988 · site and cliff edge, showing erosion (includes a 10–12 × 50–100 ft section lost since 1982) · LOC</figcaption></figure>
+      <figure class="ph-photo tall"><img src="{sh[0]}" width="{sh[1]}" height="{sh[2]}" alt="{sh[3]}" loading="lazy"><figcaption>HAER sheet 2 of 12, 1988 · the site and cliff edge, with a piece about 10–12 ft deep and 50–100 ft long lost since 1982 · LOC</figcaption></figure>
       <p class="ph-src">{c['slow_src']}</p>"""),
          scr('Rain and groundwater', f"""      <p class="ph-k">Rain and groundwater · the trends</p>
       <h2 class="ph-say md">Wetter, and in bigger bursts.</h2>
-      {stat('16%', 'more rain and snow a year in Rhode Island since 1950')}{stat('2×', 'as many 2-inch, 24-hour rainstorms since the mid-20th century', 'pink')}{stat('60%', 'more extreme precipitation events in the Northeast since 1958', 'amber')}{stat('4–6 in', 'more precipitation a year projected by mid-century')}""", 's-ink s-studies'),
+      {stat('16%', 'more rain and snow each year in Rhode Island than in 1950')}{stat('2×', 'as many storms that drop 2 inches of rain in a day as in the mid-1900s', 'pink')}{stat('60%', 'more extreme rain and snow storms in the Northeast since 1958', 'amber')}{stat('4–6 in', 'more rain and snow a year expected by the middle of this century')}""", 's-ink s-studies'),
          scr('Rain on the island', f"""      <p class="ph-k">Rain on the island</p>
       <p class="ph-body sm">{r[0]}</p>
       <p class="ph-body sm">{r[1]}</p>"""),
@@ -236,8 +236,8 @@ def ch2(c, page):
       <p class="ph-src">{c['rain_src']}</p>"""),
          scr('Waves and the sea', f"""      <p class="ph-k">Waves and the sea · the trends</p>
       <h2 class="ph-say md">Higher seas, stronger storms.</h2>
-{princ([('waves:sky/ink', '10+ in', 'of sea-level rise along coastal Rhode Island since 1930'), ('h:amber/ink/1', '10–12 in', 'more projected by 2050'),
-        ('q:pink/ink/0', '1–4 ft', 'more by 2100 under higher emissions'), ('circ:ink/sky', '6–8 ft', 'storm surge possible as hurricanes intensify')])}""", 's-sky'),
+{princ([('waves:sky/ink', '10+ in', 'of sea-level rise along coastal Rhode Island since 1930'), ('h:amber/ink/1', '10–12 in', 'more expected by 2050'),
+        ('q:pink/ink/0', '1–4 ft', 'more by 2100 if emissions stay high'), ('circ:ink/sky', '6–8 ft', 'storm surge possible as hurricanes get stronger')])}""", 's-sky'),
          scr('Rising seas', f"""      <p class="ph-k">Rising seas</p>
       <p class="ph-body sm">{sea[0]}</p>
       <p class="ph-body sm">{sea[1]}</p>"""),
@@ -270,16 +270,16 @@ def home(page):
         return f'<div class="ph-ch">{fig}<span class="n">Chapter {n}</span><h3>{t}</h3><p>{p}</p>{tail}</div>'
     cs = [card(h) for h in cards]
     s = [cover(art, 'Block Island · Southeast Lighthouse', 'Hundreds of feet. About a', 'Century',
-               'The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.',
+               'The ground under the lighthouse is moving. For more than 100 years, people have measured where this cliff ends, and every time they check, the edge is closer to the lighthouse than it was before.',
                '<button type="button" class="btn btn-sm" data-goto="1">Swipe to begin →</button>'),
          scr('Six chapters', """      <p class="ph-k">Six chapters</p>
       <h2 class="ph-say">One bluff. Six chapters.</h2>
-      <p class="ph-body">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+      <p class="ph-body">This is the story of one cliff and the lighthouse on top of it. It starts with how the cliff was made, then looks at what wears it away, how far it has moved, and what that means for the lighthouse. You can read the chapters in order or jump to the one that interests you most.</p>
       <p class="ph-k" style="margin-top:6px">About 10 minutes</p>
       <div class="ph-tiles" aria-hidden="true" data-tiles="circ:amber/ink h:pink/ink/1 q:sky/light/2 | waves:ink/sky lh:ink q:amber/ink/3"></div>""", 's-amber'),
          scr('The survey record', f"""      <p class="ph-k">The survey record</p>
       <h2 class="ph-say md">Every line is further inland.</h2>
-      <p class="ph-body sm">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+      <p class="ph-body sm">Each dashed line on the map marks a place where surveyors once found the edge of the bluff. The pink line is where the edge is today. By 1993, the edge had come so close that the lighthouse itself was lifted and rolled inland to stay ahead of it.</p>
       <figure class="ph-map">{mp}</figure>
       {key([('<span class="sw line" style="--sw:#212445"></span>', 'Past bluff edges, surveyed'), ('<span class="sw" style="background:#ff73a5;height:5px;margin-top:6px"></span>', 'The bluff edge today')])}
       <p class="ph-src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</p>"""),

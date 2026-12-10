@@ -195,9 +195,9 @@ def ch1(c, page):
       <p class="src">{c['made_quote_src']}</p>""", 'p-sand'),
          scr('Inside the bluff', f"""      <p class="k">Inside the bluff · a cross-section, illustrative</p>
       <figure class="pv-dia">{strata_ph(S, 'v1p')}</figure>
-      {key([(f'<span class="sw" style="background:{S["sand"]}"></span>', '<b>Upper layer</b> · coarser sand and gravel, more permeable'),
-            (f'<span class="sw" style="background:{S["till"]}"></span>', '<b>Lower layer</b> · compacted basal till or fine-grained deposits'),
-            (f'<span class="sw line" style="--sw:{S["water"]}"></span>', '<b>Water</b> seeps sideways along the layers and breaks out of the face as springs')])}""", 'p-sand'),
+      {key([(f'<span class="sw" style="background:{S["sand"]}"></span>', '<b>Upper layer</b> · loose sand and gravel, water passes through'),
+            (f'<span class="sw" style="background:{S["till"]}"></span>', '<b>Lower layer</b> · packed glacial till'),
+            (f'<span class="sw line" style="--sw:{S["water"]}"></span>', '<b>Water</b> runs sideways along the layers and out of the face as springs')])}""", 'p-sand'),
          scr('Layers', f"""      <p class="k">The layers</p>
       <p class="t">{m[0]}</p>
       <p class="t">{m[1]}</p>""", 'p-sand'),
@@ -297,13 +297,13 @@ def home(page):
         return f'<article class="pv-ch"><div class="art">{art}</div><p class="meta">{meta.group(1)} · {meta.group(2)}</p><h3>{t}</h3><p>{p}</p>{tail}</article>'
     cs = [card(h) for h in arts]
     s = [cover('Block Island · Southeast Lighthouse', 'Hundreds of feet. About a century.',
-               'The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.'),
+               'The ground under the lighthouse is moving. For more than 100 years, people have measured where this cliff ends, and every time they check, the edge is closer to the lighthouse than it was before.'),
          scr('Six chapters', f"""      <p class="k">Six chapters · about 10 minutes</p>
       <h2>One bluff. Six chapters.</h2>
-      <p class="t">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+      <p class="t">This is the story of one cliff and the lighthouse on top of it. It starts with how the cliff was made, then looks at what wears it away, how far it has moved, and what that means for the lighthouse. You can read the chapters in order or jump to the one that interests you most.</p>
       <div class="pv-split"><p class="k">The survey record</p>
       <h2>Every line is further inland.</h2>
-      <p class="t">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+      <p class="t">Each dashed line on the map marks a place where surveyors once found the edge of the bluff. The pink line is where the edge is today. By 1993, the edge had come so close that the lighthouse itself was lifted and rolled inland to stay ahead of it.</p>
       <figure class="pv-map">{mp}<figcaption class="src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</figcaption></figure></div>"""),
          scr('Chapters 1–2', '      <p class="k">The story in six chapters</p>\n      ' + ''.join(cs[0:2])),
          scr('Chapters 3–4', '      <p class="k">The story in six chapters</p>\n      ' + ''.join(cs[2:4])),
@@ -386,15 +386,15 @@ def ch3():
     photo51 = '<figure><img src="../images/aerial-1951.jpg" width="900" height="662" loading="lazy" decoding="async" alt="U.S. Coast Guard aerial photograph, 1951, of the lighthouse and keeper’s house."><figcaption>1951 · Coast Guard aerial</figcaption></figure>'
     s = [scr('Measured retreat', """      <p class="k">Measured retreat</p>
       <h2>Fastest between 1909 and&nbsp;1950.</h2>
-      <p class="t">A 1988 National Park Service map measured how far the edge moved between four surveys.</p>
+      <p class="t">In 1988, the National Park Service made a map comparing four surveys of the bluff edge, from 1875, 1909, 1950 and 1988.</p>
 """ + rows([iv('01', '1875–1909', '1.9 ft/yr', '34 yrs · 66 ft · 20 m'), iv('02', '1909–1950', '3.2 ft/yr', '41 yrs · 131 ft · 40 m', 'hot')]), 'ph-paper'),
          scr('Measured retreat, cont.', """      <p class="k">Measured retreat</p>
 """ + rows([iv('03', '1950–1988', '1.7 ft/yr', '38 yrs · 66 ft · 20 m'), iv('04', '1875–1988 · whole', '2.3 ft/yr', '113 yrs · 262 ft · 80 m')]) + """
-      <p class="src">Measured off the southwest corner of the lighthouse property. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>""", 'ph-paper'),
+      <p class="src">Measured at the southwest corner of the lighthouse property, not at the lighthouse itself. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>""", 'ph-paper'),
          scr('Episodic', """      <p class="k">Episodic</p>
       <h2>Erosion is episodic, not&nbsp;steady.</h2>
       <div class="century century--phone" data-century role="group" aria-label="Animated illustration: the bluff edge retreats in slumps from 1875 to 1988, then the lighthouse is rolled back in 1993."></div>
-      <p class="t">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>""", 'ph-paper p-sand'),
+      <p class="t">From 1909 to 1950, the edge moved back about 3.2 feet a year. In the periods before and after, it moved 1.9 and 1.7 feet a year, and over all 113 years the average works out to 2.3 feet a year.</p>""", 'ph-paper p-sand'),
          scr('Timeline', '      <p class="k">Timeline</p>\n' + rows([
              tl('1875', 'Built', '300+ ft from the edge'),
              tl('1950s', 'Watched', 'Coast Guard begins monitoring', photo51),
@@ -405,16 +405,16 @@ def ch3():
       <div class="stepper stepper--phone" data-stepper></div>""", 'ph-paper p-sand'),
          scr('Later studies', """      <p class="k">Later studies</p>
       <h2>What later studies found.</h2>
-      <p class="t">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
+      <p class="t">Much of what we know about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
 """ + figs([('0.75 ft', 'a year on average, 1886–2018'), ('1.6 ft', 'a year between 2011 and 2018: the rate more than doubled')]), 'ph-paper'),
          scr('Near the lighthouse', """      <p class="k">Near the lighthouse</p>
-      <p class="quote">Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
-      <p class="t">Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
+      <p class="quote">Along the southeast coast, the edge moved back more than 90 feet on average over that time, and more than 300 feet in some places.</p>
+      <p class="t">Studies of the island’s southeast corner found rates from 0.1 to 1.4 feet a year, and some of the highest were close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
       <p class="src">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>""", 'ph-paper'),
          scr('Why rates differ', """      <p class="k">A caveat</p>
       <h2>Why the rates don’t agree.</h2>
-      <p class="t">The reports quote rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p>
-      <p class="quote">Long-term averages smooth out the big collapses. Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate.</p>
+      <p class="t">You’ll find rates from 0.1 to 3.2 feet a year in the reports, from different years, stretches of the bluff and methods.</p>
+      <p class="quote">Long-term averages smooth out the big collapses, and a single collapse can take far more than the average in a moment.</p>
       <p class="t">So the answer depends on where and when you measure.</p>
       <p class="src">Source: LTR (AECOM, 2026), p. 22.</p>""", 'ph-paper p-sand'),
          scr('Sources', """      <p class="k">Sources</p>

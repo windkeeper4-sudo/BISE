@@ -58,7 +58,7 @@ V = {
              '<stop offset="0" stop-color="#100d16" stop-opacity="0"/><stop offset="1" stop-color="#100d16" stop-opacity=".95"/></linearGradient>',
         eyebrow='Block Island · Southeast Lighthouse',
         h1='Hundreds of feet.<br>About a century.',
-        lede='The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.',
+        lede='The ground under the lighthouse is moving. For more than 100 years, people have measured where this cliff ends, and every time they check, the edge is closer to the lighthouse than it was before.',
         ctas=[('btn--ink', 'chapter-1.html', 'Start the story'), ('btn--glass', '#record', 'See the survey lines')],
         cta_nav='6 chapters', skip='#chapters-intro'),
     'ch1': dict(

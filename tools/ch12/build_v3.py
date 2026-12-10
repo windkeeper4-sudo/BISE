@@ -90,7 +90,7 @@ def ch1(c):
   <div class="sheet paper marked"><div class="sheet-head"><span class="label">Block Island · the last ice age</span></div>
     <p class="marked__p">Block Island, along with Nantucket and Martha’s Vineyard, formed at the outer edge of the Laurentide ice sheet, {mk('26,000–28,000 years')} before present.</p>
     <p class="marked__aside">The island is made of glacial deposits from the last ice age (~20,000 years ago). It is a small island located {mk('12 miles (19.3 km)', 'yellow')} off the coast of Rhode Island.</p>
-    <div class="note"><span class="who">Note · two dates</span><q>26,000–28,000 years marks the ice sheet’s outer edge; ~20,000 years, the last ice age.</q><cite>Long-term Resilience Plan (AECOM, 2026), pp. 6, 14, citing Oakley 2023</cite></div>
+    <div class="note"><span class="who">Note · two dates</span><q>You may see two dates for the island. 26,000 to 28,000 years ago is when the edge of the ice sheet reached this spot. About 20,000 years ago is the date the resilience plan gives for the last ice age, when the ice was melting back.</q><cite>Long-term Resilience Plan (AECOM, 2026), pp. 6, 14, citing Oakley 2023</cite></div>
   </div>
   <div class="figures">{figs}</div>""", 's1')
     insc = f'<section class="inscription" aria-label="Statement"><span class="ornament ornament--light" aria-hidden="true"></span><p class="inscription__text">The {mk("layers", "yellow")} themselves drive the erosion.</p><span class="ornament ornament--light" aria-hidden="true"></span><p class="label gold2">Water runs along them and breaks out of the face as springs</p></section>'
@@ -133,7 +133,7 @@ def ch2(c):
   <div class="notes2">{''.join(f'<div class="note"><span class="who">{a}</span><h3>{b}</h3><p>{t}</p></div>' for a, b, t in c['slow'])}</div>
   <div class="cols"><p>{sm[0].replace('wave height matters significantly more than sea level rise', mk('wave height matters significantly more than sea level rise', 'cyan'))} {sm[1]}</p>
   <p>{sm[2].replace('approximately 157 feet above sea level', mk('approximately 157 feet above sea level'))}</p></div>
-  <div class="plates">{plate(im['sheet'], 'II', 'Site and cliff edge, showing erosion (includes a 10–12 × 50–100 ft section lost since 1982)', 'HAER sheet 2 of 12, 1988 · Library of Congress', '-.8deg', 'the island, the site, the edge', True)}</div>
+  <div class="plates">{plate(im['sheet'], 'II', 'The site and the cliff edge in 1988, showing a piece of the bluff about 10 to 12 feet deep and 50 to 100 feet long that had broken off since 1982', 'HAER sheet 2 of 12, 1988 · Library of Congress', '-.8deg', 'the island, the site, the edge', True)}</div>
   <p class="src center">{c['slow_src']}</p>""", 's2')
     figs = ''.join(f'<div class="fig"><b>{mk(a, "cyan")}</b><span>{b}</span></div>' for a, b in c['rain_figs'])
     rates = f"""<section class="rates"><div class="rates__in"><p class="label">The trends</p><h2>Rain &amp; Groundwater</h2>
@@ -144,9 +144,9 @@ def ch2(c):
   <div class="plates">{plate(im['land'], 'III', 'The land above the bluff, where runoff starts, looking southeast, 2015', 'HAER photograph · Library of Congress', '-1.2deg', 'where the water starts')}</div>
   <p class="src center">{c['rain_src']}</p>""", 's3')
     sea_steps = [('10+ in', 'of sea-level rise along coastal Rhode Island since 1930, faster than the global average.'),
-                 ('+10–12 in', 'projected by 2050.'), ('+1–4 ft', 'by 2100 under higher emissions, with more block slump events along the bluffs.'),
-                 ('6–8 ft', 'of storm surge possible as hurricanes intensify. Nor’easters bring 20–30 mph winds, gusts over 50.'),
-                 ('Ice', 'Less snow, but more freezing rain and ice storms as winters hover near freezing.')]
+                 ('+10–12 in', 'projected by 2050.'), ('+1–4 ft', 'expected by 2100 if emissions stay high, with more slumps along the bluffs.'),
+                 ('6–8 ft', 'of storm surge possible as hurricanes get stronger. Nor’easters regularly bring winds of 20–30 mph, with gusts over 50.'),
+                 ('Ice', 'Less snow but more freezing rain and ice storms, as winters hover around freezing. Water that freezes in cracks pushes the soil apart, and when it thaws the loosened soil can fall away.')]
     steps = ''.join(f'<li class="step paper" style="--r:{rr}"><h3 class="txt">{a}</h3><p>{t}</p></li>' for (a, t), rr in zip(sea_steps, ('-.6deg', '.5deg', '-.35deg', '.6deg', '-.4deg')))
     chrono = f"""<section class="chrono"><div class="chrono__in"><p class="label">The trends</p><h2>Waves &amp; the Sea</h2>
   <p class="chrono__p">{c['sea'][0].split('. ')[1]}</p><ol class="steps five">{steps}</ol><p class="src">{c['sea_src']}</p></div></section>"""
