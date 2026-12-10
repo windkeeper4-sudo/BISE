@@ -108,15 +108,17 @@ CSS = """<style id="phone-v1">
   .phone .pv-map { margin: 0; display: grid; gap: 8px; } .phone .pv-map svg { display: block; width: 100%; height: auto; }
 
   /* cover: the page's own watercolour hero, moved in by the script below */
-  .phone .s-pcover { padding: 0; background: #fff; }
+  .phone .s-pcover { padding: 0; background: #fff; overflow: hidden; }
+  .phone .s-pcover .more-below { display: none !important; }
   .phone .pv-art { position: absolute; inset: 0; }
   .phone .pv-art .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(rgba(142, 90, 124, 0), #8e5a7c); }
-  .phone .pv-cover-top { position: relative; z-index: 1; margin: 22px 14px 0; padding: 20px 18px 22px; display: grid; gap: 12px; justify-items: center; text-align: center;
-    background: radial-gradient(closest-side, rgba(250, 236, 226, .82), rgba(250, 236, 226, .5) 62%, rgba(250, 236, 226, 0)); }
+  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(rgba(46, 31, 56, 0), rgba(46, 31, 56, .55) 38%, rgba(46, 31, 56, .94) 78%); }
+  .phone .pv-cover-top { position: relative; z-index: 1; margin: auto 0 0; padding: 0 20px 26px; display: grid; gap: 12px; justify-items: start; text-align: left; }
   .phone .pv-cover-top .eyebrow { margin: 0; font-size: 10.5px; }
-  .phone .pv-cover-top h1 { font: 500 40px/1.04 var(--display); letter-spacing: -.03em; color: #2a1a2c; text-wrap: balance; }
-  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #4a2a4e; max-width: 320px; }
+  .phone .pv-cover-top h1 { font: 500 42px/1.04 var(--display); letter-spacing: -.03em; color: #f8eee4; text-wrap: balance; }
+  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #ecd9e2; max-width: 340px; }
+  .phone .pv-cover-top .btn { margin-top: 4px; }
+  .phone .pv-split { display: grid; gap: 12px; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(42, 26, 44, .3); }
 }
 </style>"""
 
@@ -139,7 +141,7 @@ def scr(name, body, cls=''):
 def cover(eyebrow, title, lede):
     return scr('Cover', f"""      <div class="pv-art" aria-hidden="true"></div>
       <div class="pv-cover-top"><p class="eyebrow mono"><span class="dot"></span>{eyebrow}</p><h1>{title}</h1><p class="lede">{lede}</p>
-        <button type="button" class="btn btn--ink" data-goto="1">Swipe to begin →</button></div>""", 's-pcover')
+        <button type="button" class="btn btn--sun" data-goto="1">Swipe to begin →</button></div>""", 's-pcover')
 
 
 def photo(c, k, cls=''):
@@ -152,7 +154,7 @@ def key(items):
 
 
 def rows(items):
-    return '      <div class="pv-rows">' + ''.join(f'<div>{x}</div>' for x in items) + '</div>'
+    return '      <div class="pv-rows">' + ''.join(x if x.startswith('<div') else f'<div>{x}</div>' for x in items) + '</div>'
 
 
 def figs(items):
@@ -296,23 +298,22 @@ def home(page):
     cs = [card(h) for h in arts]
     s = [cover('Block Island · Southeast Lighthouse', 'Hundreds of feet. About a century.',
                'The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.'),
-         scr('Six chapters', """      <p class="k">Six chapters</p>
+         scr('Six chapters', f"""      <p class="k">Six chapters · about 10 minutes</p>
       <h2>One bluff. Six chapters.</h2>
-      <p class="t lg">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
-      <p class="k">About 10 minutes</p>"""),
-         scr('The survey record', f"""      <p class="k">The survey record</p>
+      <p class="t">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+      <div class="pv-split"><p class="k">The survey record</p>
       <h2>Every line is further inland.</h2>
       <p class="t">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
-      <figure class="pv-map">{mp}<figcaption class="src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</figcaption></figure>""", 'p-sand'),
+      <figure class="pv-map">{mp}<figcaption class="src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</figcaption></figure></div>"""),
          scr('Chapters 1–2', '      <p class="k">The story in six chapters</p>\n      ' + ''.join(cs[0:2])),
          scr('Chapters 3–4', '      <p class="k">The story in six chapters</p>\n      ' + ''.join(cs[2:4])),
          scr('Chapters 5–6', '      <p class="k">The story in six chapters</p>\n      ' + ''.join(cs[4:6])),
          scr('Start here', """      <p class="k">Start here · Chapter 01</p>
       <p class="pv-big">How the bluff formed.</p>
       <p class="t">What is this cliff made of, and why is it so easy to wear away?</p>
-      <div class="btns"><a class="btn btn--sun" href="chapter-1.html">Chapter 01 <span aria-hidden="true">→</span></a><button type="button" class="btn btn--line" data-goto="2">See the survey lines</button></div>
+      <div class="btns"><a class="btn btn--sun" href="chapter-1.html">Chapter 01 <span aria-hidden="true">→</span></a><button type="button" class="btn btn--line" data-goto="1">See the survey lines</button></div>
       <span class="pv-sun" aria-hidden="true"></span>""", 'p-dusk center')]
-    groups = [['0', 'Cover', 'Cover'], ['—', 'Six Chapters', 'Six chapters'], ['—', 'The Survey Record', 'The survey record'],
+    groups = [['0', 'Cover', 'Cover'], ['—', 'Six Chapters', 'Six chapters'],
               ['—', 'The Chapters', 'Chapters 1–2'], ['→', 'Start Here', 'Start here']]
     return s, groups
 
@@ -345,3 +346,89 @@ def write(fname, label, pill, fn, *args):
 write('chapter-1.html', 'Chapter 1', 'Chapter 1 of 6', ch1, C1)
 write('chapter-2.html', 'Chapter 2', 'Chapter 2 of 6', ch2, C2)
 write('index.html', 'Home', 'Home', home)
+
+
+# ---------------- Chapter 3: content screens move to paper (the first five screens keep the sunset-to-night scene) ----------------
+def ch3_css():
+    css = open(f'{R}/styles.css').read()
+    lines = [l for l in css.splitlines() if re.match(r'^\.content \.(century|cv-|st-|plans)', l) or l.startswith('@media (hover: hover) and (pointer: fine) { .content .st-tab')]
+    lines = [l.replace('.content .', '.phone .ph-paper .') for l in lines]
+    return ('<style id="phone-v1-ch3">\n@media (max-width: 760px) {\n'
+            '  .phone .ph-paper { --paper: #f8eee4; --p-ink: #2a1a2c; --p-body: #5a4654; --p-faint: #8a7480; --p-label: #b8365f; --p-plum: #4a2a4e; --p-hot: #d9507a; --p-rule: rgba(42, 26, 44, .9); --p-hair: rgba(42, 26, 44, .16); }\n'
+            '  .phone { background: transparent; }\n'
+            '  .phone .screen.screen--scene { background: transparent; color: var(--text); }\n'
+            '  .phone .screen.screen--scene.screen--cover { color: var(--plum); }\n'
+            '  .phone .screen--scene:not(.screen--cover) h2 { color: #fff; }\n'
+            '  .phone .screen--scene .more-below { background: linear-gradient(180deg, rgba(14, 9, 28, 0), rgba(14, 9, 28, .85) 55%); color: var(--sun); }\n'
+            '  .phone .screen--scene .kicker { text-transform: none; letter-spacing: .02em; }\n'
+            '  .phone .pv-rows .yr { font: 500 30px/1 var(--display); letter-spacing: -.02em; color: #2a1a2c; }\n'
+            '  .phone .pv-rows .rate { font: 500 38px/1 var(--display); letter-spacing: -.03em; color: #4a2a4e; }\n'
+            '  .phone .pv-rows .hot .rate, .phone .pv-rows .hot .yr { color: #d9507a; }\n'
+            '  .phone .pv-rows .spec { font: 400 12px/1.4 var(--mono); color: #8a7480; }\n'
+            '  .phone .pv-rows.tl > div { grid-template-columns: 84px 1fr; column-gap: 12px; row-gap: 2px; align-items: baseline; padding: 10px 0 11px; }\n'
+            '  .phone .pv-rows.tl .yr { font-size: 24px; grid-row: span 2; } .phone .pv-rows.tl h3 { font-size: 17px; grid-column: 2; } .phone .pv-rows.tl p:not(.yr) { font-size: 14px; grid-column: 2; }\n'
+            '  .phone .pv-rows.tl figure { grid-column: 1 / -1; margin: 8px 0 0; display: grid; gap: 6px; }\n'
+            '  .phone .pv-rows.tl figure img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; display: block; }\n'
+            '  .phone .pv-rows.tl figcaption { font: 400 11.5px/1.4 var(--mono); color: #8a7480; }\n'
+            '  .phone .ph-paper .century--phone { margin: 2px 0; }\n'
+            '  .phone .ph-paper .stepper--phone .st-tab { font-size: 17px; padding: 8px 0 10px; }\n'
+            '  .phone .ph-paper .stepper--phone .st-year { font-size: 44px; }\n  .phone .ph-paper .stepper--phone .st-desc { font-size: 15.5px; }\n'
+            + '\n'.join('  ' + l for l in lines) + '\n}\n</style>')
+
+
+def ch3():
+    path = f'{R}/chapter-3.html'
+    html = open(path).read()
+    i = re.search(r'    <section class="screen[^"]*" data-name="Measured retreat">', html).start()  # re-runnable
+    j = html.index('  </div>\n\n  <nav class="ph-bar"', html.index('data-name="Next chapter"'))
+    iv = lambda n, yr, rate, spec, cls='': f'<div class="{cls}"><p class="k">{n} · interval</p><p class="yr">{yr}</p><p class="rate">{rate}</p><p class="spec">{spec}</p></div>'
+    tl = lambda yr, h, t, extra='', cls='': f'<div class="{cls}"><p class="yr">{yr}</p><h3>{h}</h3><p>{t}</p>{extra}</div>'
+    photo51 = '<figure><img src="../images/aerial-1951.jpg" width="900" height="662" loading="lazy" decoding="async" alt="U.S. Coast Guard aerial photograph, 1951, of the lighthouse and keeper’s house."><figcaption>1951 · Coast Guard aerial</figcaption></figure>'
+    s = [scr('Measured retreat', """      <p class="k">Measured retreat</p>
+      <h2>Fastest between 1909 and&nbsp;1950.</h2>
+      <p class="t">A 1988 National Park Service map measured how far the edge moved between four surveys.</p>
+""" + rows([iv('01', '1875–1909', '1.9 ft/yr', '34 yrs · 66 ft · 20 m'), iv('02', '1909–1950', '3.2 ft/yr', '41 yrs · 131 ft · 40 m', 'hot')]), 'ph-paper'),
+         scr('Measured retreat, cont.', """      <p class="k">Measured retreat</p>
+""" + rows([iv('03', '1950–1988', '1.7 ft/yr', '38 yrs · 66 ft · 20 m'), iv('04', '1875–1988 · whole', '2.3 ft/yr', '113 yrs · 262 ft · 80 m')]) + """
+      <p class="src">Measured off the southwest corner of the lighthouse property. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>""", 'ph-paper'),
+         scr('Episodic', """      <p class="k">Episodic</p>
+      <h2>Erosion is episodic, not&nbsp;steady.</h2>
+      <div class="century century--phone" data-century role="group" aria-label="Animated illustration: the bluff edge retreats in slumps from 1875 to 1988, then the lighthouse is rolled back in 1993."></div>
+      <p class="t">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>""", 'ph-paper p-sand'),
+         scr('Timeline', '      <p class="k">Timeline</p>\n' + rows([
+             tl('1875', 'Built', '300+ ft from the edge'),
+             tl('1950s', 'Watched', 'Coast Guard begins monitoring', photo51),
+             tl('1983', 'Closing in', '75 to 80 ft remain'),
+             tl('1990s', 'At the edge', 'Buildings 55 ft from the edge', cls='hot'),
+             tl('1993', 'Moved', 'Rolled 360 ft back in three legs')]).replace('class="pv-rows"', 'class="pv-rows tl"'), 'ph-paper'),
+         scr('Survey by survey', """      <p class="k">Survey by survey · interactive</p>
+      <div class="stepper stepper--phone" data-stepper></div>""", 'ph-paper p-sand'),
+         scr('Later studies', """      <p class="k">Later studies</p>
+      <h2>What later studies found.</h2>
+      <p class="t">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
+""" + figs([('0.75 ft', 'a year on average, 1886–2018'), ('1.6 ft', 'a year between 2011 and 2018: the rate more than doubled')]), 'ph-paper'),
+         scr('Near the lighthouse', """      <p class="k">Near the lighthouse</p>
+      <p class="quote">Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
+      <p class="t">Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
+      <p class="src">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>""", 'ph-paper'),
+         scr('Why rates differ', """      <p class="k">A caveat</p>
+      <h2>Why the rates don’t agree.</h2>
+      <p class="t">The reports quote rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p>
+      <p class="quote">Long-term averages smooth out the big collapses. Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate.</p>
+      <p class="t">So the answer depends on where and when you measure.</p>
+      <p class="src">Source: LTR (AECOM, 2026), p. 22.</p>""", 'ph-paper p-sand'),
+         scr('Sources', """      <p class="k">Sources</p>
+      <ol class="pv-src-list"><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li><li>National Park Service bluff-retreat map, 1988 (<i>LTR</i> Figure 9, Table 3).</li><li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the <i>LTR</i>.</li></ol>""", 'ph-paper p-sand'),
+         nxt('Next · Chapter 04', 'When the cliff lets go.', '← Chapter 02', 'chapter-2.html', 'Chapter 04', '#chapter-4')]
+    html = html[:i] + ''.join(x.lstrip('\n') + '\n' for x in s).rstrip('\n') + '\n' + html[j:]
+    # the scene screens: sentence-case labels, no "//"
+    html = re.sub(r'(<p class="kicker mono">)// (?:\d\d|Next) — ([^<]+)</p>', lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:] + '</p>', html)
+    html = html.replace('<p class="kicker mono">// In this chapter</p>', '<p class="kicker mono">In this chapter</p>')
+    html = re.sub(r'<style id="phone-v1">.*?</style>\n?', '', html, flags=re.S)
+    html = re.sub(r'<style id="phone-v1-ch3">.*?</style>\n?', '', html, flags=re.S)
+    html = html.replace('</head>', CSS + '\n' + ch3_css() + '\n</head>', 1)
+    open(path, 'w').write(html)
+    print('wrote', path)
+
+
+ch3()

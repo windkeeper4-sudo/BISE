@@ -200,15 +200,17 @@ body{background:#f8eee4}
   .phone .pv-map { margin: 0; display: grid; gap: 8px; } .phone .pv-map svg { display: block; width: 100%; height: auto; }
 
   /* cover: the page's own watercolour hero, moved in by the script below */
-  .phone .s-pcover { padding: 0; background: #fff; }
+  .phone .s-pcover { padding: 0; background: #fff; overflow: hidden; }
+  .phone .s-pcover .more-below { display: none !important; }
   .phone .pv-art { position: absolute; inset: 0; }
   .phone .pv-art .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 18%; background: linear-gradient(rgba(142, 90, 124, 0), #8e5a7c); }
-  .phone .pv-cover-top { position: relative; z-index: 1; margin: 22px 14px 0; padding: 20px 18px 22px; display: grid; gap: 12px; justify-items: center; text-align: center;
-    background: radial-gradient(closest-side, rgba(250, 236, 226, .82), rgba(250, 236, 226, .5) 62%, rgba(250, 236, 226, 0)); }
+  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(rgba(46, 31, 56, 0), rgba(46, 31, 56, .55) 38%, rgba(46, 31, 56, .94) 78%); }
+  .phone .pv-cover-top { position: relative; z-index: 1; margin: auto 0 0; padding: 0 20px 26px; display: grid; gap: 12px; justify-items: start; text-align: left; }
   .phone .pv-cover-top .eyebrow { margin: 0; font-size: 10.5px; }
-  .phone .pv-cover-top h1 { font: 500 40px/1.04 var(--display); letter-spacing: -.03em; color: #2a1a2c; text-wrap: balance; }
-  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #4a2a4e; max-width: 320px; }
+  .phone .pv-cover-top h1 { font: 500 42px/1.04 var(--display); letter-spacing: -.03em; color: #f8eee4; text-wrap: balance; }
+  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #ecd9e2; max-width: 340px; }
+  .phone .pv-cover-top .btn { margin-top: 4px; }
+  .phone .pv-split { display: grid; gap: 12px; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(42, 26, 44, .3); }
 }
 </style>
 </head>
@@ -355,7 +357,7 @@ body{background:#f8eee4}
     <section class="screen s-pcover" data-name="Cover">
       <div class="pv-art" aria-hidden="true"></div>
       <div class="pv-cover-top"><p class="eyebrow mono"><span class="dot"></span>Chapter 2 of 6</p><h1>What wears it down.</h1><p class="lede">What forces are taking the bluff apart, and how?</p>
-        <button type="button" class="btn btn--ink" data-goto="1">Swipe to begin →</button></div>
+        <button type="button" class="btn btn--sun" data-goto="1">Swipe to begin →</button></div>
     </section>
 
     <section class="screen" data-name="Four forces">

@@ -10,6 +10,162 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
+<style id="phone-v1">
+/* phones: one screen per swipe (tools/ch12/phone_v1.py) — overrides the scrolling phone layout above */
+@media (max-width: 760px) {
+  html, body { height: 100% !important; overflow: hidden !important; }
+  .nav, .content, .hv, .cm-scrim:not(.is-open) { display: none !important; }
+  .phone { background: #f8eee4; color: #2a1a2c; }
+  .phone .ph-head { background: rgba(248, 238, 228, .92); border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .ph-head .brand { color: #2a1a2c; text-decoration: none; }
+  .phone .ph-head .pill--outline-light { border-color: rgba(42, 26, 44, .25); color: #2a1a2c; }
+  .phone .ph-head .cm-btn { color: #2a1a2c; }
+  .phone .ph-progress { background: rgba(42, 26, 44, .1); }
+  .phone .ph-progress span { background: linear-gradient(90deg, #f2c14e, #d9507a); }
+  .phone .ph-bar { background: rgba(248, 238, 228, .94); border-top: 1px solid rgba(42, 26, 44, .12); }
+  .phone .ph-arrow { background: #2a1a2c; color: #f8eee4; border-color: #2a1a2c; }
+  .phone .ph-arrow:disabled { background: transparent; color: #2a1a2c; }
+  .phone .ph-name { color: #2a1a2c; } .phone .ph-count { color: #8a7480; }
+  .phone .ph-where:active, .phone .ph-where[aria-expanded="true"] { background: rgba(42, 26, 44, .06); }
+  .phone .ph-menu { background: #f8eee4; color: #2a1a2c; border: 1px solid rgba(42, 26, 44, .14); box-shadow: 0 24px 50px -20px rgba(42, 26, 44, .45); }
+  .phone .ph-menu-list button { color: #2a1a2c; border-top-color: rgba(42, 26, 44, .14); }
+  .phone .ph-menu-list button[aria-current="true"] .pm-t { color: #b8365f; }
+  .phone .pm-src .pm-t { color: #4a2a4e; }
+
+  .phone .screen { background: #f8eee4; color: #2a1a2c; padding: 26px 20px 28px; gap: 14px; }
+  .phone .screen.p-sand { background: #f2e0d1; }
+  .phone .screen.p-dusk { background: #2e1f38; color: #f8eee4; overflow: hidden; }
+  .phone .more-below { background: linear-gradient(180deg, rgba(248, 238, 228, 0), #f8eee4 55%); color: #b8365f; }
+  .phone .p-sand .more-below { background: linear-gradient(180deg, rgba(242, 224, 209, 0), #f2e0d1 55%); }
+  .phone .screen h2 { font: 500 32px/1.08 var(--display); letter-spacing: -.02em; color: #2a1a2c; text-wrap: balance; }
+  .phone .screen .k { font: 400 12px/1.3 var(--mono); letter-spacing: .02em; color: #b8365f; }
+  .phone .screen p.t { font: 400 16px/1.6 var(--sans); color: #5a4654; }
+  .phone .screen p.t.lg { font-size: 17.5px; }
+  .phone .screen .src { font: 400 12px/1.5 var(--sans); color: #8a7480; }
+  .phone .screen .quote { font: 500 24px/1.25 var(--display); letter-spacing: -.015em; color: #4a2a4e; text-wrap: pretty; }
+  .phone .pv-photo { margin: 0; display: grid; gap: 8px; }
+  .phone .pv-photo img { display: block; width: 100%; height: auto; }
+  .phone .pv-photo.crop img { aspect-ratio: 16 / 10; object-fit: cover; }
+  .phone .pv-photo.tall img { max-height: 440px; width: auto; max-width: 100%; }
+  .phone .pv-photo figcaption { font: 400 11.5px/1.5 var(--mono); color: #8a7480; }
+  .phone .pv-rows { border-top: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-rows > div { padding: 14px 0 15px; border-bottom: 1px solid rgba(42, 26, 44, .12); display: grid; gap: 5px; }
+  .phone .pv-rows h3 { font: 500 21px/1.2 var(--display); letter-spacing: -.01em; color: #2a1a2c; }
+  .phone .pv-rows p { font: 400 15px/1.55 var(--sans); color: #5a4654; }
+  .phone .pv-rows .n { font: 500 26px/1 var(--display); color: #d9507a; }
+  .phone .pv-rows dl { display: grid; grid-template-columns: 74px 1fr; gap: 3px 10px; margin-top: 4px; font-size: 13.5px; line-height: 1.4; }
+  .phone .pv-rows dt { font: 400 11.5px/1.5 var(--mono); color: #8a7480; } .phone .pv-rows dd { color: #2a1a2c; font-weight: 500; }
+  .phone .pv-figs { border-top: 1px solid rgba(42, 26, 44, .3); display: grid; grid-template-columns: 1fr 1fr; }
+  .phone .pv-figs > div { padding: 14px 12px 16px 0; display: grid; gap: 6px; align-content: start; border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-figs > div:nth-child(even) { padding-left: 14px; border-left: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-figs b { font: 500 38px/1 var(--display); letter-spacing: -.03em; color: #4a2a4e; }
+  .phone .pv-figs > div:first-child b { color: #d9507a; }
+  .phone .pv-figs span { font: 400 13.5px/1.45 var(--sans); color: #5a4654; }
+  .phone .pv-dia { margin: 0; display: grid; gap: 10px; }
+  .phone .pv-dia svg { display: block; width: 100%; height: auto; }
+  .phone .pv-key { display: grid; gap: 7px; font: 400 13.5px/1.4 var(--sans); color: #5a4654; }
+  .phone .pv-key li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+  .phone .pv-key .sw { width: 24px; height: 14px; margin-top: 2px; border-radius: 2px; }
+  .phone .pv-key .sw.line { height: 0; margin-top: 9px; border-top: 3px dashed var(--sw); border-radius: 0; }
+  .phone .pv-key .n { width: 24px; height: 24px; border-radius: 50%; background: #d9507a; color: #fff; display: grid; place-items: center; font: 500 12px/1 var(--mono); }
+  .phone .pv-key b { color: #2a1a2c; font-weight: 600; }
+  .phone .pv-tbl { border-top: 1px solid rgba(42, 26, 44, .3); font-size: 13.5px; }
+  .phone .pv-tbl .hd, .phone .pv-tbl .vals { display: grid; grid-template-columns: repeat(4, 1fr); text-align: right; }
+  .phone .pv-tbl .hd { font: 400 11.5px/1 var(--mono); color: #8a7480; padding: 10px 0 8px; border-bottom: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-tbl .row { padding: 8px 0 7px; border-bottom: 1px solid rgba(42, 26, 44, .12); }
+  .phone .pv-tbl .ind { color: #5a4654; line-height: 1.3; }
+  .phone .pv-tbl .vals { font: 500 17px/1.2 var(--display); color: #2a1a2c; margin-top: 3px; }
+  .phone .pv-src-list { display: grid; gap: 12px; border-top: 1px solid rgba(42, 26, 44, .3); padding-top: 12px; font: 400 14px/1.5 var(--sans); color: #5a4654; }
+  .phone .pv-src-list li + li { padding-top: 12px; border-top: 1px solid rgba(42, 26, 44, .12); }
+  .phone .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .phone .p-dusk h2, .phone .p-dusk .pv-big { color: #f8eee4; }
+  .phone .p-dusk .k { color: #f2a3bd; }
+  .phone .p-dusk p.t, .phone .p-dusk .src { color: #d9c7d4; }
+  .phone .pv-big { font: 500 40px/1.05 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+  .phone .pv-sun { position: absolute; left: 50%; bottom: 0; width: 220px; height: 110px; margin-left: -110px; border-radius: 110px 110px 0 0; background: #f2c14e; pointer-events: none; }
+  .phone .btn--sun { background: #f2c14e; color: #2a1a2c; border: 1px solid #f2c14e; }
+  .phone .pv-photo.crop2 img { aspect-ratio: 16 / 9.5; object-fit: cover; object-position: 50% 40%; }
+  .phone .p-dusk > :not(.pv-sun):not(.more-below) { position: relative; z-index: 1; }
+  .phone .p-dusk.center { justify-content: center; padding-bottom: 140px; }
+  .phone .p-dusk .btn--line { background: transparent; color: #f8eee4; border: 1px solid rgba(248, 238, 228, .5); }
+  .phone .pv-ch { display: grid; gap: 6px; padding: 12px 0 14px; border-top: 1px solid rgba(42, 26, 44, .3); }
+  .phone .pv-ch .art { aspect-ratio: 16 / 6.5; overflow: hidden; background: #e8a28c; position: relative; }
+  .phone .pv-ch .art img, .phone .pv-ch .art svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .phone .pv-ch .art .tag { position: absolute; left: 10px; bottom: 10px; font: 400 11px/1 var(--mono); padding: 5px 8px; background: #f8eee4; color: #2a1a2c; }
+  .phone .pv-ch .meta { font: 400 12px/1.3 var(--mono); color: #b8365f; margin-top: 4px; }
+  .phone .pv-ch h3 { font: 500 22px/1.15 var(--display); letter-spacing: -.01em; }
+  .phone .pv-ch p { font: 400 14.5px/1.5 var(--sans); color: #5a4654; }
+  .phone .pv-ch a { font: 500 14.5px/1 var(--sans); color: #2a1a2c; text-underline-offset: 3px; }
+  .phone .pv-ch .off { font: 400 12px/1.3 var(--mono); color: #8a7480; }
+  .phone .pv-map { margin: 0; display: grid; gap: 8px; } .phone .pv-map svg { display: block; width: 100%; height: auto; }
+
+  /* cover: the page's own watercolour hero, moved in by the script below */
+  .phone .s-pcover { padding: 0; background: #fff; overflow: hidden; }
+  .phone .s-pcover .more-below { display: none !important; }
+  .phone .pv-art { position: absolute; inset: 0; }
+  .phone .pv-art .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .phone .pv-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: linear-gradient(rgba(46, 31, 56, 0), rgba(46, 31, 56, .55) 38%, rgba(46, 31, 56, .94) 78%); }
+  .phone .pv-cover-top { position: relative; z-index: 1; margin: auto 0 0; padding: 0 20px 26px; display: grid; gap: 12px; justify-items: start; text-align: left; }
+  .phone .pv-cover-top .eyebrow { margin: 0; font-size: 10.5px; }
+  .phone .pv-cover-top h1 { font: 500 42px/1.04 var(--display); letter-spacing: -.03em; color: #f8eee4; text-wrap: balance; }
+  .phone .pv-cover-top .lede { font: 400 16px/1.5 var(--sans); color: #ecd9e2; max-width: 340px; }
+  .phone .pv-cover-top .btn { margin-top: 4px; }
+  .phone .pv-split { display: grid; gap: 12px; margin-top: 10px; padding-top: 16px; border-top: 1px solid rgba(42, 26, 44, .3); }
+}
+</style>
+<style id="phone-v1-ch3">
+@media (max-width: 760px) {
+  .phone .ph-paper { --paper: #f8eee4; --p-ink: #2a1a2c; --p-body: #5a4654; --p-faint: #8a7480; --p-label: #b8365f; --p-plum: #4a2a4e; --p-hot: #d9507a; --p-rule: rgba(42, 26, 44, .9); --p-hair: rgba(42, 26, 44, .16); }
+  .phone { background: transparent; }
+  .phone .screen.screen--scene { background: transparent; color: var(--text); }
+  .phone .screen.screen--scene.screen--cover { color: var(--plum); }
+  .phone .screen--scene:not(.screen--cover) h2 { color: #fff; }
+  .phone .screen--scene .more-below { background: linear-gradient(180deg, rgba(14, 9, 28, 0), rgba(14, 9, 28, .85) 55%); color: var(--sun); }
+  .phone .screen--scene .kicker { text-transform: none; letter-spacing: .02em; }
+  .phone .pv-rows .yr { font: 500 30px/1 var(--display); letter-spacing: -.02em; color: #2a1a2c; }
+  .phone .pv-rows .rate { font: 500 38px/1 var(--display); letter-spacing: -.03em; color: #4a2a4e; }
+  .phone .pv-rows .hot .rate, .phone .pv-rows .hot .yr { color: #d9507a; }
+  .phone .pv-rows .spec { font: 400 12px/1.4 var(--mono); color: #8a7480; }
+  .phone .pv-rows.tl > div { grid-template-columns: 84px 1fr; column-gap: 12px; row-gap: 2px; align-items: baseline; padding: 10px 0 11px; }
+  .phone .pv-rows.tl .yr { font-size: 24px; grid-row: span 2; } .phone .pv-rows.tl h3 { font-size: 17px; grid-column: 2; } .phone .pv-rows.tl p:not(.yr) { font-size: 14px; grid-column: 2; }
+  .phone .pv-rows.tl figure { grid-column: 1 / -1; margin: 8px 0 0; display: grid; gap: 6px; }
+  .phone .pv-rows.tl figure img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; display: block; }
+  .phone .pv-rows.tl figcaption { font: 400 11.5px/1.4 var(--mono); color: #8a7480; }
+  .phone .ph-paper .century--phone { margin: 2px 0; }
+  .phone .ph-paper .stepper--phone .st-tab { font-size: 17px; padding: 8px 0 10px; }
+  .phone .ph-paper .stepper--phone .st-year { font-size: 44px; }
+  .phone .ph-paper .stepper--phone .st-desc { font-size: 15.5px; }
+  .phone .ph-paper .century-wrap { margin-top: 56px; }
+  .phone .ph-paper .century { border-radius: 0; border: 0; box-shadow: none; }
+  .phone .ph-paper .century::before { display: none; }
+  .phone .ph-paper .plans { background: none; padding: 0; border-radius: 0; margin-top: 48px; }
+  .phone .ph-paper .st-tabs { gap: 4px 28px; border-bottom: 1px solid var(--p-hair); }
+  .phone .ph-paper .st-tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px; padding: 10px 0 12px; min-height: 44px; color: var(--p-faint); font: 500 20px/1.1 var(--display); }
+  .phone .ph-paper .st-tab[aria-selected="true"] { background: none; color: var(--p-ink); border-bottom-color: var(--p-hot); }
+  @media (hover: hover) and (pointer: fine) { .phone .ph-paper .st-tab:not([aria-selected="true"]):hover { background: none; color: var(--p-plum); } }
+  .phone .ph-paper .st-plan { border: 1px solid var(--p-rule); background: var(--paper); }
+  .phone .ph-paper .st-label { color: var(--p-label); font: 400 13px/1.3 var(--mono); letter-spacing: .02em; text-transform: none; }
+  .phone .ph-paper .st-year { font-weight: 500; color: var(--p-plum); }
+  .phone .ph-paper .st-desc, .phone .ph-paper .st-key p:last-child { color: var(--p-body); font-family: var(--sans); }
+  .phone .ph-paper .st-desc { font-size: 18px; }
+  .phone .ph-paper .st-note { color: var(--p-faint); font-family: var(--sans); }
+  .phone .ph-paper .st-link { color: var(--p-ink); font: 500 15px/1.3 var(--sans); letter-spacing: 0; text-transform: none; text-decoration: underline; }
+  .phone .ph-paper .century { background: #f6dccb; }
+  .phone .ph-paper .cv-hud { color: var(--p-body); }
+  .phone .ph-paper .cv-hud .c { border-color: rgba(42, 26, 44, .3); }
+  .phone .ph-paper .cv-live { color: var(--p-ink); text-transform: none; letter-spacing: .02em; }
+  .phone .ph-paper .cv-live i { background: var(--p-hot); box-shadow: none; animation: none; }
+  .phone .ph-paper .cv-phase { color: var(--p-label); text-transform: none; letter-spacing: .02em; }
+  .phone .ph-paper .cv-tele, .phone .ph-paper .cv-trace-wrap { background: rgba(248, 238, 228, .9); border: 1px solid rgba(42, 26, 44, .16); border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .phone .ph-paper .cv-tele dt { color: var(--p-faint); }
+  .phone .ph-paper .cv-tele dd, .phone .ph-paper .cv-trace-head span:last-child { color: var(--p-ink); }
+  .phone .ph-paper .cv-tele .q { border-top-color: rgba(42, 26, 44, .16); }
+  .phone .ph-paper .cv-tele .q dd { color: var(--p-plum); }
+  .phone .ph-paper .cv-trace-head { color: var(--p-faint); }
+  .phone .ph-paper .cv-restart { color: var(--p-ink); background: rgba(248, 238, 228, .9); border-color: var(--p-ink); text-transform: none; letter-spacing: .02em; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .phone .ph-paper .cv-restart:hover { border-color: var(--p-ink); background: var(--paper); }
+}
+</style>
 </head>
 <body class="paper">
 <a class="skip" href="#numbers">Skip the scroll story</a>
@@ -322,7 +478,7 @@
         <p class="cover__lede">How far has the edge moved, and how fast?</p>
       </div>
       <nav class="cover__toc glass" aria-label="In this chapter">
-        <p class="kicker mono">// In this chapter</p>
+        <p class="kicker mono">In this chapter</p>
         <ul>
           <li><button type="button" data-goto="1" aria-label="Section I, The Numbers"><span class="mono">I</span> The Numbers</button></li>
           <li><button type="button" data-goto="5" aria-label="Section II, Measured Retreat"><span class="mono">II</span> Measured Retreat</button></li>
@@ -336,7 +492,7 @@
 
     <section class="screen screen--scene" data-name="Headline numbers">
       <div class="glass">
-        <p class="kicker mono">// 01 — The headline numbers</p>
+        <p class="kicker mono">The headline numbers</p>
         <h2>Three hundred feet became fifty&#8209;five.</h2>
         <p class="body">When the lighthouse was built in 1875, it stood more than 300 feet from the edge of the bluff. Over the next century, nearly 250 feet of that ground was lost to erosion. By 1983, only about 75 to 80 feet remained. By the 1990s, the buildings were just 55 feet from the edge. The U.S. Coast Guard had been monitoring the bluff since the 1950s.</p>
       </div>
@@ -344,7 +500,7 @@
 
     <section class="screen screen--scene" data-name="Distance to the edge">
       <div class="glass">
-        <p class="kicker mono">// 01 — Distance to the edge</p>
+        <p class="kicker mono">Distance to the edge</p>
         <dl class="ph-stats">
           <div><dd>300+ ft</dd><dt class="mono">1875 · as built</dt></div>
           <div><dd>75–80 ft</dd><dt class="mono">1983</dt></div>
@@ -359,7 +515,7 @@
 
     <section class="screen screen--scene" data-name="From the archive">
       <div class="glass">
-        <p class="kicker mono">// 01 — From the archive</p>
+        <p class="kicker mono">From the archive</p>
         <figure class="ph-photo ph-photo--aerial">
           <img src="../images/aerial-1962.jpg" width="1564" height="1584" loading="lazy" decoding="async" alt="U.S. Coast Guard aerial photograph, 1962: the light station above the eroding bluff edge.">
           <figcaption class="mono">1962 · Coast Guard aerial · HAER, LOC</figcaption>
@@ -376,89 +532,74 @@
     </section>
 
     <section class="screen screen--scene screen--center" data-name="The average">
-      <p class="kicker mono">// 02 — The average</p>
+      <p class="kicker mono">The average</p>
       <p class="ph-statement">Over <span class="grad">2 feet</span> lost every year, on&nbsp;average.</p>
       <p class="mono muted">Across the full 113-year period, 1875 to 1988.</p>
     </section>
 
-    <section class="screen" data-name="Measured retreat">
-      <p class="kicker mono">// 02 — Measured retreat</p>
+    <section class="screen ph-paper" data-name="Measured retreat">
+      <p class="k">Measured retreat</p>
       <h2>Fastest between 1909 and&nbsp;1950.</h2>
-      <p class="body">A 1988 National Park Service map measured how far the edge moved between four surveys.</p>
-      <div class="card interval ph-interval"><p class="interval__top mono"><span>01</span><span class="violet">Interval</span></p><h3>1875–1909</h3><p class="interval__rate">1.9 ft/yr</p><p class="interval__spec mono">34 yrs · 66 ft · 20 m</p></div>
-      <div class="card interval ph-interval"><p class="interval__top mono"><span>02</span><span class="violet">Interval</span></p><h3>1909–1950</h3><p class="interval__rate pink">3.2 ft/yr</p><p class="interval__spec mono">41 yrs · 131 ft · 40 m</p></div>
+      <p class="t">A 1988 National Park Service map measured how far the edge moved between four surveys.</p>
+      <div class="pv-rows"><div class=""><p class="k">01 · interval</p><p class="yr">1875–1909</p><p class="rate">1.9 ft/yr</p><p class="spec">34 yrs · 66 ft · 20 m</p></div><div class="hot"><p class="k">02 · interval</p><p class="yr">1909–1950</p><p class="rate">3.2 ft/yr</p><p class="spec">41 yrs · 131 ft · 40 m</p></div></div>
     </section>
 
-    <section class="screen" data-name="Measured retreat, cont.">
-      <p class="kicker mono">// 02 — Measured retreat, cont.</p>
-      <div class="card interval ph-interval"><p class="interval__top mono"><span>03</span><span class="violet">Interval</span></p><h3>1950–1988</h3><p class="interval__rate">1.7 ft/yr</p><p class="interval__spec mono">38 yrs · 66 ft · 20 m</p></div>
-      <div class="card interval ph-interval"><p class="interval__top mono"><span>04</span><span class="violet">Interval</span></p><h3>1875–1988 · whole</h3><p class="interval__rate gold">2.3 ft/yr</p><p class="interval__spec mono">113 yrs · 262 ft · 80 m</p></div>
-      <p class="source mono">Measured off the southwest corner of the lighthouse property. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>
+    <section class="screen ph-paper" data-name="Measured retreat, cont.">
+      <p class="k">Measured retreat</p>
+      <div class="pv-rows"><div class=""><p class="k">03 · interval</p><p class="yr">1950–1988</p><p class="rate">1.7 ft/yr</p><p class="spec">38 yrs · 66 ft · 20 m</p></div><div class=""><p class="k">04 · interval</p><p class="yr">1875–1988 · whole</p><p class="rate">2.3 ft/yr</p><p class="spec">113 yrs · 262 ft · 80 m</p></div></div>
+      <p class="src">Measured off the southwest corner of the lighthouse property. Source: National Park Service, 1988, in the BISE Long-term Resilience Plan (AECOM, 2026), Table 3, p. 17.</p>
     </section>
 
-    <section class="screen" data-name="Episodic">
-      <p class="kicker mono">// 03 — Episodic</p>
+    <section class="screen ph-paper p-sand" data-name="Episodic">
+      <p class="k">Episodic</p>
       <h2>Erosion is episodic, not&nbsp;steady.</h2>
       <div class="century century--phone" data-century role="group" aria-label="Animated illustration: the bluff edge retreats in slumps from 1875 to 1988, then the lighthouse is rolled back in 1993."></div>
-      <p class="body">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
+      <p class="t">Between 1909 and 1950, retreat along the southwest corner of the property occurred at nearly twice the rate (3.2 ft/yr) recorded during the other intervals, which averaged 1.7 and 1.9 feet per year.</p>
     </section>
 
-    <section class="screen" data-name="Timeline">
-      <p class="kicker mono">// 03 — Timeline</p>
-      <ol class="ph-timeline">
-        <li style="--c:#8f74e0"><p class="tl__year">1875</p><p><span class="mono">Built</span> · 300+ ft from the edge</p></li>
-        <li style="--c:#8f74e0"><p class="tl__year">1950s</p><p><span class="mono">Watched</span> · Coast Guard begins monitoring</p><figure class="tl-photo"><img src="../images/aerial-1951.jpg" width="900" height="662" loading="lazy" decoding="async" alt="U.S. Coast Guard aerial photograph, 1951, of the lighthouse and keeper’s house."><figcaption class="mono">1951 · Coast Guard aerial</figcaption></figure></li>
-        <li style="--c:#8f74e0"><p class="tl__year">1983</p><p><span class="mono">Closing in</span> · 75 to 80 ft remain</p></li>
-        <li style="--c:#fd75a8"><p class="tl__year">1990s</p><p><span class="mono">At the edge</span> · Buildings 55 ft from the edge</p></li>
-        <li style="--c:#f5c54e"><p class="tl__year">1993</p><p><span class="mono">Moved</span> · Rolled 360 ft back in three legs</p></li>
-      </ol>
+    <section class="screen ph-paper" data-name="Timeline">
+      <p class="k">Timeline</p>
+      <div class="pv-rows tl"><div class=""><p class="yr">1875</p><h3>Built</h3><p>300+ ft from the edge</p></div><div class=""><p class="yr">1950s</p><h3>Watched</h3><p>Coast Guard begins monitoring</p><figure><img src="../images/aerial-1951.jpg" width="900" height="662" loading="lazy" decoding="async" alt="U.S. Coast Guard aerial photograph, 1951, of the lighthouse and keeper’s house."><figcaption>1951 · Coast Guard aerial</figcaption></figure></div><div class=""><p class="yr">1983</p><h3>Closing in</h3><p>75 to 80 ft remain</p></div><div class="hot"><p class="yr">1990s</p><h3>At the edge</h3><p>Buildings 55 ft from the edge</p></div><div class=""><p class="yr">1993</p><h3>Moved</h3><p>Rolled 360 ft back in three legs</p></div></div>
     </section>
 
-    <section class="screen" data-name="Survey by survey">
-      <p class="kicker mono">// 04 — Survey by survey · interactive</p>
+    <section class="screen ph-paper p-sand" data-name="Survey by survey">
+      <p class="k">Survey by survey · interactive</p>
       <div class="stepper stepper--phone" data-stepper></div>
     </section>
 
-    <section class="screen" data-name="Later studies">
-      <p class="kicker mono">// 05 — Later studies</p>
+    <section class="screen ph-paper" data-name="Later studies">
+      <p class="k">Later studies</p>
       <h2>What later studies found.</h2>
-      <p class="body">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
-      <p class="body">His research found the bluff retreating about 0.75 feet a year on average between 1886 and 2018, with the rate <strong>more than doubling to 1.6 feet a year</strong> between 2011 and 2018.</p>
+      <p class="t">Much of what is known about recent erosion here comes from Dr. Bryan A. Oakley, Professor and Chair of Environmental Earth Science at Eastern Connecticut State University.</p>
+      <div class="pv-figs"><div><b>0.75 ft</b><span>a year on average, 1886–2018</span></div><div><b>1.6 ft</b><span>a year between 2011 and 2018: the rate more than doubled</span></div></div>
     </section>
 
-    <section class="screen" data-name="Near the lighthouse">
-      <p class="kicker mono">// 05 — Near the lighthouse</p>
-      <p class="body">Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
-      <p class="body">Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
-      <p class="source mono">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
+    <section class="screen ph-paper" data-name="Near the lighthouse">
+      <p class="k">Near the lighthouse</p>
+      <p class="quote">Along the southeast coast, average retreat over that period was more than 90 feet, and over 300 feet in places.</p>
+      <p class="t">Shoreline-change studies of the island’s southeast corner record 0.1 to 1.4 feet a year, with some of the highest rates close to the lighthouse. Erosion is often slow, about 0.6 feet (0.18 meters) a year on average, but catastrophic slope failures have also occurred.</p>
+      <p class="src">Sources: LTR (AECOM, 2026), pp. 6, 15, 22, citing Oakley et al. 2017, 2022, 2023.</p>
     </section>
 
-    <section class="screen" data-name="Why rates differ">
-      <p class="kicker mono">// 05 — Caveat</p>
+    <section class="screen ph-paper p-sand" data-name="Why rates differ">
+      <p class="k">A caveat</p>
       <h2>Why the rates don’t agree.</h2>
-      <p class="body">The reports quote rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p>
-      <p class="body">Long-term averages smooth out the big collapses. Catastrophic slope failures produce <strong>episodic bluff erosion that far exceeds the long-term rate</strong>. So the answer depends on where and when you measure.</p>
-      <p class="source mono">Source: LTR (AECOM, 2026), p. 22.</p>
+      <p class="t">The reports quote rates from 0.1 to 3.2 feet a year, from different periods, stretches of the bluff and methods.</p>
+      <p class="quote">Long-term averages smooth out the big collapses. Catastrophic slope failures produce episodic bluff erosion that far exceeds the long-term rate.</p>
+      <p class="t">So the answer depends on where and when you measure.</p>
+      <p class="src">Source: LTR (AECOM, 2026), p. 22.</p>
     </section>
 
-    <section class="screen" data-name="Sources">
-      <p class="kicker mono">// 06 — Sources</p>
-      <ul class="ph-sources mono">
-        <li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li>
-        <li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li>
-        <li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li>
-        <li>National Park Service bluff-retreat map, 1988 (<i>LTR</i> Figure 9, Table 3).</li>
-        <li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the <i>LTR</i>.</li>
-      </ul>
+    <section class="screen ph-paper p-sand" data-name="Sources">
+      <p class="k">Sources</p>
+      <ol class="pv-src-list"><li><i>BISE Long-term Resilience Plan</i>, Version 3. AECOM for South Fork Wind, July 21, 2026.</li><li><i>BISE Cyclical Maintenance Plan</i> (draft). AECOM for South Fork Wind, June 4, 2026.</li><li><i>Block Island Southeast Light</i>, HAER RI,5-NESH,1-. Historic American Engineering Record, Library of Congress.</li><li>National Park Service bluff-retreat map, 1988 (<i>LTR</i> Figure 9, Table 3).</li><li>Oakley et al. 2017; Oakley 2022; Oakley 2023, as cited in the <i>LTR</i>.</li></ol>
     </section>
 
-    <section class="screen screen--center screen--cta" data-name="Next chapter">
-      <p class="kicker mono">// Next — Chapter 04</p>
-      <h2 class="ph-next">When the cliff lets go.</h2>
-      <div class="btns btns--stack">
-        <a class="btn btn--line" href="chapter-2.html">← Chapter 02</a>
-        <a class="btn btn--light" href="#chapter-4">Chapter 04 <span aria-hidden="true">→</span></a>
-      </div>
+    <section class="screen p-dusk center" data-name="Next chapter">
+      <p class="k">Next · Chapter 04</p>
+      <p class="pv-big">When the cliff lets go.</p>
+      <div class="btns"><a class="btn btn--line" href="chapter-2.html">← Chapter 02</a><a class="btn btn--sun" href="#chapter-4">Chapter 04 <span aria-hidden="true">→</span></a></div>
+      <span class="pv-sun" aria-hidden="true"></span>
     </section>
   </div>
 

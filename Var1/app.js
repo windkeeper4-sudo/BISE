@@ -250,7 +250,7 @@
         </div>
       </div>`;
     // Desktop sits on the paper chapter (Dec 2026): dusk sky in the hero tints. Phone keeps the night palette.
-    const paper = !!root.closest(".content");
+    const paper = !!root.closest(".content, .ph-paper");
     const P = paper ? {
       sky: ["#f6dccb", "#eeb39a"], sun: "#f2c14e", stars: false,
       sea: ["#5a3558", "#2e1f38"], wave: (j) => `rgba(248,238,228,${.32 - j * .06})`,
