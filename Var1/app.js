@@ -355,7 +355,7 @@
       // distance bar between lighthouse and edge
       const barY = gY - 44; ctx.strokeStyle = P.bar; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(lhX + 8, barY); ctx.lineTo(edgeX, barY); ctx.moveTo(edgeX, barY - 5); ctx.lineTo(edgeX, barY + 5); ctx.stroke();
-      const label = st.year <= 1875.01 && st.moveT <= 0 ? "300+ ft" : st.year >= 1988 && st.moveT <= 0 ? "55 ft by the 1990s" : st.moveT >= 1 ? "Moved back 245 ft net" : "";
+      const label = st.year <= 1875.01 && st.moveT <= 0 ? "300+ ft" : st.year >= 1988 && st.moveT <= 0 ? "55 ft by the 1990s" : st.moveT >= 1 ? "Moved about 250 ft inland" : "";
       if (label) { ctx.fillStyle = P.barTxt; ctx.font = P.barFont; ctx.fillText(label, Math.min(edgeX - 4, Math.max(lhX + 14, (lhX + edgeX) / 2 - 30)), barY - 8); }
       // lighthouse (house + tower), lantern glow
       const s = Math.max(.7, Math.min(1.2, W / 600));

@@ -400,7 +400,7 @@ def ch3():
              tl('1950s', 'Watched', 'Coast Guard begins monitoring', photo51),
              tl('1983', 'Closing in', '75 to 80 ft remain'),
              tl('1990s', 'At the edge', 'Buildings 55 ft from the edge', cls='hot'),
-             tl('1993', 'Moved', 'Rolled 360 ft back in three legs')]).replace('class="pv-rows"', 'class="pv-rows tl"'), 'ph-paper'),
+             tl('1993', 'Moved', 'Rolled 360 ft in three legs, about 250 ft inland')]).replace('class="pv-rows"', 'class="pv-rows tl"'), 'ph-paper'),
          scr('Survey by survey', """      <p class="k">Survey by survey · interactive</p>
       <div class="stepper stepper--phone" data-stepper></div>""", 'ph-paper p-sand'),
          scr('Later studies', """      <p class="k">Later studies</p>
