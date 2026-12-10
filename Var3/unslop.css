@@ -47,3 +47,13 @@
 .edge-line.ed-anim.is-in .ed-s { stroke-dashoffset: 0; transition: stroke-dashoffset .4s cubic-bezier(.22, 1, .36, 1); }
 .edge-line.ed-anim.is-in .ed-p { opacity: 1; transition: opacity .3s cubic-bezier(.22, 1, .36, 1) calc(.4s + var(--i) * 40ms); }
 @media (prefers-reduced-motion: reduce) { .edge-line.ed-anim .ed-s { stroke-dashoffset: 0; } .edge-line.ed-anim .ed-p { opacity: 1; } }
+
+/* Dec 10: phone covers — the bluff art fills the space under the text (no empty middle); Ch2 rain falls from the top of the screen */
+@media (max-width: 760px) {
+  .screen.s-cover .ph-bluff { flex: 1 1 auto; height: auto; min-height: 280px; max-height: 470px; container-type: size; }
+  .screen.s-cover .ph-stratum, .screen.s-cover .ph-ground { height: calc(100cqh - 40px); }
+  .screen.s-cover .lh--ph { bottom: calc((100cqh - 40px) * .17); height: calc((100cqh - 40px) * .34); }
+  .cover--ch2 .rain--cover { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, rgb(0 0 0 / .4), rgb(0 0 0 / .55) 45%, #000 65%); mask-image: linear-gradient(to bottom, rgb(0 0 0 / .4), rgb(0 0 0 / .55) 45%, #000 65%); }
+  .cover--ch2 > .label, .cover--ch2 > .ph-title, .cover--ch2 > .ph-body, .cover--ch2 > .ph-begin { position: relative; z-index: 4; }
+}
