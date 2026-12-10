@@ -176,7 +176,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     // the sections list: one entry per section of the page, each opening at its first screen
     const where = $('.ph-where'), pmenu = $('#ph-menu'), plist = $('.ph-menu-list');
-    const GROUPS = [['0', 'Cover', 'Cover'], ['I', 'The Numbers', 'Intro'], ['II', 'Measured Retreat', 'Measured retreat'], ['III', 'The Edge', 'Survey by survey'], ['IV', 'Later Studies', 'Later studies'], ['§', 'Sources', 'Sources']]
+    // each page lists its sections on the track (data-groups: [number, title, first screen's data-name]); Chapter 3's list is the default
+    const GROUPS = (track.dataset.groups ? JSON.parse(track.dataset.groups) : [['0', 'Cover', 'Cover'], ['I', 'The Numbers', 'Intro'], ['II', 'Measured Retreat', 'Measured retreat'], ['III', 'The Edge', 'Survey by survey'], ['IV', 'Later Studies', 'Later studies'], ['§', 'Sources', 'Sources']])
       .map(([n, t, from]) => ({ n, t, at: screens.findIndex((s) => s.dataset.name === from) })).filter((g) => g.at >= 0);
     const toggleList = (o) => { pmenu.hidden = !o; where.setAttribute('aria-expanded', String(o)); };
     const groupBtns = GROUPS.map((g) => {
@@ -196,7 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const show = (i) => {
       if (i === idx) return; idx = i;
-      nameEl.textContent = i === 0 ? 'Chapter 3 · Cover' : screens[i].dataset.name;
+      nameEl.textContent = i === 0 ? `${track.dataset.chapter || 'Chapter 3'} · Cover` : screens[i].dataset.name;
       countEl.textContent = `Section ${i + 1} of ${total}`;
       let cur = -1; GROUPS.forEach((g, k) => { if (i >= g.at) cur = k; }); if (i === total - 1) cur = -1; // the next-chapter screen sits outside the sections
       groupBtns.forEach((b, k) => b.setAttribute('aria-current', String(k === cur)));

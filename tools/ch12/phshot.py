@@ -30,7 +30,7 @@ async def main():
                 print(i + 1, info, 'OVER' if info[1] - info[2] > 8 else '')
                 f = f'/tmp/ph-{i}.png'; await pg.screenshot(path=f); shots.append(f)
                 if i < n - 1:
-                    await pg.evaluate("document.querySelector('.ph-arrow.next, [data-next], .ph-next')?.click()")
+                    await pg.evaluate("(()=>{const a=document.querySelector('.ph-arrow.next')||[...document.querySelectorAll('.ph-arrow')].pop();a.click()})()")
                     await pg.wait_for_timeout(1300)
         else:
             print('scroll page, height', await pg.evaluate('document.documentElement.scrollHeight'))

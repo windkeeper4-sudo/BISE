@@ -66,7 +66,70 @@
   .hero--full .hero-grid { grid-template-columns: 1fr; grid-template-rows: auto auto auto; grid-template-areas: "fig" "side" "band"; --m: calc(100cqw / 5); }
 }
 </style>
-<script>document.documentElement.classList.add('no-phone');</script>
+
+
+
+
+<style id="phone-v2">
+@media (max-width: 760px) {
+  .ph-body.sm { font-size: 16px; line-height: 1.55; }
+  .ph-say.md { font-size: 30px; }
+  .ph-dia { background: var(--light); padding: 14px 14px 12px; border-radius: 0 60px 0 0; display: grid; gap: 10px; }
+  .ph-dia svg { display: block; width: 100%; height: auto; }
+  .ph-dia .tag { justify-self: start; font-size: 12px !important; padding: 7px 12px; }
+  .ph-key { display: grid; gap: 7px; font-size: 13.5px; line-height: 1.4; }
+  .ph-key li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+  .ph-key .sw { width: 24px; height: 14px; margin-top: 2px; border-radius: 4px; }
+  .ph-key .sw.line { height: 0; margin-top: 9px; border-top: 4px dashed var(--sw); border-radius: 0; }
+  .ph-key .n { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 var(--display); color: var(--ink); }
+  .ph-key b { font-weight: 800; font-family: var(--display); }
+  .ph-card p { font-size: 15.5px; line-height: 1.45; }
+  .ph-card .ff { font-size: 13px; line-height: 1.4; opacity: .85; }
+  .ph-card .ff b { font-family: var(--display); font-weight: 800; }
+  .s-ink .ph-card { --tx: var(--ink); }
+  .ph-cards.two .ph-card { padding: 16px 18px; }
+  .ph-photo { margin: 0; display: grid; gap: 8px; }
+  .ph-photo img { width: 100%; height: auto; display: block; }
+  .ph-photo.crop img { aspect-ratio: 4 / 3; object-fit: cover; }
+  .ph-photo figcaption { font-size: 12.5px; line-height: 1.35; }
+  .ph-grid .pg-a img, .ph-grid .pg-c img { aspect-ratio: auto; }
+  .ph-grid.site .pg-b img { height: 100%; object-fit: cover; }
+  .ph-rail.facts li { padding-bottom: 18px; font-size: 16px; }
+  .ph-rail.facts strong { font-size: 24px; }
+  .ph-rail .pr-when { justify-self: start; font: 800 12px/1 var(--display); padding: 6px 10px; border-radius: var(--pill); background: var(--ink); color: var(--light); }
+  .ph-tbl { background: var(--light); border-radius: 0 40px 0 0; padding: 12px 14px; font-size: 13.5px; }
+  .ph-tbl .hd, .ph-tbl .vals { display: grid; grid-template-columns: repeat(4, 1fr); text-align: right; }
+  .ph-tbl .hd { font: 800 12px/1 var(--display); padding-bottom: 8px; border-bottom: 3px solid var(--ink); }
+  .ph-tbl .row { padding: 7px 0 6px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 25%, transparent); }
+  .ph-tbl .row:last-child { border-bottom: 0; }
+  .ph-tbl .ind { line-height: 1.3; }
+  .ph-tbl .vals { font: 800 17px/1.2 var(--display); margin-top: 3px; }
+  .ph-tbl .vals span:last-child { color: #d4386f; }
+  .ph-ch { display: grid; grid-template-columns: 120px 1fr; gap: 6px 14px; padding: 12px 0 14px; border-top: 3px solid var(--ink); align-items: start; }
+  .ph-ch .ph-ch-img { grid-row: span 3; aspect-ratio: 1; overflow: hidden; background: var(--ink); margin: 0; border-radius: 0 0 40px 0; }
+  .ph-ch .ph-ch-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ph-ch .ph-ch-img[data-tiles] { display: grid; grid-template-columns: 1fr 1fr; }
+  .ph-ch .ph-ch-img[data-tiles] .t { aspect-ratio: 1; }
+  .ph-ch .n { font: 800 13px/1 var(--display); color: #5a5e80; }
+  .ph-ch h3 { font: 900 22px/1 var(--display); text-transform: uppercase; }
+  .ph-ch p { font-size: 15px; line-height: 1.45; grid-column: 2; }
+  .ph-ch .lnk, .ph-ch .note { grid-column: 1 / -1; font: 800 15px/1 var(--display); }
+  .ph-ch .note { font-weight: 700; font-size: 13px; color: #5a5e80; }
+  .s-ink .ph-strong { color: var(--light); }
+  .ph-statement { font: 800 22px/1.3 var(--display); }
+  .ph-map { background: var(--light); border-radius: 0 60px 0 0; overflow: hidden; }
+  .ph-map svg { display: block; width: 100%; height: auto; }
+  .ph-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .pc-intro p { font-size: 17px; line-height: 1.45; }
+  .s-cover .pc-fig.fig-b { aspect-ratio: 16 / 10; }
+  .ph-photo.tall img { max-height: 470px; width: auto; max-width: 100%; }
+  .ph-ch { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 0 0 14px; border-top: 0; }
+  .ph-ch .ph-ch-img { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 16 / 6; border-radius: 0 0 60px 0; }
+  .ph-ch .ph-ch-img[data-tiles] { grid-template-columns: repeat(4, 1fr); align-content: center; }
+  .ph-ch .n { grid-column: 1; margin-top: 6px; } .ph-ch h3 { grid-column: 1 / -1; } .ph-ch p { grid-column: 1 / -1; font-size: 15px; }
+  .ph-ch + .ph-ch { padding-top: 14px; border-top: 3px solid var(--ink); }
+}
+</style>
 </head>
 <body>
 
@@ -222,6 +285,96 @@
 </footer>
 </div>
 
+<!-- PHONE-V2 -->
+<div class="phone" aria-label="Home, phone version">
+  <header class="ph-head">
+    <a class="brand" href="index.html" aria-label="The Moving Bluff, home"><span class="mark" aria-hidden="true"><i class="t h" style="--tb:var(--ink);--tf:var(--amber);--r:0"><b></b></i></span>the moving bluff</a>
+    <span class="ph-tools"><span class="ph-pill">6 chapters</span><button class="cm-btn" type="button" aria-expanded="false" aria-controls="cmenu" aria-label="Open menu"><span class="cm-tiles" aria-hidden="true"><i class="t" style="--tb:var(--ink);--tf:var(--ink)"><b></b></i><i class="t h" style="--tb:var(--paper);--tf:var(--amber);--r:0"><b></b></i><i class="t q" style="--tb:var(--paper);--tf:var(--sky);--r:1"><b></b></i><i class="t q cm-fall" style="--tb:var(--paper);--tf:var(--pink);--r:0"><b></b></i></span></button></span>
+  </header>
+  <div class="ph-menu" id="ph-menu" hidden><p class="ph-menu-k">Sections</p><nav class="ph-menu-list" aria-label="Sections"></nav></div>
+  <div class="ph-progress" aria-hidden="true"><span></span></div>
+  <div class="ph-track" tabindex="0" aria-roledescription="carousel" aria-label="Home sections" data-chapter="Home" data-groups='[["0", "Cover", "Cover"], ["—", "Six Chapters", "Six chapters"], ["—", "The Survey Record", "The survey record"], ["—", "The Chapters", "Chapters 1–2"], ["→", "Start Here", "Start here"]]'>
+    <section class="screen s-cover" data-name="Cover">
+      <div class="pc-grid">
+        <div class="pc-fig fig-b" aria-hidden="true"><svg class="art" viewBox="0 0 770 462" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="770" height="462" fill="#fdfefd"/><circle cx="118" cy="84" r="14" fill="#ff73a5" data-m="pop" data-d="0.2"/><path d="M146,84 L318,84" fill="none" stroke="#ff73a5" stroke-width="3" stroke-linecap="round" pathLength="1" data-m="draw" data-d="0.3"/><path d="M482,300 a118,118 0 0 1 236,0Z" fill="#ffa802" data-m="rise" data-d="0.1"/><rect x="600" y="300" width="172" height="164" fill="#00a9ff" data-m="fade" data-d="0.2"/><g stroke="#fdfefd" stroke-width="4" stroke-linecap="round" data-m="fade" data-d="0.5"><path d="M694,334 L730,334"/><path d="M712,368 L748,368"/><path d="M690,402 L726,402"/><path d="M716,436 L752,436"/></g><path d="M-2,300 L640,300 L668,464 L-2,464Z" fill="#212445" data-m="slide" data-d="0.1"/><g data-m="rise" data-d="0.3"><path d="M319.3,300 L326.1,192.0 L351.6,192.0 L358.3,300Z" fill="#212445"/><rect x="321.6" y="232.5" width="34.5" height="15.0" fill="#ff73a5"/><rect x="323.8" y="171.0" width="30.0" height="21.0" fill="#212445"/><circle cx="338.8" cy="181.5" r="8.2" fill="#ffa802"/><path d="M319.3,171.0 L338.8,150.0 L358.3,171.0Z" fill="#212445"/></g></svg></div>
+        <p class="pc-top"><span class="eyebrow">Block Island · Southeast Lighthouse</span><span>Hundreds of feet. About a</span></p>
+        <p class="pc-big fill"><span class="fit" data-echo="10" data-echo-fill style="--len:7">Century</span></p>
+        <div class="pc-intro"><p>The ground under the lighthouse is moving. Surveyors have drawn the edge of this bluff for more than a hundred years, and every line is further inland than the last.</p><button type="button" class="btn btn-sm" data-goto="1">Swipe to begin →</button></div>
+      </div>
+    </section>
+
+    <section class="screen s-amber" data-name="Six chapters">
+      <p class="ph-k">Six chapters</p>
+      <h2 class="ph-say">One bluff. Six chapters.</h2>
+      <p class="ph-body">Walk the story the way a surveyor walks a line: from how the bluff formed, to what wears it away, to what it means for the lighthouse.</p>
+      <p class="ph-k" style="margin-top:6px">About 10 minutes</p>
+      <div class="ph-tiles" aria-hidden="true" data-tiles="circ:amber/ink h:pink/ink/1 q:sky/light/2 | waves:ink/sky lh:ink q:amber/ink/3"></div>
+    </section>
+
+    <section class="screen s-paper" data-name="The survey record">
+      <p class="ph-k">The survey record</p>
+      <h2 class="ph-say md">Every line is further inland.</h2>
+      <p class="ph-body sm">Each dashed line is a surveyed bluff edge. The pink line is today. In 1993 the lighthouse itself moved inland to stay ahead of it.</p>
+      <figure class="ph-map"><svg viewBox="0 0 1200 520" role="img" aria-label="Illustrative map: the island and the lighthouse on the left, the ocean on the right. The pink line is today’s bluff edge. Dashed lines out in the water mark where the edge was in 1993, the mid-1900s and the early 1900s." xmlns="http://www.w3.org/2000/svg">
+        <rect width="1200" height="520" fill="#00a9ff"/>
+        <g fill="none" stroke="#fdfefd" stroke-width="3" stroke-linecap="round" opacity=".2">
+          <path d="M640 110 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+          <path d="M640 230 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+          <path d="M640 350 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+        </g>
+        <path d="M0 0 L578 0 C592 40 566 70 580 110 C594 150 566 190 580 230 C594 270 566 310 580 350 C594 390 566 430 580 470 C588 495 576 510 580 520 L0 520 Z" fill="#ffa802"/>
+        <path d="M578 0 C592 40 566 70 580 110 C594 150 566 190 580 230 C594 270 566 310 580 350 C594 390 566 430 580 470 C588 495 576 510 580 520" fill="none" stroke="#ff73a5" stroke-width="8" stroke-linecap="round"/>
+        <g fill="none" stroke="#212445" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round">
+          <path d="M720 0 C736 50 704 90 720 140 C736 190 704 230 720 280 C736 330 704 370 720 420 C732 460 712 490 720 520"/>
+          <path d="M860 0 C876 50 844 90 860 140 C876 190 844 230 860 280 C876 330 844 370 860 420 C872 460 852 490 860 520"/>
+          <path d="M1000 0 C1016 50 984 90 1000 140 C1016 190 984 230 1000 280 C1016 330 984 370 1000 420 C1012 460 992 490 1000 520"/>
+        </g>
+        <g font-family="Gabarito" font-weight="800" font-size="18" letter-spacing="1.5" fill="#212445">
+          <text transform="translate(734 24) rotate(90)">1993</text>
+          <text transform="translate(874 24) rotate(90)">MID-1900S</text>
+          <text transform="translate(1014 24) rotate(90)">EARLY 1900S</text>
+        </g>
+        <rect x="602" y="22" width="92" height="36" rx="18" fill="#212445"/>
+        <text x="648" y="46" text-anchor="middle" font-family="Gabarito" font-weight="800" font-size="18" letter-spacing="1.5" fill="#ff73a5">TODAY</text>
+        <g transform="translate(232 156)"><rect width="112" height="112" fill="#212445"/><path d="M40 112 H72 L66 34 H46 Z" fill="#fdfefd"/><rect x="42" y="18" width="28" height="16" fill="#fdfefd"/><path d="M38 18 H74 L56 4 Z" fill="#fdfefd"/><rect x="49" y="22" width="14" height="8" fill="#ffa802"/></g>
+        <text x="288" y="306" text-anchor="middle" font-family="Gabarito" font-weight="900" font-size="22" letter-spacing="1" fill="#212445">LIGHTHOUSE</text>
+        <text x="32" y="494" font-family="Gabarito" font-weight="900" font-size="22" letter-spacing="1" fill="#212445">ISLAND</text>
+        <text x="1168" y="494" text-anchor="end" font-family="Gabarito" font-weight="900" font-size="22" letter-spacing="1" fill="#fdfefd">OCEAN</text>
+      </svg></figure>
+      <ul class="ph-key"><li><span class="sw line" style="--sw:#212445"></span><span>Past bluff edges, surveyed</span></li><li><span class="sw" style="background:#ff73a5;height:5px;margin-top:6px"></span><span>The bluff edge today</span></li></ul>
+      <p class="ph-src">Edge positions illustrative · Final art: NPS bluff-edge map and aerial surveys</p>
+    </section>
+
+    <section class="screen s-paper" data-name="Chapters 1–2">
+      <p class="ph-k">The story in six chapters</p>
+      <div class="ph-ch"><figure class="ph-ch-img"><img src="../images/ch1-lantern-2015.jpg" width="969" height="766" loading="lazy" alt="Looking out through the lantern’s lens and glazing toward the sea."></figure><span class="n">Chapter 01</span><h3>How the bluff formed</h3><p>Loose leftovers from an ice sheet: layers of sand, clay and stone. That layering is why it fails.</p><a class="lnk" href="chapter-1.html">Read chapter 1 →</a></div><div class="ph-ch"><figure class="ph-ch-img"><img src="../images/ch2-station-58.jpg" width="964" height="766" loading="lazy" alt="The light station seen across its lawn."></figure><span class="n">Chapter 02</span><h3>What wears it down</h3><p>Rain, runoff, seeping springs and waves. Waves work slowly; big storms strike all at once.</p><a class="lnk" href="chapter-2.html">Read chapter 2 →</a></div>
+    </section>
+
+    <section class="screen s-paper" data-name="Chapters 3–4">
+      <p class="ph-k">The story in six chapters</p>
+      <div class="ph-ch"><figure class="ph-ch-img"><img src="../images/aerial-1962.jpg" width="782" height="792" loading="lazy" alt="U.S. Coast Guard aerial photograph of the light station above the bluff, 1962."></figure><span class="n">Chapter 03</span><h3>A century of retreat</h3><p>Hundreds of feet of cliff lost in about 100 years, in bursts rather than a steady drip.</p><a class="lnk" href="chapter-3.html">Read chapter 3 →</a></div><div class="ph-ch"><div class="ph-ch-img" aria-hidden="true" data-tiles="q:ink/amber/2 h:ink/pink/1 waves:ink/sky circ:amber/ink"></div><span class="n">Chapter 04</span><h3>When the cliff lets go</h3><p>Whole sections slump off, and a few big storms took a huge share of the cliff in a few years.</p><p class="note">Not in this prototype</p></div>
+    </section>
+
+    <section class="screen s-paper" data-name="Chapters 5–6">
+      <p class="ph-k">The story in six chapters</p>
+      <div class="ph-ch"><figure class="ph-ch-img"><img src="../images/aerial-1951.jpg" width="900" height="662" loading="lazy" alt="Aerial photograph of the light station on the bluff, 1951."></figure><span class="n">Chapter 05</span><h3>Moving the lighthouse</h3><p>The bluff came so close the lighthouse had to be moved. How do you move a lighthouse?</p><p class="note">Not in this prototype</p></div><div class="ph-ch"><div class="ph-ch-img" aria-hidden="true" data-tiles="lh:ink waves:ink/sky circ:sky/amber circ:amber/ink"></div><span class="n">Chapter 06</span><h3>What happens next</h3><p>The edge could reach the lighthouse again in a generation or two, sooner if erosion speeds up.</p><p class="note">Not in this prototype</p></div>
+    </section>
+
+    <section class="screen s-ink" data-name="Start here">
+      <p class="ph-k">Start here · Chapter 01</p>
+      <p class="ph-huge fill"><span class="fit" style="--len:13">How the bluff</span><span class="fit" data-echo="2" style="--len:6">Formed</span></p>
+      <p class="ph-body">What is this cliff made of, and why is it so easy to wear away?</p>
+      <div class="ph-btns"><a class="btn" href="chapter-1.html">Chapter 01 <span aria-hidden="true">→</span></a><button type="button" class="btn btn-line" data-goto="2">See the survey lines</button></div>
+      <div class="ph-tiles" aria-hidden="true" data-tiles="q:sky/light/3 circ:amber/ink h:pink/ink/2 | lh:ink waves:sky/ink q:amber/ink/1"></div>
+    </section>
+  </div>
+  <nav class="ph-bar" aria-label="Sections">
+    <button type="button" class="ph-arrow" aria-label="Previous section">←</button>
+    <button type="button" class="ph-where" aria-expanded="false" aria-controls="ph-menu" aria-haspopup="true"><span class="ph-name" aria-live="polite">Home · Cover</span><span class="ph-count">Section 1 of 7</span></button>
+    <button type="button" class="ph-arrow" aria-label="Next section">→</button>
+  </nav>
+</div>
+<!-- /PHONE-V2 -->
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/SplitText.min.js"></script>
