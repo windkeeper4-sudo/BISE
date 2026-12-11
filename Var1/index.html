@@ -103,7 +103,7 @@ body{background:#f8eee4}
 </style>
 
 
-<style id="hero-db">.hv-home .hero-art.db image{filter:none!important}.hero-art.db g{will-change:transform}</style><style id="hero-v1">
+<style id="hero-db">.hv .hero-art.db image{filter:none!important}.hero-art.db g{will-change:transform}</style><style id="hero-v1">
 /* Var1 heroes (tools/ch12/hero_v1.py) */
 .hv{position:relative;height:100vh;height:100svh;min-height:640px;max-height:1000px;overflow:hidden;background:#fff}
 .hv .hero-art{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -265,7 +265,7 @@ body{background:#f8eee4}
 
 
 
-<!--HERO--><section class="hv hv-home" id="top" aria-label="Introduction"><svg class="hero-art db" aria-hidden="true" focusable="false" viewBox="70 50 1780 1030" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="db-lampg"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".3" stop-color="#f7cf5c" stop-opacity=".55"/><stop offset="1" stop-color="#f5c54e" stop-opacity="0"/></radialGradient></defs><g id="db-sky"><image href="art/db/home-sky.webp" x="0" y="0" width="1920" height="1080"/></g><g id="db-sun"><image href="art/db/home-sun.webp" x="1477" y="572" width="136" height="130"/></g><g id="db-clouds"><image href="art/db/home-clouds.webp" x="194" y="150" width="1602" height="250"/></g><g id="db-sea"><image href="art/db/home-sea.webp" x="0" y="609" width="1920" height="471"/></g><g id="db-land"><image href="art/db/home-bluff.webp" x="0" y="563" width="1458" height="517"/><image href="art/db/home-station.webp" x="189" y="234" width="490" height="380"/><g id="db-lamp"><circle id="db-glow" cx="600" cy="314" r="70" fill="url(#db-lampg)"/></g></g><g id="db-scrub"><image href="art/db/home-scrub.webp" x="0" y="778" width="571" height="302"/></g></svg><header class="hero"><p class="eyebrow mono"><span class="dot"></span>Block Island · Southeast Lighthouse</p><h1>Hundreds of feet.<br>About a century.</h1><p class="lede">The ground under the lighthouse is moving. For more than 100 years, people have measured where this cliff ends, and every time they check, the edge is closer to the lighthouse than it was before.</p><div class="hero-ctas"><a class="btn btn--ink" href="chapter-1.html">Start the story</a><a class="btn btn--glass" href="#record">See the survey lines</a></div></header></section><!--/HERO-->
+<!--HERO--><section class="hv hv-home" id="top" aria-label="Introduction"><svg class="hero-art db" data-vb="70 50 1780 1030" data-vbp="180 50 1700 1030" data-page="home" aria-hidden="true" focusable="false" viewBox="70 50 1780 1030" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="db-lampg"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".3" stop-color="#f7cf5c" stop-opacity=".55"/><stop offset="1" stop-color="#f5c54e" stop-opacity="0"/></radialGradient></defs><g id="db-sky"><image href="art/db/home-sky.webp" x="0" y="0" width="1920" height="1080"/></g><g id="db-sun"><image href="art/db/home-sun.webp" x="1477" y="572" width="136" height="130"/></g><g id="db-clouds"><image href="art/db/home-clouds.webp" x="194" y="150" width="1602" height="250"/></g><g id="db-sea"><image href="art/db/home-sea.webp" x="0" y="609" width="1920" height="471"/></g><g id="db-land"><image href="art/db/home-bluff.webp" x="0" y="563" width="1458" height="517"/><image href="art/db/home-station.webp" x="189" y="234" width="490" height="380"/><g id="db-lamp"><circle id="db-glow" cx="600" cy="314" r="70" fill="url(#db-lampg)"/></g></g><g id="db-scrub"><image href="art/db/home-scrub.webp" x="0" y="778" width="571" height="302"/></g></svg><header class="hero"><p class="eyebrow mono"><span class="dot"></span>Block Island · Southeast Lighthouse</p><h1>Hundreds of feet.<br>About a century.</h1><p class="lede">The ground under the lighthouse is moving. For more than 100 years, people have measured where this cliff ends, and every time they check, the edge is closer to the lighthouse than it was before.</p><div class="hero-ctas"><a class="btn btn--ink" href="chapter-1.html">Start the story</a><a class="btn btn--glass" href="#record">See the survey lines</a></div></header></section><!--/HERO-->
 <main class="content">
 <div class="hills" aria-hidden="true"><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#e8a28c" d="M0 150C240 128 480 172 720 150C960 128 1200 128 1440 154V0H0Z"/><path fill="#c97b8c" d="M0 104C240 86 480 122 720 104C960 86 1200 86 1440 108V0H0Z"/><path fill="#8e5a7c" d="M0 56C240 42 480 70 720 56C960 42 1200 42 1440 60V0H0Z"/></svg></div>
 <section class="section" id="chapters-intro">
@@ -362,21 +362,7 @@ const home=document.querySelector('.hv'),f=()=>{if(q.matches){a.setAttribute('pr
 (()=>{const n=document.getElementById('nav');if(!n)return;const f=()=>n.classList.toggle('solid',scrollY>40);const a=document.querySelector('.hv .hero-art'),q=matchMedia('(max-width:760px)'),fr=()=>a&&a.setAttribute('preserveAspectRatio',q.matches?'xMinYMax slice':'xMidYMax slice');fr();q.addEventListener('change',fr);addEventListener('scroll',f,{passive:true});f();})();
 </script>
 <script src="app.js"></script>
-<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script>
-<script id="hero-db-js">
-/* Var1 test: dry-brush hero in layers (tools: hero/v1layers.py + cut.py). Sun rises, layers part at different speeds as you scroll, clouds drift, the lamp fades with first light. */
-(()=>{if(!window.gsap||!document.querySelector('.hero-art.db'))return;gsap.registerPlugin(ScrollTrigger);
-const mm=gsap.matchMedia();
-mm.add('(prefers-reduced-motion: no-preference)',()=>{
-  gsap.from('#db-sun',{y:70,duration:2.6,ease:'power2.out'});
-  gsap.to('#db-clouds',{x:70,duration:26,ease:'sine.inOut',yoyo:true,repeat:-1});
-  gsap.to('#db-glow',{opacity:.55,duration:1.6,ease:'sine.inOut',yoyo:true,repeat:-1});
-});
-mm.add('(min-width:761px) and (prefers-reduced-motion: no-preference)',()=>{
-  gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:1}})
-    .to('#db-sun',{y:-170},0).to('#db-clouds',{y:-30},0).to('#db-sea',{y:24},0)
-    .to('#db-land',{y:60},0).to('#db-scrub',{y:130},0).to('#db-lamp',{opacity:0},0);
-});})();
-</script>
+<script src="vendor/gsap.min.js"></script><script src="vendor/ScrollTrigger.min.js"></script><script src="hero-db.js"></script>
+
 </body>
 </html>

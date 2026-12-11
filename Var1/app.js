@@ -21,7 +21,7 @@
      ========================================================= */
   let master = null;
   const sceneSvg = $("svg.parallax");
-  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", sceneSvg.dataset.vb || "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
+  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", (phoneMQ.matches && sceneSvg.dataset.vbp) || sceneSvg.dataset.vb || "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
   frameScene(); phoneMQ.addEventListener("change", frameScene);
   if (hasGsap && $("svg.parallax")) {
     gsap.registerPlugin(ScrollTrigger);
