@@ -21,12 +21,36 @@
      ========================================================= */
   let master = null;
   const sceneSvg = $("svg.parallax");
-  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
+  const frameScene = () => { if (sceneSvg) { sceneSvg.setAttribute("viewBox", sceneSvg.dataset.vb || "0 0 750 500"); sceneSvg.setAttribute("preserveAspectRatio", phoneMQ.matches ? "xMinYMax slice" : "xMidYMax slice"); } };
   frameScene(); phoneMQ.addEventListener("change", frameScene);
   if (hasGsap && $("svg.parallax")) {
     gsap.registerPlugin(ScrollTrigger);
     master = gsap.timeline({ paused: true, defaults: { ease: "none" } });
     const T = master;
+    if (sceneSvg.classList.contains("db")) {
+      /* Var1 test, dry-brush scene: the sun sets, the survey lines draw in, the edge breaks off in three pieces,
+         the lamp comes on at dusk, then the light station is rolled back in three legs (1993). */
+      const edge = [-76, -134, -192];
+      T.to("#db-sun", { y: 160, duration: .62 }, 0);
+      T.to("#db-clouds", { x: -140, duration: 1 }, 0);
+      T.to("#db-sea", { y: 10, duration: 1 }, 0);
+      T.to("#db-land", { y: 22, duration: 1 }, 0);
+      T.to("#db-lampwrap", { y: 22, duration: 1 }, 0);
+      T.to("#db-scrub", { y: 90, duration: 1 }, 0);
+      T.to("#db-survey-clip", { attr: { width: 422 }, duration: .24 }, .14);
+      [.42, .49, .56].forEach((t, i) => {
+        T.to(`#db-chunk${i + 1}`, { y: 460, x: 40, rotation: 14 + i * 5, transformOrigin: "50% 0%", opacity: 0, duration: .09, ease: "power2.in" }, t);
+        T.to("#db-mark", { x: edge[i], duration: .03, ease: "power1.inOut" }, t + .06);
+      });
+      T.to("#db-dusk", { opacity: .5, duration: .3 }, .58);
+      T.fromTo("#db-lamp", { opacity: 0 }, { opacity: 1, duration: .06 }, .64);
+      [[.84, -40], [.885, -80], [.93, -120]].forEach(([t, x]) => T.to(["#db-station", "#db-lamp"], { x, duration: .035, ease: "power1.inOut" }, t));
+      T.to({}, { duration: .03 }, .97);
+      if (!reduce) {
+        gsap.to("#db-glow", { scale: 1.25, transformOrigin: "50% 50%", duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+        gsap.to("#db-mark image", { opacity: .45, duration: .7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      }
+    } else {
 
     // starting states
     gsap.set("#bg_grad", { attr: { cy: -50 } });
@@ -112,6 +136,8 @@
       $$("#stars circle").forEach((c, i) => { if (i % 6 === 0) gsap.fromTo(c, { opacity: .3 }, { opacity: 1, duration: .3, repeat: -1, repeatDelay: .6 + (i % 5) * .4 }); });
       $$("#glint rect").forEach((r, i) => gsap.to(r, { opacity: .1, duration: .8 + i * .13, yoyo: true, repeat: -1, ease: "sine.inOut" }));
       gsap.to("#lampGlow", { scale: 1.25, transformOrigin: "50% 50%", duration: 1.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+    }
+
     }
 
     /* ---------- desktop: scroll drives the scene ---------- */
