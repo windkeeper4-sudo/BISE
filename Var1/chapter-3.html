@@ -122,6 +122,7 @@
   .phone .screen--scene:not(.screen--cover) h2 { color: #fff; }
   .phone .screen--scene .more-below { background: linear-gradient(180deg, rgba(14, 9, 28, 0), rgba(14, 9, 28, .85) 55%); color: var(--sun); }
   .phone .screen--scene .kicker { text-transform: none; letter-spacing: .02em; }
+  .phone .screen--scene.screen--center { background: linear-gradient(180deg, rgba(14, 9, 28, 0) 30%, rgba(14, 9, 28, .78) 62%, rgba(14, 9, 28, .9)); } /* words at the foot sit on the bluff: darken behind them */
   .phone .pv-rows .yr { font: 500 30px/1 var(--display); letter-spacing: -.02em; color: #2a1a2c; }
   .phone .pv-rows .rate { font: 500 38px/1 var(--display); letter-spacing: -.03em; color: #4a2a4e; }
   .phone .pv-rows .hot .rate, .phone .pv-rows .hot .yr { color: #d9507a; }
@@ -166,7 +167,22 @@
   .phone .ph-paper .cv-restart:hover { border-color: var(--p-ink); background: var(--paper); }
 }
 </style>
-</head>
+<style id="hero-db-layout">
+/* the new heroes put the light station on the left, so the words sit on the right over sky and sea */
+@media (min-width:761px){
+  .hero{text-align:left;padding-left:max(50vw,calc(100vw - 680px));padding-right:clamp(24px,4vw,64px)}
+  .hero h1,.hv .hero h1,.hv-home .hero h1{font-size:clamp(2.6rem,5.2vw,5.2rem);margin-left:0;margin-right:0;max-width:12ch}
+  .hero .lede{margin-left:0;margin-right:0;max-width:520px}
+  .hero-ctas{justify-content:flex-start}
+  .hero::before{left:auto;right:-14vw;transform:none;width:min(1000px,78vw)}
+  .caption{text-align:right;padding-right:clamp(24px,5vw,72px)}
+}
+/* phones */
+@media (max-width:760px){
+  .phone .pv-art{background:#2e1f38}
+  .phone .screen--cover .cover__top{background:rgba(250,236,230,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:20px;padding:14px 16px 16px;margin:0 -6px}
+}
+</style></head>
 <body class="paper">
 <a class="skip" href="#numbers">Skip the scroll story</a>
 
@@ -228,7 +244,7 @@
 </div></div>
 
 <div class="wrapper">
-<!--SCENE--><svg class="parallax db" data-vb="70 50 1780 1030" data-vbp="500 50 1400 1030" aria-hidden="true" focusable="false" viewBox="70 50 1780 1030" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="db-lampg"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".3" stop-color="#f7cf5c" stop-opacity=".55"/><stop offset="1" stop-color="#f5c54e" stop-opacity="0"/></radialGradient><clipPath id="db-sclip" clipPathUnits="userSpaceOnUse"><rect id="db-survey-clip" x="885" y="595" width="0" height="248"/></clipPath></defs><g id="db-sky"><image href="art/db/ch3-sky.webp" x="0" y="0" width="1920" height="1080"/></g><g id="db-sun"><image href="art/db/ch3-sun.webp" x="1358" y="531" width="143" height="139"/></g><g id="db-clouds"><image href="art/db/ch3-clouds.webp" x="194" y="150" width="1602" height="249"/></g><g id="db-sea"><image href="art/db/ch3-sea.webp" x="0" y="610" width="1920" height="470"/></g><g id="db-land"><image href="art/db/ch3-bluff.webp" x="0" y="563" width="1322" height="517"/><g id="db-chunk3"><image href="art/db/ch3-chunk3.webp" x="8" y="564" width="1023" height="516"/></g><g id="db-chunk2"><image href="art/db/ch3-chunk2.webp" x="18" y="563" width="1071" height="517"/></g><g id="db-chunk1"><image href="art/db/ch3-chunk1.webp" x="57" y="563" width="1144" height="517"/></g><g id="db-station"><image href="art/db/ch3-station.webp" x="190" y="235" width="489" height="379"/></g><g id="db-survey" clip-path="url(#db-sclip)"><image href="art/db/ch3-survey.webp" x="887" y="597" width="418" height="244"/></g><g id="db-mark"><image href="art/db/ch3-mark.webp" x="905" y="548" width="49" height="95"/></g></g><g id="db-scrub"><image href="art/db/ch3-scrub.webp" x="0" y="778" width="571" height="302"/></g><rect id="db-dusk" x="0" y="0" width="1920" height="1080" fill="#3a2350" opacity="0" style="mix-blend-mode:multiply"/><g id="db-lampwrap"><g id="db-lamp"><circle id="db-glow" cx="600" cy="314" r="70" fill="url(#db-lampg)"/></g></g></svg><!--/SCENE-->
+<!--SCENE--><svg class="parallax db" data-vb="70 50 1780 1030" data-vbp="500 50 1400 1030" aria-hidden="true" focusable="false" viewBox="70 50 1780 1030" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="db-lampg"><stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".3" stop-color="#f7cf5c" stop-opacity=".55"/><stop offset="1" stop-color="#f5c54e" stop-opacity="0"/></radialGradient><clipPath id="db-sclip" clipPathUnits="userSpaceOnUse"><rect id="db-survey-clip" x="885" y="595" width="0" height="248"/></clipPath></defs><g id="db-sky"><image href="art/db/ch3-sky.webp" x="0" y="0" width="1920" height="1080"/></g><g id="db-sun"><image href="art/db/ch3-sun.webp" x="1358" y="531" width="143" height="139"/></g><g id="db-clouds"><image href="art/db/ch3-clouds.webp" x="194" y="150" width="1602" height="249"/></g><g id="db-sea"><image href="art/db/ch3-sea.webp" x="0" y="610" width="1920" height="470"/></g><g id="db-land"><image href="art/db/ch3-bluff.webp" x="0" y="563" width="1322" height="517"/><g id="db-chunk3"><image href="art/db/ch3-chunk3.webp" x="8" y="564" width="1023" height="516"/></g><g id="db-chunk2"><image href="art/db/ch3-chunk2.webp" x="18" y="563" width="1071" height="517"/></g><g id="db-chunk1"><image href="art/db/ch3-chunk1.webp" x="57" y="563" width="1144" height="517"/></g><g id="db-station"><image href="art/db/ch3-station.webp" x="190" y="235" width="489" height="379"/></g><g id="db-survey" clip-path="url(#db-sclip)"><image href="art/db/ch3-survey.webp" x="1044" y="608" width="261" height="233"/></g><g id="db-mark"><image href="art/db/ch3-mark.webp" x="905" y="548" width="49" height="95"/></g></g><g id="db-scrub"><image href="art/db/ch3-scrub.webp" x="0" y="778" width="571" height="302"/></g><rect id="db-dusk" x="0" y="0" width="1920" height="1080" fill="#3a2350" opacity="0" style="mix-blend-mode:multiply"/><g id="db-lampwrap"><g id="db-lamp"><circle id="db-glow" cx="600" cy="314" r="70" fill="url(#db-lampg)"/></g></g></svg><!--/SCENE-->
 
 <div class="scrollElement" aria-hidden="true"></div>
 <div class="spacer" aria-hidden="true"></div>
